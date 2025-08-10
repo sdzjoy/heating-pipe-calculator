@@ -36,7 +36,7 @@ A professional heating pipe diameter calculation tool designed for HVAC engineer
 
 ## Usage | 使用方法
 
-1. Open `供暖管径计算器v0.1.1.html` directly in your browser | 直接在浏览器中打开 `供暖管径计算器v0.1.1.html` 文件
+1. Open `heating-pipe-calculator-v0.1.1.html` directly in your browser | 直接在浏览器中打开 `heating-pipe-calculator-v0.1.1.html` 文件
 2. Select calculation mode (single pipe/batch/loop calculation) | 选择计算模式（单管/批量/环路计算）
 3. Input relevant parameters (temperature, flow rate, pipe material, etc.) | 输入相关参数（温度、流量、管材等）
 4. Click calculate button to get results | 点击计算按钮获取结果
