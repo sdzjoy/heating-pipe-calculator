@@ -1,5 +1,16 @@
 # 供暖管径计算器 v0.1.1
 
+<div align="center">
+
+![GitHub stars](https://img.shields.io/github/stars/sdzjoy/heating-pipe-calculator?style=for-the-badge&logo=github)
+![GitHub forks](https://img.shields.io/github/forks/sdzjoy/heating-pipe-calculator?style=for-the-badge&logo=github)
+![GitHub issues](https://img.shields.io/github/issues/sdzjoy/heating-pipe-calculator?style=for-the-badge&logo=github)
+![GitHub license](https://img.shields.io/github/license/sdzjoy/heating-pipe-calculator?style=for-the-badge)
+![GitHub last commit](https://img.shields.io/github/last-commit/sdzjoy/heating-pipe-calculator?style=for-the-badge&logo=github)
+![GitHub repo size](https://img.shields.io/github/repo-size/sdzjoy/heating-pipe-calculator?style=for-the-badge&logo=github)
+
+</div>
+
 ## 项目简介
 
 这是一个专为暖通空调工程师设计的供暖管道直径计算工具。软件基于标准的流体力学公式和工程热力学原理，能够准确计算出供暖系统中管道的最优直径，确保系统运行高效、经济。
