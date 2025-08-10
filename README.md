@@ -58,6 +58,14 @@
 
 MIT License
 
+## 📈 Stars 历史
+
+<div align="center">
+
+[![Star History Chart](https://api.star-history.com/svg?repos=sdzjoy/heating-pipe-calculator&type=Date)](https://star-history.com/#sdzjoy/heating-pipe-calculator&Date)
+
+</div>
+
 ## 贡献
 
 欢迎提交Issue和Pull Request来改进这个项目。
