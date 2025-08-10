@@ -1,4 +1,4 @@
-# Heating Pipe Calculator v0.1.1
+# Heating Pipe Calculator v0.1.3
 ## 供暖管径计算器
 
 <div align="center">
@@ -18,6 +18,22 @@ A professional heating pipe diameter calculation tool designed for HVAC engineer
 
 这是一个专为暖通空调工程师设计的供暖管道直径计算工具。软件基于标准的流体力学公式和工程热力学原理，能够准确计算出供暖系统中管道的最优直径，确保系统运行高效、经济。
 
+## Quick Start | 快速开始
+
+### 📥 Download | 下载
+
+**Latest Version v0.1.3 | 最新版本 v0.1.3:**
+
+- **[⬇️ Download v0.1.3](https://github.com/sdzjoy/heating-pipe-calculator/releases/latest/download/heating-pipe-calculator-v0.1.3.html)**
+- **[🔗 View All Releases | 查看所有版本](https://github.com/sdzjoy/heating-pipe-calculator/releases)**
+- **[📋 Raw File | 源文件](https://raw.githubusercontent.com/sdzjoy/heating-pipe-calculator/main/heating-pipe-calculator-v0.1.3.html)**
+
+### 🚀 Getting Started | 开始使用
+
+1. **Download | 下载**: Click the download link above | 点击上方下载链接
+2. **Open | 打开**: Open the HTML file in any modern browser | 在任意现代浏览器中打开HTML文件  
+3. **Use | 使用**: No installation required, works offline | 无需安装，支持离线使用
+
 ## Features | 主要功能
 
 - **Single Pipe Calculation | 单根管道计算**: Calculate diameter and hydraulic parameters for individual pipe sections
@@ -26,17 +42,19 @@ A professional heating pipe diameter calculation tool designed for HVAC engineer
 
 ## Technical Features | 技术特点
 
-- Pressure loss calculation based on Darcy-Weisbach equation | 基于达西-韦斯巴赫方程计算压力损失
-- Friction coefficient calculation using Colebrook-White equation | 使用科尔布鲁克-怀特方程计算摩擦系数
-- Built-in complete water property database (density, specific heat, viscosity, etc.) | 内置完整的水物性数据库（密度、比热、粘度等）
-- Support for various pipe materials: steel, plastic, composite pipes, etc. | 支持多种管材：钢管、塑料管、复合管等
-- Complies with Chinese engineering design standards | 符合中国工程设计规范要求
-- Light/dark theme toggle support | 支持明暗主题切换
-- Responsive design with mobile support | 响应式设计，支持移动端使用
+- **🎯 High Precision Data | 高精度数据**: Optimized engineering water property database with <1% error | 优化的工程水物性数据库，误差<1%
+- **⚡ Advanced Calculations | 高级计算**: 
+  - Pressure loss calculation based on Darcy-Weisbach equation | 基于达西-韦斯巴赫方程计算压力损失
+  - Friction coefficient calculation using Colebrook-White equation | 使用科尔布鲁克-怀特方程计算摩擦系数
+- **📊 Comprehensive Database | 全面数据库**: Built-in complete water property database (density, specific heat, viscosity, etc.) | 内置完整的水物性数据库（密度、比热、粘度等）
+- **🔧 Multi-Material Support | 多管材支持**: Steel, plastic, composite pipes with accurate roughness values | 钢管、塑料管、复合管等，精确糙率值
+- **📏 Standard Compliant | 标准兼容**: Complies with Chinese engineering design standards | 符合中国工程设计规范要求
+- **🎨 Modern UI | 现代界面**: Light/dark theme toggle support | 支持明暗主题切换
+- **📱 Cross-Platform | 跨平台**: Responsive design with mobile support | 响应式设计，支持移动端使用
 
 ## Usage | 使用方法
 
-1. Open `heating-pipe-calculator-v0.1.1.html` directly in your browser | 直接在浏览器中打开 `heating-pipe-calculator-v0.1.1.html` 文件
+1. Open `heating-pipe-calculator-v0.1.3.html` directly in your browser | 直接在浏览器中打开 `heating-pipe-calculator-v0.1.3.html` 文件
 2. Select calculation mode (single pipe/batch/loop calculation) | 选择计算模式（单管/批量/环路计算）
 3. Input relevant parameters (temperature, flow rate, pipe material, etc.) | 输入相关参数（温度、流量、管材等）
 4. Click calculate button to get results | 点击计算按钮获取结果
@@ -48,6 +66,23 @@ A professional heating pipe diameter calculation tool designed for HVAC engineer
 - **Math Rendering | 数学渲染**: MathJax Library
 - **Icons | 图标**: RemixIcon Library
 - **Data | 数据**: Built-in water properties and pipe specification database
+
+## Version History | 版本历史
+
+### v0.1.3 (Latest | 最新版本)
+- **🔧 Data Precision Fix | 数据精度修复**: 
+  - Restored original high-precision water property database | 恢复原始高精度水物性参数数据库
+  - Fixed viscosity calculation errors (reduced from 98.3% to <1% error) | 修复粘度计算误差（从98.3%降至<1%误差）
+  - Improved accuracy for engineering calculations | 提升工程计算精度
+- **📊 Data Quality Enhancement | 数据质量提升**:
+  - Verified precision against standard engineering values | 对标准工程值进行精度验证
+  - Maintained optimal accuracy in common temperature range (0-100°C) | 在常用温度范围(0-100°C)保持最佳精度
+
+### v0.1.2
+- **❌ Known Issues | 已知问题**: IAPWS data precision issues (fixed in v0.1.3) | IAPWS数据精度问题（v0.1.3已修复）
+
+### v0.1.1
+- **🎉 Initial Release | 初始版本**: Complete heating pipe calculator with all core features | 包含所有核心功能的完整供暖管径计算器
 
 ## Browser Compatibility | 浏览器兼容性
 
