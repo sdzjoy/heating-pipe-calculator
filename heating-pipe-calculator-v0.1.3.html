@@ -1,6 +1,6 @@
 <!--
 ================================================================================
-             供暖管径计算器 v0.1.2 - 专业暖通空调管道设计工具
+             供暖管径计算器 v0.1.3 - 专业暖通空调管道设计工具
 ================================================================================
 
 这是一个专为暖通空调工程师设计的供暖管道直径计算工具。
@@ -20,7 +20,7 @@
 - 符合中国工程设计规范要求
 
 开源软件
-版本：v0.1.2
+版本：v0.1.3
 ================================================================================
 -->
 
@@ -48,7 +48,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- 网页标题，会显示在浏览器标签页上 -->
-    <title>供暖管径计算器v0.1.2</title>
+    <title>供暖管径计算器v0.1.3</title>
     
     <!-- 
     引入RemixIcon图标库，提供各种漂亮的图标
@@ -2582,7 +2582,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
 </head>
 <body>
     <div class="header">
-        <h1>供暖管径计算器v0.1.2</h1>
+        <h1>供暖管径计算器v0.1.3</h1>
         <p>开源软件 - GitHub项目</p>
         <button class="update-btn" id="update-btn" aria-label="检查更新" title="强制刷新获取最新版本">
             <i class="ri-refresh-line" id="update-icon"></i>
@@ -3128,129 +3128,108 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         管径选择都依赖于准确的水物性参数。
         ========================================================================
         */
-        // ===== 基于IAPWS标准的水物性参数数据库 =====
-        /*
-        ========================================================================
-                             基于IAPWS标准的水的物理性质数据库
-        ========================================================================
-        
-        数据来源：IAPWS-IF97 (International Association for the Properties of Water and Steam)
-        适用条件：常压(1 atm)，液态水，0-100°C
-        
-        参数说明：
-        - temp: 温度 (°C)
-        - density: 密度 (kg/m³) - 基于IAPWS-IF97标准计算
-        - specificHeat: 比热容 (kJ/kg·K) - 定压比热容
-        - viscosity: 运动粘度 (m²/s) - 用于计算雷诺数和流体阻力
-        
-        相比原始数据的改进：
-        1. 基于国际标准IAPWS-IF97，数据更加准确可靠
-        2. 密度和比热容数据精度提升
-        3. 粘度数据符合标准工程计算要求
-        ========================================================================
-        */
         const waterProperties = [
-            { temp: 0, density: 999.84, specificHeat: 4.217, viscosity: 1.792000e-06 },
-            { temp: 1, density: 999.90, specificHeat: 4.212, viscosity: 1.740104e-06 },
-            { temp: 2, density: 999.94, specificHeat: 4.207, viscosity: 1.689542e-06 },
-            { temp: 3, density: 999.97, specificHeat: 4.202, viscosity: 1.640294e-06 },
-            { temp: 4, density: 999.97, specificHeat: 4.197, viscosity: 1.592341e-06 },
-            { temp: 5, density: 999.97, specificHeat: 4.192, viscosity: 1.545663e-06 },
-            { temp: 6, density: 999.94, specificHeat: 4.188, viscosity: 1.500239e-06 },
-            { temp: 7, density: 999.90, specificHeat: 4.184, viscosity: 1.456051e-06 },
-            { temp: 8, density: 999.85, specificHeat: 4.180, viscosity: 1.413078e-06 },
-            { temp: 9, density: 999.78, specificHeat: 4.176, viscosity: 1.371301e-06 },
-            { temp: 10, density: 999.70, specificHeat: 4.172, viscosity: 1.330700e-06 },
-            { temp: 11, density: 999.61, specificHeat: 4.169, viscosity: 1.291255e-06 },
-            { temp: 12, density: 999.50, specificHeat: 4.165, viscosity: 1.252946e-06 },
-            { temp: 13, density: 999.38, specificHeat: 4.162, viscosity: 1.215753e-06 },
-            { temp: 14, density: 999.25, specificHeat: 4.159, viscosity: 1.179657e-06 },
-            { temp: 15, density: 999.10, specificHeat: 4.156, viscosity: 1.144637e-06 },
-            { temp: 16, density: 998.95, specificHeat: 4.154, viscosity: 1.110675e-06 },
-            { temp: 17, density: 998.78, specificHeat: 4.151, viscosity: 1.077750e-06 },
-            { temp: 18, density: 998.60, specificHeat: 4.149, viscosity: 1.045842e-06 },
-            { temp: 19, density: 998.41, specificHeat: 4.147, viscosity: 1.014932e-06 },
-            { temp: 20, density: 998.21, specificHeat: 4.144, viscosity: 9.850000e-07 },
-            { temp: 21, density: 998.00, specificHeat: 4.143, viscosity: 9.560257e-07 },
-            { temp: 22, density: 997.77, specificHeat: 4.141, viscosity: 9.279896e-07 },
-            { temp: 23, density: 997.54, specificHeat: 4.139, viscosity: 9.008719e-07 },
-            { temp: 24, density: 997.30, specificHeat: 4.137, viscosity: 8.746528e-07 },
-            { temp: 25, density: 997.05, specificHeat: 4.136, viscosity: 8.493125e-07 },
-            { temp: 26, density: 996.79, specificHeat: 4.134, viscosity: 8.248312e-07 },
-            { temp: 27, density: 996.52, specificHeat: 4.133, viscosity: 8.011891e-07 },
-            { temp: 28, density: 996.24, specificHeat: 4.132, viscosity: 7.783664e-07 },
-            { temp: 29, density: 995.95, specificHeat: 4.131, viscosity: 7.563433e-07 },
-            { temp: 30, density: 995.65, specificHeat: 4.130, viscosity: 7.351000e-07 },
-            { temp: 31, density: 995.34, specificHeat: 4.129, viscosity: 7.146167e-07 },
-            { temp: 32, density: 995.03, specificHeat: 4.128, viscosity: 6.948736e-07 },
-            { temp: 33, density: 994.70, specificHeat: 4.128, viscosity: 6.758509e-07 },
-            { temp: 34, density: 994.37, specificHeat: 4.127, viscosity: 6.575288e-07 },
-            { temp: 35, density: 994.03, specificHeat: 4.126, viscosity: 6.398875e-07 },
-            { temp: 36, density: 993.68, specificHeat: 4.126, viscosity: 6.229072e-07 },
-            { temp: 37, density: 993.33, specificHeat: 4.126, viscosity: 6.065681e-07 },
-            { temp: 38, density: 992.97, specificHeat: 4.125, viscosity: 5.908504e-07 },
-            { temp: 39, density: 992.59, specificHeat: 4.125, viscosity: 5.757343e-07 },
-            { temp: 40, density: 992.22, specificHeat: 4.125, viscosity: 5.612000e-07 },
-            { temp: 41, density: 991.83, specificHeat: 4.125, viscosity: 5.472277e-07 },
-            { temp: 42, density: 991.44, specificHeat: 4.125, viscosity: 5.337976e-07 },
-            { temp: 43, density: 991.03, specificHeat: 4.125, viscosity: 5.208899e-07 },
-            { temp: 44, density: 990.63, specificHeat: 4.125, viscosity: 5.084848e-07 },
-            { temp: 45, density: 990.21, specificHeat: 4.126, viscosity: 4.965625e-07 },
-            { temp: 46, density: 989.79, specificHeat: 4.126, viscosity: 4.851032e-07 },
-            { temp: 47, density: 989.36, specificHeat: 4.126, viscosity: 4.740871e-07 },
-            { temp: 48, density: 988.92, specificHeat: 4.127, viscosity: 4.634944e-07 },
-            { temp: 49, density: 988.48, specificHeat: 4.127, viscosity: 4.533053e-07 },
-            { temp: 50, density: 988.03, specificHeat: 4.128, viscosity: 4.435000e-07 },
-            { temp: 51, density: 987.57, specificHeat: 4.129, viscosity: 4.340587e-07 },
-            { temp: 52, density: 987.11, specificHeat: 4.129, viscosity: 4.249616e-07 },
-            { temp: 53, density: 986.64, specificHeat: 4.130, viscosity: 4.161889e-07 },
-            { temp: 54, density: 986.17, specificHeat: 4.131, viscosity: 4.077208e-07 },
-            { temp: 55, density: 985.68, specificHeat: 4.132, viscosity: 3.995375e-07 },
-            { temp: 56, density: 985.19, specificHeat: 4.133, viscosity: 3.916192e-07 },
-            { temp: 57, density: 984.70, specificHeat: 4.135, viscosity: 3.839461e-07 },
-            { temp: 58, density: 984.20, specificHeat: 4.136, viscosity: 3.764984e-07 },
-            { temp: 59, density: 983.69, specificHeat: 4.137, viscosity: 3.692563e-07 },
-            { temp: 60, density: 983.18, specificHeat: 4.139, viscosity: 3.622000e-07 },
-            { temp: 61, density: 982.66, specificHeat: 4.140, viscosity: 3.553097e-07 },
-            { temp: 62, density: 982.13, specificHeat: 4.142, viscosity: 3.485656e-07 },
-            { temp: 63, density: 981.60, specificHeat: 4.143, viscosity: 3.419479e-07 },
-            { temp: 64, density: 981.07, specificHeat: 4.145, viscosity: 3.354368e-07 },
-            { temp: 65, density: 980.52, specificHeat: 4.147, viscosity: 3.290125e-07 },
-            { temp: 66, density: 979.97, specificHeat: 4.149, viscosity: 3.226552e-07 },
-            { temp: 67, density: 979.42, specificHeat: 4.151, viscosity: 3.163451e-07 },
-            { temp: 68, density: 978.86, specificHeat: 4.153, viscosity: 3.100624e-07 },
-            { temp: 69, density: 978.29, specificHeat: 4.155, viscosity: 3.037873e-07 },
-            { temp: 70, density: 977.72, specificHeat: 4.158, viscosity: 2.975000e-07 },
-            { temp: 71, density: 977.14, specificHeat: 4.160, viscosity: 2.911807e-07 },
-            { temp: 72, density: 976.56, specificHeat: 4.163, viscosity: 2.848096e-07 },
-            { temp: 73, density: 975.97, specificHeat: 4.166, viscosity: 2.783669e-07 },
-            { temp: 74, density: 975.38, specificHeat: 4.168, viscosity: 2.718328e-07 },
-            { temp: 75, density: 974.78, specificHeat: 4.171, viscosity: 2.651875e-07 },
-            { temp: 76, density: 974.18, specificHeat: 4.175, viscosity: 2.584112e-07 },
-            { temp: 77, density: 973.57, specificHeat: 4.178, viscosity: 2.514841e-07 },
-            { temp: 78, density: 972.95, specificHeat: 4.181, viscosity: 2.443864e-07 },
-            { temp: 79, density: 972.33, specificHeat: 4.185, viscosity: 2.370983e-07 },
-            { temp: 80, density: 971.70, specificHeat: 4.188, viscosity: 2.296000e-07 },
-            { temp: 81, density: 971.07, specificHeat: 4.192, viscosity: 2.218717e-07 },
-            { temp: 82, density: 970.44, specificHeat: 4.196, viscosity: 2.138936e-07 },
-            { temp: 83, density: 969.80, specificHeat: 4.200, viscosity: 2.056459e-07 },
-            { temp: 84, density: 969.15, specificHeat: 4.205, viscosity: 1.971088e-07 },
-            { temp: 85, density: 968.50, specificHeat: 4.209, viscosity: 1.882625e-07 },
-            { temp: 86, density: 967.84, specificHeat: 4.214, viscosity: 1.790872e-07 },
-            { temp: 87, density: 967.18, specificHeat: 4.219, viscosity: 1.695631e-07 },
-            { temp: 88, density: 966.51, specificHeat: 4.224, viscosity: 1.596704e-07 },
-            { temp: 89, density: 965.84, specificHeat: 4.229, viscosity: 1.493893e-07 },
-            { temp: 90, density: 965.16, specificHeat: 4.234, viscosity: 1.387000e-07 },
-            { temp: 91, density: 964.48, specificHeat: 4.240, viscosity: 1.275827e-07 },
-            { temp: 92, density: 963.79, specificHeat: 4.246, viscosity: 1.160176e-07 },
-            { temp: 93, density: 963.10, specificHeat: 4.252, viscosity: 1.039849e-07 },
-            { temp: 94, density: 962.40, specificHeat: 4.258, viscosity: 9.146480e-08 },
-            { temp: 95, density: 961.70, specificHeat: 4.265, viscosity: 7.843750e-08 },
-            { temp: 96, density: 960.99, specificHeat: 4.272, viscosity: 6.488320e-08 },
-            { temp: 97, density: 960.28, specificHeat: 4.279, viscosity: 5.078210e-08 },
-            { temp: 98, density: 959.56, specificHeat: 4.286, viscosity: 3.611440e-08 },
-            { temp: 99, density: 958.84, specificHeat: 4.293, viscosity: 2.086030e-08 },
-            { temp: 100, density: 958.11, specificHeat: 4.301, viscosity: 5.000000e-09 }
+            { temp: 0, density: 999.84, specificHeat: 4.218, viscosity: 1.79e-6 },
+            { temp: 1, density: 999.89, specificHeat: 4.215, viscosity: 1.728e-6 },
+            { temp: 2, density: 999.94, specificHeat: 4.211, viscosity: 1.671e-6 },
+            { temp: 3, density: 999.955, specificHeat: 4.208, viscosity: 1.618e-6 },
+            { temp: 4, density: 999.97, specificHeat: 4.205, viscosity: 1.567e-6 },
+            { temp: 5, density: 999.965, specificHeat: 4.202, viscosity: 1.519e-6 },
+            { temp: 6, density: 999.94, specificHeat: 4.199, viscosity: 1.472e-6 },
+            { temp: 7, density: 999.895, specificHeat: 4.196, viscosity: 1.428e-6 },
+            { temp: 8, density: 999.85, specificHeat: 4.194, viscosity: 1.386e-6 },
+            { temp: 9, density: 999.79, specificHeat: 4.191, viscosity: 1.346e-6 },
+            { temp: 10, density: 999.73, specificHeat: 4.188, viscosity: 1.307e-6 },
+            { temp: 11, density: 999.615, specificHeat: 4.186, viscosity: 1.270e-6 },
+            { temp: 12, density: 999.5, specificHeat: 4.184, viscosity: 1.235e-6 },
+            { temp: 13, density: 999.37, specificHeat: 4.182, viscosity: 1.201e-6 },
+            { temp: 14, density: 999.24, specificHeat: 4.180, viscosity: 1.168e-6 },
+            { temp: 15, density: 999.099, specificHeat: 4.179, viscosity: 1.136e-6 },
+            { temp: 16, density: 998.94, specificHeat: 4.177, viscosity: 1.106e-6 },
+            { temp: 17, density: 998.77, specificHeat: 4.175, viscosity: 1.076e-6 },
+            { temp: 18, density: 998.6, specificHeat: 4.174, viscosity: 1.048e-6 },
+            { temp: 19, density: 998.415, specificHeat: 4.173, viscosity: 1.020e-6 },
+            { temp: 20, density: 998.23, specificHeat: 4.182, viscosity: 1.004e-6 },
+            { temp: 21, density: 998.0, specificHeat: 4.181, viscosity: 0.978e-6 },
+            { temp: 22, density: 997.77, specificHeat: 4.180, viscosity: 0.955e-6 },
+            { temp: 23, density: 997.535, specificHeat: 4.179, viscosity: 0.932e-6 },
+            { temp: 24, density: 997.3, specificHeat: 4.179, viscosity: 0.911e-6 },
+            { temp: 25, density: 997.044, specificHeat: 4.178, viscosity: 0.890e-6 },
+            { temp: 26, density: 996.78, specificHeat: 4.178, viscosity: 0.871e-6 },
+            { temp: 27, density: 996.505, specificHeat: 4.178, viscosity: 0.852e-6 },
+            { temp: 28, density: 996.23, specificHeat: 4.177, viscosity: 0.834e-6 },
+            { temp: 29, density: 995.95, specificHeat: 4.177, viscosity: 0.817e-6 },
+            { temp: 30, density: 995.67, specificHeat: 4.178, viscosity: 0.800e-6 },
+            { temp: 31, density: 995.35, specificHeat: 4.179, viscosity: 0.784e-6 },
+            { temp: 32, density: 995.03, specificHeat: 4.179, viscosity: 0.769e-6 },
+            { temp: 33, density: 994.7, specificHeat: 4.180, viscosity: 0.754e-6 },
+            { temp: 34, density: 994.37, specificHeat: 4.180, viscosity: 0.740e-6 },
+            { temp: 35, density: 994.03, specificHeat: 4.181, viscosity: 0.726e-6 },
+            { temp: 36, density: 993.69, specificHeat: 4.181, viscosity: 0.713e-6 },
+            { temp: 37, density: 993.33, specificHeat: 4.182, viscosity: 0.700e-6 },
+            { temp: 38, density: 992.97, specificHeat: 4.182, viscosity: 0.688e-6 },
+            { temp: 39, density: 992.605, specificHeat: 4.183, viscosity: 0.676e-6 },
+            { temp: 40, density: 992.24, specificHeat: 4.184, viscosity: 0.658e-6 },
+            { temp: 41, density: 991.86, specificHeat: 4.184, viscosity: 0.652e-6 },
+            { temp: 42, density: 991.47, specificHeat: 4.185, viscosity: 0.641e-6 },
+            { temp: 43, density: 991.07, specificHeat: 4.185, viscosity: 0.631e-6 },
+            { temp: 44, density: 990.66, specificHeat: 4.186, viscosity: 0.621e-6 },
+            { temp: 45, density: 990.25, specificHeat: 4.186, viscosity: 0.611e-6 },
+            { temp: 46, density: 989.82, specificHeat: 4.187, viscosity: 0.602e-6 },
+            { temp: 47, density: 989.4, specificHeat: 4.187, viscosity: 0.593e-6 },
+            { temp: 48, density: 988.69, specificHeat: 4.188, viscosity: 0.584e-6 },
+            { temp: 49, density: 988.52, specificHeat: 4.188, viscosity: 0.576e-6 },
+            { temp: 50, density: 988.07, specificHeat: 4.181, viscosity: 0.554e-6 },
+            { temp: 51, density: 987.62, specificHeat: 4.181, viscosity: 0.547e-6 },
+            { temp: 52, density: 987.15, specificHeat: 4.182, viscosity: 0.540e-6 },
+            { temp: 53, density: 986.69, specificHeat: 4.182, viscosity: 0.533e-6 },
+            { temp: 54, density: 986.21, specificHeat: 4.182, viscosity: 0.526e-6 },
+            { temp: 55, density: 985.73, specificHeat: 4.183, viscosity: 0.520e-6 },
+            { temp: 56, density: 985.25, specificHeat: 4.183, viscosity: 0.514e-6 },
+            { temp: 57, density: 984.75, specificHeat: 4.183, viscosity: 0.508e-6 },
+            { temp: 58, density: 984.25, specificHeat: 4.184, viscosity: 0.502e-6 },
+            { temp: 59, density: 983.75, specificHeat: 4.184, viscosity: 0.497e-6 },
+            { temp: 60, density: 983.284, specificHeat: 4.185, viscosity: 0.477e-6 },
+            { temp: 61, density: 982.72, specificHeat: 4.185, viscosity: 0.472e-6 },
+            { temp: 62, density: 982.2, specificHeat: 4.185, viscosity: 0.467e-6 },
+            { temp: 63, density: 981.67, specificHeat: 4.186, viscosity: 0.463e-6 },
+            { temp: 64, density: 981.13, specificHeat: 4.186, viscosity: 0.458e-6 },
+            { temp: 65, density: 980.63, specificHeat: 4.186, viscosity: 0.454e-6 },
+            { temp: 66, density: 980.05, specificHeat: 4.187, viscosity: 0.449e-6 },
+            { temp: 67, density: 979.5, specificHeat: 4.187, viscosity: 0.445e-6 },
+            { temp: 68, density: 978.94, specificHeat: 4.188, viscosity: 0.441e-6 },
+            { temp: 69, density: 978.38, specificHeat: 4.188, viscosity: 0.437e-6 },
+            { temp: 70, density: 977.899, specificHeat: 4.189, viscosity: 0.413e-6 },
+            { temp: 71, density: 977.23, specificHeat: 4.189, viscosity: 0.409e-6 },
+            { temp: 72, density: 976.66, specificHeat: 4.190, viscosity: 0.406e-6 },
+            { temp: 73, density: 976.07, specificHeat: 4.190, viscosity: 0.402e-6 },
+            { temp: 74, density: 975.48, specificHeat: 4.191, viscosity: 0.399e-6 },
+            { temp: 75, density: 974.849, specificHeat: 4.191, viscosity: 0.395e-6 },
+            { temp: 76, density: 974.29, specificHeat: 4.192, viscosity: 0.392e-6 },
+            { temp: 77, density: 973.68, specificHeat: 4.192, viscosity: 0.389e-6 },
+            { temp: 78, density: 973.07, specificHeat: 4.193, viscosity: 0.385e-6 },
+            { temp: 79, density: 972.45, specificHeat: 4.194, viscosity: 0.382e-6 },
+            { temp: 80, density: 971.84, specificHeat: 4.195, viscosity: 0.365e-6 },
+            { temp: 81, density: 971.21, specificHeat: 4.195, viscosity: 0.362e-6 },
+            { temp: 82, density: 970.57, specificHeat: 4.196, viscosity: 0.359e-6 },
+            { temp: 83, density: 969.94, specificHeat: 4.197, viscosity: 0.356e-6 },
+            { temp: 84, density: 969.3, specificHeat: 4.198, viscosity: 0.354e-6 },
+            { temp: 85, density: 968.57, specificHeat: 4.199, viscosity: 0.351e-6 },
+            { temp: 86, density: 968.0, specificHeat: 4.200, viscosity: 0.348e-6 },
+            { temp: 87, density: 967.34, specificHeat: 4.201, viscosity: 0.346e-6 },
+            { temp: 88, density: 966.68, specificHeat: 4.202, viscosity: 0.343e-6 },
+            { temp: 89, density: 966.01, specificHeat: 4.203, viscosity: 0.340e-6 },
+            { temp: 90, density: 965.344, specificHeat: 4.205, viscosity: 0.315e-6 },
+            { temp: 91, density: 964.67, specificHeat: 4.206, viscosity: 0.313e-6 },
+            { temp: 92, density: 963.99, specificHeat: 4.208, viscosity: 0.311e-6 },
+            { temp: 93, density: 963.3, specificHeat: 4.209, viscosity: 0.309e-6 },
+            { temp: 94, density: 962.61, specificHeat: 4.211, viscosity: 0.307e-6 },
+            { temp: 95, density: 961.816, specificHeat: 4.212, viscosity: 0.305e-6 },
+            { temp: 96, density: 961.22, specificHeat: 4.214, viscosity: 0.303e-6 },
+            { temp: 97, density: 960.51, specificHeat: 4.216, viscosity: 0.301e-6 },
+            { temp: 98, density: 959.81, specificHeat: 4.218, viscosity: 0.299e-6 },
+            { temp: 99, density: 959.09, specificHeat: 4.220, viscosity: 0.297e-6 },
+            { temp: 100, density: 958.38, specificHeat: 4.216, viscosity: 0.295e-6 }
         ];
 
         // ===== 管材规格数据库 =====
