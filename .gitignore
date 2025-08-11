@@ -1,0 +1,63 @@
+# 临时文件和日志
+*.tmp
+*.log
+*.bak
+temp_*
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE和编辑器文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node.js (如果将来使用)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 构建输出 (如果将来使用构建工具)
+dist/
+build/
+*.min.js
+*.min.css
+
+# 测试覆盖率报告
+coverage/
+*.lcov
+
+# 环境变量文件
+.env
+.env.local
+.env.development.local
+.env.test.local  
+.env.production.local
+
+# 压缩文件
+*.zip
+*.rar
+*.7z
+*.tar.gz
+
+# 备份文件
+*.backup
+*.old
+heating-pipe-calculator-v*-backup.html
+
+# 草稿和待删除文件
+draft-*
+todo-*
+delete-*
+
+# Claude Code 缓存
+.claude/
+
+# 发布脚本生成的临时文件
+changelog.md
+release-notes.txt

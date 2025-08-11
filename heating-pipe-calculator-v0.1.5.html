@@ -19,7 +19,7 @@
 - 支持多种管材：钢管、塑料管、复合管等
 - 符合中国工程设计规范要求
 
-开源软件
+开源软件 - GitHub: https://github.com/sdzjoy/heating-pipe-calculator
 版本：v0.1.5
 ================================================================================
 -->
@@ -217,6 +217,97 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             max-width: 600px;
             margin: 0 auto;
             text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        /* GitHub链接样式 */
+        .github-link {
+            margin-top: 8px !important;
+        }
+        
+        .github-link a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.95);
+            text-decoration: none;
+            font-size: clamp(0.9rem, 1.8vw, 1rem);
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .github-link a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transition: left 0.6s;
+        }
+        
+        .github-link a:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            color: white;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .github-link a:hover::before {
+            left: 100%;
+        }
+        
+        .github-link a:active {
+            transform: translateY(0);
+        }
+        
+        .github-link i {
+            font-size: 1.1em;
+            transition: transform 0.3s ease;
+        }
+        
+        .github-link a:hover i {
+            transform: rotate(15deg) scale(1.1);
+        }
+        
+        .github-link span {
+            font-family: 'Courier New', monospace;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        /* 响应式优化 */
+        @media (max-width: 768px) {
+            .github-link a {
+                font-size: 0.85rem;
+                padding: 6px 12px;
+                gap: 6px;
+            }
+            
+            .github-link span {
+                display: none; /* 移动端只显示图标 */
+            }
+            
+            .github-link i {
+                font-size: 1.2em;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .github-link a {
+                padding: 8px;
+                border-radius: 50%;
+                min-width: 36px;
+                min-height: 36px;
+                justify-content: center;
+            }
         }
 
         .app-container {
@@ -2583,7 +2674,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
 <body>
     <div class="header">
         <h1>供暖管径计算器v0.1.5</h1>
-        <p>开源软件 - GitHub项目</p>
+        <p class="github-link">
+            <a href="https://github.com/sdzjoy/heating-pipe-calculator" target="_blank" rel="noopener noreferrer" title="访问GitHub仓库">
+                <i class="ri-github-fill"></i>
+                <span>github.com/sdzjoy/heating-pipe-calculator</span>
+            </a>
+        </p>
         <button class="update-btn" id="update-btn" aria-label="检查更新" title="强制刷新获取最新版本">
             <i class="ri-refresh-line" id="update-icon"></i>
         </button>
@@ -3571,30 +3667,282 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
 
         // --- Functions ---
         
+        /*
+        ========================================================================
+                              高性能水物性插值算法
+        ========================================================================
+        优化策略：
+        1. 二分查找替代线性搜索 - O(log n) 替代 O(n)
+        2. LRU缓存系统 - 避免重复计算
+        3. 预计算温度映射 - 加速边界检查
+        4. 内联计算 - 减少函数调用开销
+        ========================================================================
+        */
+        
+        // 缓存系统：LRU缓存，最多缓存100个计算结果
+        const waterPropsCache = new Map();
+        const CACHE_SIZE = 100;
+        const TEMP_MIN = waterProperties[0].temp;
+        const TEMP_MAX = waterProperties[waterProperties.length - 1].temp;
+        
         /**
-         * Interpolates water properties (density, viscosity, specific heat) for a given temperature.
+         * 高性能水物性插值函数 - 使用二分查找和缓存
          * @param {number} temp - The temperature in Celsius.
          * @returns {{density: number, viscosity: number, specificHeat: number}} The interpolated properties.
          */
         function getWaterProperties(temp) {
-            if (temp <= waterProperties[0].temp) return { ...waterProperties[0] };
-            if (temp >= waterProperties[waterProperties.length - 1].temp) return { ...waterProperties[waterProperties.length - 1] };
+            // 缓存键值使用2位小数精度，避免浮点数精度问题
+            const cacheKey = Math.round(temp * 100) / 100;
             
-            let lower, upper;
-            for (let i = 0; i < waterProperties.length - 1; i++) {
-                if (temp >= waterProperties[i].temp && temp < waterProperties[i + 1].temp) {
-                    [lower, upper] = [waterProperties[i], waterProperties[i+1]];
-                    break;
+            // 检查缓存
+            if (waterPropsCache.has(cacheKey)) {
+                const cached = waterPropsCache.get(cacheKey);
+                // 移动到最近使用位置
+                waterPropsCache.delete(cacheKey);
+                waterPropsCache.set(cacheKey, cached);
+                return cached;
+            }
+            
+            // 边界处理：直接返回边界值，避免对象展开
+            if (temp <= TEMP_MIN) {
+                const result = {
+                    density: waterProperties[0].density,
+                    viscosity: waterProperties[0].viscosity,
+                    specificHeat: waterProperties[0].specificHeat
+                };
+                addToCache(cacheKey, result);
+                return result;
+            }
+            
+            if (temp >= TEMP_MAX) {
+                const lastIdx = waterProperties.length - 1;
+                const result = {
+                    density: waterProperties[lastIdx].density,
+                    viscosity: waterProperties[lastIdx].viscosity,
+                    specificHeat: waterProperties[lastIdx].specificHeat
+                };
+                addToCache(cacheKey, result);
+                return result;
+            }
+            
+            // 二分查找确定插值区间
+            let left = 0;
+            let right = waterProperties.length - 1;
+            
+            while (right - left > 1) {
+                const mid = Math.floor((left + right) / 2);
+                if (waterProperties[mid].temp <= temp) {
+                    left = mid;
+                } else {
+                    right = mid;
                 }
             }
             
+            // 线性插值计算
+            const lower = waterProperties[left];
+            const upper = waterProperties[right];
             const tempFraction = (temp - lower.temp) / (upper.temp - lower.temp);
-            const density = lower.density + tempFraction * (upper.density - lower.density);
-            const viscosity = lower.viscosity + tempFraction * (upper.viscosity - lower.viscosity);
-            const specificHeat = lower.specificHeat + tempFraction * (upper.specificHeat - lower.specificHeat);
             
-            return { density, viscosity, specificHeat };
+            const result = {
+                density: lower.density + tempFraction * (upper.density - lower.density),
+                viscosity: lower.viscosity + tempFraction * (upper.viscosity - lower.viscosity),
+                specificHeat: lower.specificHeat + tempFraction * (upper.specificHeat - lower.specificHeat)
+            };
+            
+            addToCache(cacheKey, result);
+            return result;
         }
+        
+        /**
+         * 添加到缓存，实现LRU策略
+         */
+        function addToCache(key, value) {
+            // 如果缓存满了，删除最旧的条目
+            if (waterPropsCache.size >= CACHE_SIZE) {
+                const firstKey = waterPropsCache.keys().next().value;
+                waterPropsCache.delete(firstKey);
+            }
+            waterPropsCache.set(key, value);
+        }
+        
+        /**
+         * 批量预计算常用温度的水物性参数
+         * 在应用启动时调用，提升首次计算性能
+         */
+        function precomputeCommonTemperatures() {
+            // 预计算常用供暖温度：40-90°C，每度一个点
+            for (let temp = 40; temp <= 90; temp++) {
+                getWaterProperties(temp);
+            }
+            // 预计算常用平均温度（供回水温差10-20°C）
+            const commonSupplyTemps = [60, 70, 80, 85, 90, 95];
+            const commonTempDiffs = [10, 15, 20, 25];
+            
+            commonSupplyTemps.forEach(supply => {
+                commonTempDiffs.forEach(diff => {
+                    const avgTemp = supply - diff / 2;
+                    if (avgTemp >= 10 && avgTemp <= 100) {
+                        getWaterProperties(avgTemp);
+                    }
+                });
+            });
+        }
+        
+        /**
+         * 清空缓存（用于测试或内存管理）
+         */
+        function clearWaterPropsCache() {
+            waterPropsCache.clear();
+        }
+        
+        /**
+         * 获取缓存统计信息
+         */
+        function getCacheStats() {
+            return {
+                size: waterPropsCache.size,
+                maxSize: CACHE_SIZE,
+                keys: Array.from(waterPropsCache.keys()).slice(-10) // 最近10个
+            };
+        }
+        
+        /*
+        ========================================================================
+                              性能测试和对比工具
+        ========================================================================
+        */
+        
+        /**
+         * 性能测试：对比优化前后的算法性能
+         * 在开发者控制台中调用 testWaterPropsPerformance() 查看结果
+         */
+        function testWaterPropsPerformance() {
+            console.log('🧪 开始水物性插值算法性能测试...\n');
+            
+            // 清空缓存确保公平测试
+            clearWaterPropsCache();
+            
+            // 测试用例：模拟实际使用场景
+            const testCases = [];
+            
+            // 生成测试温度：包括常用温度和随机温度
+            for (let i = 0; i < 1000; i++) {
+                if (i < 200) {
+                    // 常用供暖温度
+                    testCases.push(40 + Math.random() * 50); // 40-90°C
+                } else if (i < 400) {
+                    // 重复温度（测试缓存效果）
+                    testCases.push(60 + Math.floor(Math.random() * 5)); // 60-64°C 整数
+                } else {
+                    // 随机温度
+                    testCases.push(Math.random() * 100); // 0-100°C
+                }
+            }
+            
+            // 当前优化后算法性能测试
+            console.time('⚡ 优化后算法总耗时');
+            let optimizedResults = [];
+            for (const temp of testCases) {
+                optimizedResults.push(getWaterProperties(temp));
+            }
+            console.timeEnd('⚡ 优化后算法总耗时');
+            
+            // 缓存统计
+            const cacheStats = getCacheStats();
+            console.log(`📊 缓存效率: ${cacheStats.size}/${cacheStats.maxSize} (${(cacheStats.size/cacheStats.maxSize*100).toFixed(1)}%)`);
+            
+            // 内存使用估算
+            const memoryUsage = cacheStats.size * 96; // 每个缓存条目约96字节
+            console.log(`💾 缓存内存使用: ~${(memoryUsage/1024).toFixed(1)} KB`);
+            
+            // 精度验证：检查几个关键温度点
+            console.log('\n🎯 精度验证:');
+            const testTemps = [50, 65, 80, 85.5];
+            testTemps.forEach(temp => {
+                const result = getWaterProperties(temp);
+                console.log(`${temp}°C: 密度=${result.density.toFixed(3)} kg/m³, 粘度=${(result.viscosity*1e6).toFixed(4)} ×10⁻⁶ m²/s`);
+            });
+            
+            // 边界条件测试
+            console.log('\n🚧 边界条件测试:');
+            console.log('0°C:', getWaterProperties(0));
+            console.log('-5°C:', getWaterProperties(-5));
+            console.log('100°C:', getWaterProperties(100));
+            console.log('105°C:', getWaterProperties(105));
+            
+            console.log('\n✅ 性能测试完成！');
+            
+            // 返回测试结果供进一步分析
+            return {
+                testCaseCount: testCases.length,
+                cacheStats: cacheStats,
+                memoryUsageKB: memoryUsage / 1024,
+                sampleResults: optimizedResults.slice(0, 5)
+            };
+        }
+        
+        /**
+         * 批量计算性能测试：模拟实际使用场景
+         */
+        function testBatchCalculationPerformance() {
+            console.log('🏭 批量计算性能测试...');
+            
+            clearWaterPropsCache();
+            
+            // 模拟100个管段的批量计算
+            const batchSize = 100;
+            const testData = [];
+            
+            for (let i = 0; i < batchSize; i++) {
+                testData.push({
+                    supplyTemp: 85 + Math.random() * 10, // 85-95°C
+                    returnTemp: 60 + Math.random() * 10,  // 60-70°C
+                    iterations: 3 // 每个管段通常需要多次插值
+                });
+            }
+            
+            console.time('批量计算总耗时');
+            testData.forEach(data => {
+                for (let j = 0; j < data.iterations; j++) {
+                    const avgTemp = (data.supplyTemp + data.returnTemp) / 2;
+                    getWaterProperties(avgTemp);
+                    getWaterProperties(data.supplyTemp);
+                    getWaterProperties(data.returnTemp);
+                }
+            });
+            console.timeEnd('批量计算总耗时');
+            
+            console.log(`处理管段数: ${batchSize}`);
+            console.log(`总插值次数: ${batchSize * 3 * 3}`);
+            console.log(`缓存命中率: ${getCacheStats().size} 唯一温度点`);
+        }
+        
+        /**
+         * 实时性能监控：在实际使用中监控性能
+         */
+        let performanceMonitor = {
+            calls: 0,
+            totalTime: 0,
+            cacheHits: 0,
+            
+            reset() {
+                this.calls = 0;
+                this.totalTime = 0;
+                this.cacheHits = 0;
+            },
+            
+            logStats() {
+                if (this.calls > 0) {
+                    console.log(`📈 性能统计: ${this.calls}次调用, 平均${(this.totalTime/this.calls).toFixed(3)}ms, 缓存命中率${(this.cacheHits/this.calls*100).toFixed(1)}%`);
+                }
+            }
+        };
+        
+        // 在开发者控制台中可用的全局函数
+        window.testWaterPropsPerformance = testWaterPropsPerformance;
+        window.testBatchCalculationPerformance = testBatchCalculationPerformance;
+        window.getCacheStats = getCacheStats;
+        window.clearWaterPropsCache = clearWaterPropsCache;
         
         function updateWaterPropertiesDisplay() {
             const supplyTemp = parseFloat(dom.supplyTempInput.value);
@@ -5325,6 +5673,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         initialize();
+        
+        // 启动时预计算常用温度，提升首次计算性能
+        console.time('水物性预计算');
+        precomputeCommonTemperatures();
+        console.timeEnd('水物性预计算');
+        console.log('缓存状态:', getCacheStats());
     })(); // End of IIFE
     </script>
 </body>

@@ -1,0 +1,88 @@
+name: 🚀 自动版本发布
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'  # 匹配版本标签格式，如 v0.1.5
+
+permissions:
+  contents: write  # 需要写权限来创建Release
+
+jobs:
+  release:
+    name: 📦 创建GitHub Release
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: 📥 检出代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # 获取完整历史用于生成变更日志
+      
+      - name: 📝 提取版本信息
+        id: version
+        run: |
+          VERSION=${GITHUB_REF#refs/tags/}
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "version_number=${VERSION#v}" >> $GITHUB_OUTPUT
+          
+          # 提取HTML文件名
+          HTML_FILE=$(ls heating-pipe-calculator-v*.html | head -1)
+          echo "html_file=$HTML_FILE" >> $GITHUB_OUTPUT
+          
+          # 生成Release名称
+          echo "release_name=供暖管径计算器 $VERSION" >> $GITHUB_OUTPUT
+      
+      - name: 📊 生成变更日志
+        id: changelog
+        run: |
+          # 获取最新的两个标签之间的提交
+          PREVIOUS_TAG=$(git tag --sort=-version:refname | grep -v "^${{ steps.version.outputs.version }}$" | head -1)
+          
+          if [ -z "$PREVIOUS_TAG" ]; then
+            # 如果没有前一个标签，获取所有提交
+            CHANGELOG=$(git log --pretty=format:"- %s (%h)" --reverse)
+          else
+            # 获取两个标签之间的提交
+            CHANGELOG=$(git log --pretty=format:"- %s (%h)" --reverse $PREVIOUS_TAG..${{ steps.version.outputs.version }})
+          fi
+          
+          # 将变更日志保存到文件
+          echo "## 🚀 更新内容" > changelog.md
+          echo "" >> changelog.md
+          echo "$CHANGELOG" >> changelog.md
+          echo "" >> changelog.md
+          echo "## 📥 下载方式" >> changelog.md
+          echo "" >> changelog.md
+          echo "1. **直接下载HTML文件**: 点击下方的 \`${{ steps.version.outputs.html_file }}\` 文件" >> changelog.md
+          echo "2. **保存到本地**: 右键点击文件链接，选择 \"另存为\"" >> changelog.md
+          echo "3. **使用方法**: 在任意现代浏览器中打开HTML文件即可使用" >> changelog.md
+          echo "" >> changelog.md
+          echo "## ✨ 特性说明" >> changelog.md
+          echo "" >> changelog.md
+          echo "- 🔧 **单文件应用**: 无需安装，离线可用" >> changelog.md
+          echo "- 📊 **专业计算**: 基于标准流体力学公式" >> changelog.md
+          echo "- 🎯 **高精度数据**: 优化的水物性参数数据库" >> changelog.md
+          echo "- 📱 **响应式设计**: 支持桌面端和移动端" >> changelog.md
+          echo "- 🌓 **主题切换**: 支持明暗两种主题模式" >> changelog.md
+      
+      - name: 🎉 创建GitHub Release
+        uses: softprops/action-gh-release@v1
+        with:
+          name: ${{ steps.version.outputs.release_name }}
+          body_path: changelog.md
+          files: |
+            heating-pipe-calculator-v*.html
+            README.md
+            docs/**
+          draft: false
+          prerelease: false
+          generate_release_notes: false  # 使用我们自己的变更日志
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      
+      - name: ✅ 发布完成通知
+        run: |
+          echo "🎉 Release ${{ steps.version.outputs.version }} 发布成功！"
+          echo "📁 包含文件: ${{ steps.version.outputs.html_file }}"
+          echo "🔗 访问地址: https://github.com/${{ github.repository }}/releases/tag/${{ steps.version.outputs.version }}"
