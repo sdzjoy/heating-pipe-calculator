@@ -1,6 +1,6 @@
 <!--
 ================================================================================
-             供暖管径计算器 v0.1.4 - 专业暖通空调管道设计工具
+             供暖管径计算器 v0.1.5 - 专业暖通空调管道设计工具
 ================================================================================
 
 这是一个专为暖通空调工程师设计的供暖管道直径计算工具。
@@ -20,7 +20,7 @@
 - 符合中国工程设计规范要求
 
 开源软件
-版本：v0.1.4
+版本：v0.1.5
 ================================================================================
 -->
 
@@ -48,7 +48,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- 网页标题，会显示在浏览器标签页上 -->
-    <title>供暖管径计算器v0.1.4</title>
+    <title>供暖管径计算器v0.1.5</title>
     
     <!-- 
     引入RemixIcon图标库，提供各种漂亮的图标
@@ -2582,7 +2582,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
 </head>
 <body>
     <div class="header">
-        <h1>供暖管径计算器v0.1.4</h1>
+        <h1>供暖管径计算器v0.1.5</h1>
         <p>开源软件 - GitHub项目</p>
         <button class="update-btn" id="update-btn" aria-label="检查更新" title="强制刷新获取最新版本">
             <i class="ri-refresh-line" id="update-icon"></i>
@@ -3505,7 +3505,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         
         // Monitor changes in the radiator groups table to auto-add new types
         dom.radiatorGroupsTableBody.addEventListener('change', (e) => {
-            if (e.target.classList.contains('radiator-type-name')) {
+            if (e.target.classList.contains('radiator-group-type')) {
                 const newTypeName = e.target.value.trim().toUpperCase();
                 if (!newTypeName) return;
 
@@ -3514,7 +3514,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
 
                 if (!existingTypes.includes(newTypeName)) {
                     addRadiatorTypeRow('', newTypeName);
-                    showToast(`已自动创建新类型 "${newTypeName}"，请在左侧补充其散热量`, 'success');
+                    showToast(`已自动创建新类型 "${newTypeName}"，请在左侧补充其散热量 (W/片)`, 'success');
                 }
             }
         });
@@ -3848,10 +3848,15 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
         
         function addRadiatorGroupRow() {
+            // 获取第一个已定义的散热器类型，如果没有则使用空值
+            const firstRadiatorType = dom.radiatorTypesTableBody.rows.length > 0 
+                ? dom.radiatorTypesTableBody.rows[0].querySelector('.radiator-type-name').value 
+                : '';
+            
             const newRow = dom.radiatorGroupsTableBody.insertRow();
             newRow.innerHTML = `
                 <td class="row-number"></td>
-                <td><input type="text" class="radiator-group-type" placeholder="例如: A" value="A"></td>
+                <td><input type="text" class="radiator-group-type" placeholder="请先定义散热器类型" value="${firstRadiatorType}"></td>
                 <td><input type="number" class="radiator-group-pieces" value="10"></td>
                 <td class="action-cell">
                     <button class="delete-row-btn" title="删除此组" aria-label="删除此组"><i class="ri-delete-bin-line"></i></button>
