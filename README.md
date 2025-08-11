@@ -1,4 +1,4 @@
-# Heating Pipe Calculator v0.1.3
+# Heating Pipe Calculator v0.1.4
 ## 供暖管径计算器
 
 <div align="center">
@@ -22,11 +22,11 @@ A professional heating pipe diameter calculation tool designed for HVAC engineer
 
 ### 📥 Download | 下载
 
-**Latest Version v0.1.3 | 最新版本 v0.1.3:**
+**Latest Version v0.1.4 | 最新版本 v0.1.4:**
 
-- **[⬇️ Download v0.1.3](https://github.com/sdzjoy/heating-pipe-calculator/releases/latest/download/heating-pipe-calculator-v0.1.3.html)**
+- **[⬇️ Download v0.1.4](https://github.com/sdzjoy/heating-pipe-calculator/releases/latest/download/heating-pipe-calculator-v0.1.4.html)**
 - **[🔗 View All Releases | 查看所有版本](https://github.com/sdzjoy/heating-pipe-calculator/releases)**
-- **[📋 Raw File | 源文件](https://raw.githubusercontent.com/sdzjoy/heating-pipe-calculator/main/heating-pipe-calculator-v0.1.3.html)**
+- **[📋 Raw File | 源文件](https://raw.githubusercontent.com/sdzjoy/heating-pipe-calculator/main/heating-pipe-calculator-v0.1.4.html)**
 
 ### 🚀 Getting Started | 开始使用
 
@@ -54,7 +54,7 @@ A professional heating pipe diameter calculation tool designed for HVAC engineer
 
 ## Usage | 使用方法
 
-1. Open `heating-pipe-calculator-v0.1.3.html` directly in your browser | 直接在浏览器中打开 `heating-pipe-calculator-v0.1.3.html` 文件
+1. Open `heating-pipe-calculator-v0.1.4.html` directly in your browser | 直接在浏览器中打开 `heating-pipe-calculator-v0.1.4.html` 文件
 2. Select calculation mode (single pipe/batch/loop calculation) | 选择计算模式（单管/批量/环路计算）
 3. Input relevant parameters (temperature, flow rate, pipe material, etc.) | 输入相关参数（温度、流量、管材等）
 4. Click calculate button to get results | 点击计算按钮获取结果
@@ -69,7 +69,12 @@ A professional heating pipe diameter calculation tool designed for HVAC engineer
 
 ## Version History | 版本历史
 
-### v0.1.3 (Latest | 最新版本)
+### v0.1.4 (Latest | 最新版本)
+- **🚀 UI Enhancement | 界面优化**:
+  - Loop mode radiator groups now default to "A" type instead of blank | 环路模式散热器组默认为“A”型而非空白
+  - Improved user experience for manual radiator group addition | 优化手动添加散热器组的用户体验
+
+### v0.1.3
 - **🔧 Data Precision Fix | 数据精度修复**: 
   - Restored original high-precision water property database | 恢复原始高精度水物性参数数据库
   - Fixed viscosity calculation errors (reduced from 98.3% to <1% error) | 修复粘度计算误差（从98.3%降至<1%误差）
