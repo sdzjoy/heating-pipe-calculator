@@ -1,4 +1,4 @@
-# Heating Pipe Calculator v0.1.4
+# Heating Pipe Calculator v0.1.5
 ## 供暖管径计算器
 
 <div align="center">
@@ -22,11 +22,11 @@ A professional heating pipe diameter calculation tool designed for HVAC engineer
 
 ### 📥 Download | 下载
 
-**Latest Version v0.1.4 | 最新版本 v0.1.4:**
+**Latest Version v0.1.5 | 最新版本 v0.1.5:**
 
-- **[⬇️ Download v0.1.4](https://github.com/sdzjoy/heating-pipe-calculator/releases/latest/download/heating-pipe-calculator-v0.1.4.html)**
+- **[⬇️ Download v0.1.5](https://github.com/sdzjoy/heating-pipe-calculator/releases/latest/download/heating-pipe-calculator-v0.1.5.html)**
 - **[🔗 View All Releases | 查看所有版本](https://github.com/sdzjoy/heating-pipe-calculator/releases)**
-- **[📋 Raw File | 源文件](https://raw.githubusercontent.com/sdzjoy/heating-pipe-calculator/main/heating-pipe-calculator-v0.1.4.html)**
+- **[📋 Raw File | 源文件](https://raw.githubusercontent.com/sdzjoy/heating-pipe-calculator/main/heating-pipe-calculator-v0.1.5.html)**
 
 ### 🚀 Getting Started | 开始使用
 
@@ -54,7 +54,7 @@ A professional heating pipe diameter calculation tool designed for HVAC engineer
 
 ## Usage | 使用方法
 
-1. Open `heating-pipe-calculator-v0.1.4.html` directly in your browser | 直接在浏览器中打开 `heating-pipe-calculator-v0.1.4.html` 文件
+1. Open `heating-pipe-calculator-v0.1.5.html` directly in your browser | 直接在浏览器中打开 `heating-pipe-calculator-v0.1.5.html` 文件
 2. Select calculation mode (single pipe/batch/loop calculation) | 选择计算模式（单管/批量/环路计算）
 3. Input relevant parameters (temperature, flow rate, pipe material, etc.) | 输入相关参数（温度、流量、管材等）
 4. Click calculate button to get results | 点击计算按钮获取结果
@@ -69,9 +69,15 @@ A professional heating pipe diameter calculation tool designed for HVAC engineer
 
 ## Version History | 版本历史
 
-### v0.1.4 (Latest | 最新版本)
+### v0.1.5 (Latest | 最新版本)
 - **🚀 UI Enhancement | 界面优化**:
-  - Loop mode radiator groups now default to "A" type instead of blank | 环路模式散热器组默认为“A”型而非空白
+  - Auto-populate radiator group with first defined type instead of fixed "A" | 散热器组自动使用第一个已定义类型而非固定"A"
+  - Auto-create radiator types when manually entered in groups | 在散热器组中手动输入类型时自动创建散热器类型
+  - Enhanced user prompts for completing heat output specifications | 完善散热量规格完成提示
+
+### v0.1.4
+- **🚀 UI Enhancement | 界面优化**:
+  - Loop mode radiator groups now default to "A" type instead of blank | 环路模式散热器组默认为"A"型而非空白
   - Improved user experience for manual radiator group addition | 优化手动添加散热器组的用户体验
 
 ### v0.1.3
