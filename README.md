@@ -1,5 +1,5 @@
-# Heating Pipe Calculator v0.1.6
-## 供暖管径计算器
+# Hot Water Heating Pipe Calculator v0.1.6
+## 热水供暖管径计算器
 
 <div align="center">
 
@@ -14,9 +14,9 @@
 
 ## About | 项目简介
 
-A professional heating pipe diameter calculation tool designed for HVAC engineers. Based on standard fluid dynamics formulas and engineering thermodynamics principles, it accurately calculates the optimal diameter of pipes in heating systems to ensure efficient and economical system operation.
+A professional hot water heating pipe diameter calculation tool designed for HVAC engineers. Based on standard fluid dynamics formulas and engineering thermodynamics principles, it accurately calculates the optimal diameter of pipes in hot water heating systems to ensure efficient and economical system operation.
 
-这是一个专为暖通空调工程师设计的供暖管道直径计算工具。软件基于标准的流体力学公式和工程热力学原理，能够准确计算出供暖系统中管道的最优直径，确保系统运行高效、经济。
+这是一个专为暖通空调工程师设计的热水供暖管道直径计算工具。软件基于标准的流体力学公式和工程热力学原理，能够准确计算出热水供暖系统中管道的最优直径，确保系统运行高效、经济。
 
 ## Quick Start | 快速开始
 
@@ -98,7 +98,7 @@ A professional heating pipe diameter calculation tool designed for HVAC engineer
 - **❌ Known Issues | 已知问题**: IAPWS data precision issues (fixed in v0.1.3) | IAPWS数据精度问题（v0.1.3已修复）
 
 ### v0.1.1
-- **🎉 Initial Release | 初始版本**: Complete heating pipe calculator with all core features | 包含所有核心功能的完整供暖管径计算器
+- **🎉 Initial Release | 初始版本**: Complete hot water heating pipe calculator with all core features | 包含所有核心功能的完整热水供暖管径计算器
 
 ## Browser Compatibility | 浏览器兼容性
 
