@@ -1,6 +1,6 @@
 <!--
 ================================================================================
-             供暖管径计算器 v0.1.5 - 专业暖通空调管道设计工具
+             供暖管径计算器 v0.1.6 - 专业暖通空调管道设计工具
 ================================================================================
 
 这是一个专为暖通空调工程师设计的供暖管道直径计算工具。
@@ -20,7 +20,7 @@
 - 符合中国工程设计规范要求
 
 开源软件 - GitHub: https://github.com/sdzjoy/heating-pipe-calculator
-版本：v0.1.5
+版本：v0.1.6
 ================================================================================
 -->
 
@@ -48,7 +48,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- 网页标题，会显示在浏览器标签页上 -->
-    <title>供暖管径计算器v0.1.5</title>
+    <title>供暖管径计算器v0.1.6</title>
     
     <!-- 
     引入RemixIcon图标库，提供各种漂亮的图标
@@ -2673,7 +2673,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
 </head>
 <body>
     <div class="header">
-        <h1>供暖管径计算器v0.1.5</h1>
+        <h1>供暖管径计算器v0.1.6</h1>
         <p class="github-link">
             <a href="https://github.com/sdzjoy/heating-pipe-calculator" target="_blank" rel="noopener noreferrer" title="访问GitHub仓库">
                 <i class="ri-github-fill"></i>
@@ -4455,7 +4455,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
 
         function exportBatchResultsToCSV() {
             const table = document.getElementById('batch-result-table');
-            let csv = [Array.from(table.querySelectorAll('th')).map(th => `"${th.innerText.replace(/\s+/g, ' ')}"`).join(',')];
+            let csv = [Array.from(table.querySelectorAll('th')).map((th, index) => {
+                if (index === 0) { // 第一列（序号），添加制表符前缀
+                    return `"\t${th.innerText.replace(/\s+/g, ' ')}"`;
+                }
+                return `"${th.innerText.replace(/\s+/g, ' ')}"`;
+            }).join(',')];
             
             const rows = table.querySelectorAll('tbody tr');
             let currentPipeSize = '';
@@ -4468,10 +4473,15 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 if (cells.length === 6) { // Full row
                     currentIndex = cells[0].textContent;
                     currentPipeSize = cells[3].textContent.replace(/\s+/g, ' ').trim(); // Clean up the text
-                    rowDataArray = cells.map(td => `"${td.innerText.replace(/\s+/g, ' ')}"`);
+                    rowDataArray = cells.map((td, index) => {
+                        if (index === 0) { // 管段序号列，添加制表符前缀强制Excel识别为文本
+                            return `"\t${td.innerText.replace(/\s+/g, ' ')}"`;
+                        }
+                        return `"${td.innerText.replace(/\s+/g, ' ')}"`;
+                    });
                 } else { // Row with merged cells
                     rowDataArray = [
-                        `"${currentIndex}"`,
+                        `"\t${currentIndex}"`, // 管段序号列，添加制表符前缀
                         ...cells.slice(0, 2).map(td => `"${td.innerText}"`),
                         `"${currentPipeSize}"`,
                         ...cells.slice(2).map(td => `"${td.innerText}"`)
@@ -4501,7 +4511,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             
             // Process Supply Table
             csv.push('"供水管计算结果"');
-            const supplyHeaders = Array.from(supplyTable.querySelectorAll('th')).map(th => `"${th.innerText}"`).join(',');
+            const supplyHeaders = Array.from(supplyTable.querySelectorAll('th')).map((th, index) => {
+                if (index === 0) { // 第一列（管段名），添加制表符前缀
+                    return `"\t${th.innerText}"`;
+                }
+                return `"${th.innerText}"`;
+            }).join(',');
             csv.push(supplyHeaders);
             let currentSupplyPipeSize = '';
             let currentSupplyIndex = '';
@@ -4511,10 +4526,15 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 if (cells.length === 4) { // Full row
                     currentSupplyIndex = cells[0].textContent;
                     currentSupplyPipeSize = cells[3].textContent.replace(/\s+/g, ' ').trim();
-                    rowDataArray = cells.map(td => `"${td.innerText.replace(/\s+/g, ' ')}"`);
+                    rowDataArray = cells.map((td, index) => {
+                        if (index === 0) { // 管段序号列，添加制表符前缀强制Excel识别为文本
+                            return `"\t${td.innerText.replace(/\s+/g, ' ')}"`;
+                        }
+                        return `"${td.innerText.replace(/\s+/g, ' ')}"`;
+                    });
                 } else { // Row with merged cells
                     rowDataArray = [
-                        `"${currentSupplyIndex}"`,
+                        `"\t${currentSupplyIndex}"`, // 管段序号列，添加制表符前缀
                         ...cells.slice(0, 2).map(td => `"${td.innerText}"`),
                         `"${currentSupplyPipeSize}"`
                     ];
@@ -4526,7 +4546,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
 
             // Process Return Table
             csv.push('"回水管计算结果"');
-            const returnHeaders = Array.from(returnTable.querySelectorAll('th')).map(th => `"${th.innerText}"`).join(',');
+            const returnHeaders = Array.from(returnTable.querySelectorAll('th')).map((th, index) => {
+                if (index === 0) { // 第一列（管段名），添加制表符前缀
+                    return `"\t${th.innerText}"`;
+                }
+                return `"${th.innerText}"`;
+            }).join(',');
             csv.push(returnHeaders);
             let currentReturnPipeSize = '';
             let currentReturnIndex = '';
@@ -4536,10 +4561,15 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 if (cells.length === 4) { // Full row
                     currentReturnIndex = cells[0].textContent;
                     currentReturnPipeSize = cells[3].textContent.replace(/\s+/g, ' ').trim();
-                    rowDataArray = cells.map(td => `"${td.innerText.replace(/\s+/g, ' ')}"`);
+                    rowDataArray = cells.map((td, index) => {
+                        if (index === 0) { // 管段序号列，添加制表符前缀强制Excel识别为文本
+                            return `"\t${td.innerText.replace(/\s+/g, ' ')}"`;
+                        }
+                        return `"${td.innerText.replace(/\s+/g, ' ')}"`;
+                    });
                 } else { // Row with merged cells
                      rowDataArray = [
-                        `"${currentReturnIndex}"`,
+                        `"\t${currentReturnIndex}"`, // 管段序号列，添加制表符前缀
                         ...cells.slice(0, 2).map(td => `"${td.innerText}"`),
                         `"${currentReturnPipeSize}"`
                     ];
