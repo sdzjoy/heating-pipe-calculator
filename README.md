@@ -1,4 +1,4 @@
-# Hot Water Heating Pipe Calculator v0.1.6
+# Hot Water Heating Pipe Calculator v0.1.7
 ## 热水供暖管径计算器
 
 <div align="center">
@@ -22,11 +22,11 @@ A professional hot water heating pipe diameter calculation tool designed for HVA
 
 ### 📥 Download | 下载
 
-**Latest Version v0.1.6 | 最新版本 v0.1.6:**
+**Latest Version v0.1.7 | 最新版本 v0.1.7:**
 
-- **[⬇️ Download v0.1.6](https://github.com/sdzjoy/heating-pipe-calculator/releases/latest/download/heating-pipe-calculator-v0.1.6.html)**
+- **[⬇️ Download v0.1.7](https://github.com/sdzjoy/heating-pipe-calculator/releases/latest/download/heating-pipe-calculator-v0.1.7.html)**
 - **[🔗 View All Releases | 查看所有版本](https://github.com/sdzjoy/heating-pipe-calculator/releases)**
-- **[📋 Raw File | 源文件](https://raw.githubusercontent.com/sdzjoy/heating-pipe-calculator/main/heating-pipe-calculator-v0.1.6.html)**
+- **[📋 Raw File | 源文件](https://raw.githubusercontent.com/sdzjoy/heating-pipe-calculator/main/heating-pipe-calculator-v0.1.7.html)**
 
 ### 🚀 Getting Started | 开始使用
 
@@ -54,7 +54,7 @@ A professional hot water heating pipe diameter calculation tool designed for HVA
 
 ## Usage | 使用方法
 
-1. Open `heating-pipe-calculator-v0.1.6.html` directly in your browser | 直接在浏览器中打开 `heating-pipe-calculator-v0.1.6.html` 文件
+1. Open `heating-pipe-calculator-v0.1.7.html` directly in your browser | 直接在浏览器中打开 `heating-pipe-calculator-v0.1.7.html` 文件
 2. Select calculation mode (single pipe/batch/loop calculation) | 选择计算模式（单管/批量/环路计算）
 3. Input relevant parameters (temperature, flow rate, pipe material, etc.) | 输入相关参数（温度、流量、管材等）
 4. Click calculate button to get results | 点击计算按钮获取结果
@@ -69,7 +69,13 @@ A professional hot water heating pipe diameter calculation tool designed for HVA
 
 ## Version History | 版本历史
 
-### v0.1.6 (Latest | 最新版本)
+### v0.1.7 (Latest | 最新版本)
+- **🏷️ Name Update | 名称更新**:
+  - Updated software name from "供暖管径计算器" to "热水供暖管径计算器" | 将软件名称从“供暖管径计算器”更新为“热水供暖管径计算器”
+  - English name updated to "Hot Water Heating Pipe Calculator" | 英文名称更新为“Hot Water Heating Pipe Calculator”
+  - Clarified that the tool is specifically for hot water heating systems | 明确说明该工具专用于热水供暖系统
+
+### v0.1.6
 - **🐛 Bug Fix | Bug修复**:
   - Fixed CSV export issue where pipe segment numbers were incorrectly recognized as dates by Excel | 修复CSV导出中管段序号被Excel误认为日期的问题
   - Added tab prefix to pipe segment numbers in CSV exports to force text format | 在CSV导出中为管段序号添加制表符前缀强制文本格式
