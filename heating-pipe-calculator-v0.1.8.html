@@ -1,6 +1,6 @@
 <!--
 ================================================================================
-             热水供暖管径计算器 v0.1.7 - 专业暖通空调管道设计工具
+             热水供暖管径计算器 v0.1.8 - 专业暖通空调管道设计工具
 ================================================================================
 
 这是一个专为暖通空调工程师设计的供暖管道直径计算工具。
@@ -20,7 +20,7 @@
 - 符合中国工程设计规范要求
 
 开源软件 - GitHub: https://github.com/sdzjoy/heating-pipe-calculator
-版本：v0.1.7
+版本：v0.1.8
 ================================================================================
 -->
 
@@ -48,7 +48,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- 网页标题，会显示在浏览器标签页上 -->
-    <title>热水供暖管径计算器v0.1.7</title>
+    <title>热水供暖管径计算器v0.1.8</title>
     
     <!-- 
     引入RemixIcon图标库，提供各种漂亮的图标
@@ -476,6 +476,17 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         
         html.dark button.secondary:hover {
             background-color: rgba(255,255,255,0.1);
+        }
+        
+        /* 清空按钮的暗色模式样式 */
+        html.dark #clear-radiator-groups-btn {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+            border-color: #ef4444 !important;
+        }
+        
+        html.dark #clear-radiator-groups-btn:hover {
+            background: linear-gradient(135deg, #f87171 0%, #ef4444 100%) !important;
+            border-color: #f87171 !important;
         }
 
         .results {
@@ -2673,7 +2684,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
 </head>
 <body>
     <div class="header">
-        <h1>热水供暖管径计算器v0.1.7</h1>
+        <h1>热水供暖管径计算器v0.1.8</h1>
         <p class="github-link">
             <a href="https://github.com/sdzjoy/heating-pipe-calculator" target="_blank" rel="noopener noreferrer" title="访问GitHub仓库">
                 <i class="ri-github-fill"></i>
@@ -2937,7 +2948,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                                 <tbody></tbody>
                             </table>
                         </div>
-                         <button id="add-radiator-group-btn" class="secondary" style="width:auto; padding: 8px 15px; font-size: 0.9rem;"><i class="ri-add-line"></i> 添加散热器组</button>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <button id="add-radiator-group-btn" class="secondary" style="width:auto; padding: 8px 15px; font-size: 0.9rem;"><i class="ri-add-line"></i> 添加散热器组</button>
+                            <button id="clear-radiator-groups-btn" class="secondary" style="width:auto; padding: 8px 15px; font-size: 0.9rem; background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); color: white; border-color: #dc2626;"><i class="ri-delete-bin-line"></i> 一键清空</button>
+                        </div>
                     </div>
                 </div>
                 <div class="loop-actions">
@@ -3132,6 +3146,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             addRadiatorTypeBtn: document.getElementById('add-radiator-type-btn'),       // "添加散热器类型"按钮
             radiatorTypesTableBody: document.querySelector('#radiator-types-table tbody'), // 散热器类型表格
             addRadiatorGroupBtn: document.getElementById('add-radiator-group-btn'),     // "添加散热器组"按钮  
+            clearRadiatorGroupsBtn: document.getElementById('clear-radiator-groups-btn'), // "一键清空散热器组"按钮
             radiatorGroupsTableBody: document.querySelector('#radiator-groups-table tbody'), // 散热器组表格
             
             // === 结果显示区域 ===
@@ -3584,6 +3599,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         // Loop Mode Listeners
         dom.addRadiatorTypeBtn.addEventListener('click', () => addRadiatorTypeRow());
         dom.addRadiatorGroupBtn.addEventListener('click', addRadiatorGroupRow);
+        dom.clearRadiatorGroupsBtn.addEventListener('click', clearAllRadiatorGroups);
         dom.radiatorGroupsTableBody.addEventListener('paste', (e) => handlePaste(e));
         dom.exportBatchCsvBtn.addEventListener('click', exportBatchResultsToCSV);
         dom.exportLoopCsvBtn.addEventListener('click', exportLoopResultsToCSV);
@@ -4216,6 +4232,22 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             });
             updateRadiatorGroupNumbers();
             return newRow;
+        }
+        
+        function clearAllRadiatorGroups() {
+            // 检查是否有散热器组数据
+            const rowCount = dom.radiatorGroupsTableBody.rows.length;
+            if (rowCount === 0) {
+                showToast('当前没有散热器组数据需要清空', 'error');
+                return;
+            }
+            
+            // 确认对话框
+            if (confirm(`确定要清空所有 ${rowCount} 个散热器组吗？此操作不可撤销。`)) {
+                // 清空表格内容
+                dom.radiatorGroupsTableBody.innerHTML = '';
+                showToast(`已清空 ${rowCount} 个散热器组`, 'success');
+            }
         }
 
         function updateRadiatorGroupNumbers() {
