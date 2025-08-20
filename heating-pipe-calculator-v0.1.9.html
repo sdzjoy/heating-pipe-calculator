@@ -108,19 +108,19 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             --warning-color: #ffaa00;        /* 警告色：霓虹橙，用于警告提示 */
             --error-color: #ff4444;          /* 错误色：霓虹红，用于错误提示 */
             
-            /* === 科技感浅色主题颜色（保留用于切换） === */
-            --light-bg: #0a0a0f;             /* 深色背景：深蓝灰 */
-            --light-surface: #151520;        /* 深色表面：稍亮的深蓝灰，用于卡片背景 */
-            --light-border: #2a2a40;         /* 深色边框：深蓝灰边框 */
-            --light-text: #ffffff;           /* 白色文字确保可读性 */
-            --light-text-secondary: #b0b0d0; /* 浅紫灰文字，用于说明文字 */
+            /* === 亮色模式科技感主题 === */
+            --light-bg: #f8fafc;             /* 浅灰白色背景 */
+            --light-surface: #ffffff;        /* 纯白卡片背景 */
+            --light-border: #e2e8f0;         /* 浅灰边框 */
+            --light-text: #1a202c;           /* 深色主文字 */
+            --light-text-secondary: #4a5568; /* 中等深度次要文字 */
             
-            /* === 深色科技主题颜色 === */
-            --dark-bg: #000011;              /* 深空蓝背景 */
-            --dark-surface: #111122;         /* 深空蓝表面，用于卡片 */
-            --dark-border: #333344;          /* 深蓝边框 */
+            /* === 深色模式科技感主题 === */
+            --dark-bg: #0a0a0f;              /* 深色背景：深蓝灰 */
+            --dark-surface: #151520;         /* 深色表面：稍亮的深蓝灰，用于卡片背景 */
+            --dark-border: #2a2a40;          /* 深色边框：深蓝灰边框 */
             --dark-text: #ffffff;            /* 白色主文字确保在深色背景下可读 */
-            --dark-text-secondary: #9999bb;  /* 淡紫灰文字 */
+            --dark-text-secondary: #b0b0d0;  /* 浅紫灰色次要文字 */
             
             /* === 尺寸和间距定义 === */
             --padding-desktop: 25px;         /* 桌面端内边距 */
@@ -165,13 +165,13 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         定义整个网页的基本外观和布局
         */
         body {
-            /* 科技感动态背景 */
+            /* 亮色模式：优雅科技感背景 */
             background: 
-                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.05) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(255, 0, 128, 0.05) 0%, transparent 50%),
-                radial-gradient(circle at 40% 80%, rgba(0, 255, 136, 0.03) 0%, transparent 50%),
-                linear-gradient(135deg, var(--dark-bg) 0%, #0a0a1a 50%, var(--dark-bg) 100%);
-            color: var(--dark-text);            
+                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.02) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 0, 128, 0.02) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(0, 255, 136, 0.015) 0%, transparent 50%),
+                linear-gradient(135deg, var(--light-bg) 0%, #f1f5f9 50%, var(--light-bg) 100%);
+            color: var(--light-text);            
             line-height: 1.6;                  
             padding: min(5vw, 20px);           
             max-width: 1200px;                 
@@ -183,8 +183,26 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             animation: backgroundShift 20s ease-in-out infinite;
         }
         
-        /* 科技感背景动画 */
+        /* 亮色模式背景动画 */
         @keyframes backgroundShift {
+            0%, 100% { 
+                background: 
+                    radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.02) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(255, 0, 128, 0.02) 0%, transparent 50%),
+                    radial-gradient(circle at 40% 80%, rgba(0, 255, 136, 0.015) 0%, transparent 50%),
+                    linear-gradient(135deg, var(--light-bg) 0%, #f1f5f9 50%, var(--light-bg) 100%);
+            }
+            50% { 
+                background: 
+                    radial-gradient(circle at 80% 30%, rgba(0, 212, 255, 0.03) 0%, transparent 50%),
+                    radial-gradient(circle at 20% 70%, rgba(255, 0, 128, 0.03) 0%, transparent 50%),
+                    radial-gradient(circle at 60% 20%, rgba(0, 255, 136, 0.02) 0%, transparent 50%),
+                    linear-gradient(135deg, #f1f5f9 0%, var(--light-bg) 50%, #f1f5f9 100%);
+            }
+        }
+        
+        /* 深色模式背景动画 */
+        @keyframes backgroundShiftDark {
             0%, 100% { 
                 background: 
                     radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.05) 0%, transparent 50%),
@@ -223,34 +241,58 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         这是通过JavaScript动态添加/移除dark类来实现主题切换
         */
         html.dark body {
-            background-color: var(--dark-bg);   /* 使用深色背景 */
-            color: var(--dark-text);            /* 使用深色主题文字颜色 */
+            /* 深色模式：酷炫科技感背景 */
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 0, 128, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(0, 255, 136, 0.03) 0%, transparent 50%),
+                linear-gradient(135deg, var(--dark-bg) 0%, #0a0a1a 50%, var(--dark-bg) 100%) !important;
+            color: var(--dark-text) !important;            
+            animation: backgroundShiftDark 20s ease-in-out infinite !important;
         }
 
         .header {
             text-align: center;
             margin-bottom: 30px;
             padding: 35px 20px;
-            /* 科技感霓虹渐变背景 */
+            /* 亮色模式：精致科技感设计 */
+            background: 
+                linear-gradient(135deg, 
+                    rgba(0, 212, 255, 0.06) 0%, 
+                    rgba(255, 0, 128, 0.04) 50%, 
+                    rgba(0, 255, 136, 0.06) 100%
+                ),
+                linear-gradient(45deg, var(--light-surface) 0%, #ffffff 100%);
+            color: var(--light-text);
+            border-radius: var(--border-radius);
+            /* 亮色模式阴影 */
+            box-shadow: 
+                0 4px 20px rgba(0, 212, 255, 0.08),
+                0 2px 10px rgba(0, 0, 0, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--light-border);
+            animation: slideInUp 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55), 
+                       headerGlow 3s ease-in-out infinite alternate;
+        }
+        
+        html.dark .header {
+            /* 深色模式：酷炫科技感设计 */
             background: 
                 linear-gradient(135deg, 
                     rgba(0, 212, 255, 0.15) 0%, 
                     rgba(255, 0, 128, 0.15) 50%, 
                     rgba(0, 255, 136, 0.15) 100%
                 ),
-                linear-gradient(45deg, var(--dark-surface) 0%, #1a1a2e 100%);
-            color: white;
-            border-radius: var(--border-radius);
-            /* 科技感多层阴影和霓虹发光 */
+                linear-gradient(45deg, var(--dark-surface) 0%, #1a1a2e 100%) !important;
+            color: white !important;
+            border: 1px solid rgba(0, 212, 255, 0.3) !important;
+            /* 深色模式阴影 */
             box-shadow: 
                 var(--shadow-neon),
                 0 0 40px rgba(0, 212, 255, 0.2),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
-            position: relative;
-            overflow: hidden;
-            border: 1px solid rgba(0, 212, 255, 0.3);
-            animation: slideInUp 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55), 
-                       headerGlow 3s ease-in-out infinite alternate;
+                inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
         }
         
         /* 科技感发光动画 */
@@ -300,21 +342,33 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             margin-bottom: 10px;
             font-weight: 700;
             letter-spacing: -0.5px;
-            /* 科技感霓虹文字阴影 */
+            /* 亮色模式：清晰科技感文字 */
             text-shadow: 
-                0 0 10px rgba(0, 212, 255, 0.8),
-                0 0 20px rgba(0, 212, 255, 0.5),
-                0 0 40px rgba(0, 212, 255, 0.3),
-                0 2px 5px rgba(0,0,0,0.5);
+                0 1px 3px rgba(0, 212, 255, 0.3),
+                0 0 15px rgba(0, 212, 255, 0.15);
             padding: 0 40px; 
-            /* 科技感文字渐变 */
-            background: linear-gradient(45deg, #00d4ff, #ffffff, #ff0080);
+            /* 亮色模式文字渐变 */
+            background: linear-gradient(45deg, #0073e6, #1a202c, #e91e63);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
             animation: titleGlow 2s ease-in-out infinite alternate;
             position: relative;
             z-index: 1;
+        }
+        
+        html.dark .header h1 {
+            /* 深色模式：霓虹科技感文字 */
+            text-shadow: 
+                0 0 10px rgba(0, 212, 255, 0.8),
+                0 0 20px rgba(0, 212, 255, 0.5),
+                0 0 40px rgba(0, 212, 255, 0.3),
+                0 2px 5px rgba(0,0,0,0.5) !important;
+            /* 深色模式霓虹文字渐变 */
+            background: linear-gradient(45deg, #00d4ff, #ffffff, #ff0080) !important;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
         
         @keyframes titleGlow {
@@ -484,27 +538,44 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         .calculator {
-            /* 科技感玻璃态卡片背景 */
+            /* 亮色模式：清爽玻璃态卡片 */
+            background: 
+                linear-gradient(145deg, 
+                    rgba(0, 212, 255, 0.02) 0%, 
+                    rgba(255, 0, 128, 0.015) 50%,
+                    rgba(0, 255, 136, 0.02) 100%
+                ),
+                rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            /* 亮色模式阴影 */
+            box-shadow: 
+                0 4px 20px rgba(0, 212, 255, 0.08),
+                0 8px 32px rgba(0, 0, 0, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            padding: var(--padding-desktop);
+            transition: all var(--transition-normal);
+            border: 1px solid var(--light-border);
+            /* 玻璃态模糊效果 */
+            backdrop-filter: blur(20px);
+            position: relative;
+            animation: slideInUp 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.2s both;
+        }
+        
+        html.dark .calculator {
+            /* 深色模式：酷炫玻璃态卡片 */
             background: 
                 linear-gradient(145deg, 
                     rgba(0, 212, 255, 0.05) 0%, 
                     rgba(255, 0, 128, 0.03) 50%,
                     rgba(0, 255, 136, 0.05) 100%
                 ),
-                rgba(17, 17, 34, 0.8);
-            border-radius: 16px;
-            /* 科技感多层阴影和发光 */
+                rgba(17, 17, 34, 0.8) !important;
+            /* 深色模式阴影 */
             box-shadow: 
                 0 0 30px rgba(0, 212, 255, 0.15),
                 0 8px 32px rgba(0, 0, 0, 0.3),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
-            padding: var(--padding-desktop);
-            transition: all var(--transition-normal);
-            border: 1px solid rgba(0, 212, 255, 0.2);
-            /* 玻璃态模糊效果 */
-            backdrop-filter: blur(20px);
-            position: relative;
-            animation: slideInUp 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.2s both;
+                inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+            border: 1px solid rgba(0, 212, 255, 0.2) !important;
         }
         
         /* 科技感卡片边缘光效 */
@@ -650,16 +721,16 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         button {
-            /* 科技感霓虹按钮渐变 */
+            /* 亮色模式：清爽科技感按钮 */
             background: 
                 linear-gradient(135deg, 
-                    rgba(0, 212, 255, 0.2) 0%, 
-                    rgba(255, 0, 128, 0.15) 50%, 
-                    rgba(0, 255, 136, 0.2) 100%
+                    rgba(0, 212, 255, 0.08) 0%, 
+                    rgba(255, 0, 128, 0.06) 50%, 
+                    rgba(0, 255, 136, 0.08) 100%
                 ),
-                linear-gradient(45deg, var(--dark-surface) 0%, #1a1a2e 100%);
-            color: white;
-            border: 1px solid rgba(0, 212, 255, 0.4);
+                linear-gradient(45deg, var(--light-surface) 0%, #ffffff 100%);
+            color: var(--light-text);
+            border: 1px solid rgba(0, 212, 255, 0.2);
             padding: clamp(14px, 2.5vw, 18px) clamp(24px, 4vw, 36px);
             font-size: clamp(1rem, 1.8vw, 1.1rem);
             border-radius: 12px;
@@ -673,21 +744,37 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             gap: 10px;
             position: relative;
             overflow: hidden;
-            /* 科技感多层阴影 */
+            /* 亮色模式阴影 */
             box-shadow: 
-                0 0 20px rgba(0, 212, 255, 0.3),
-                0 4px 15px rgba(0, 0, 0, 0.3),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
-            /* 科技感文字发光 */
+                0 4px 15px rgba(0, 212, 255, 0.15),
+                0 2px 8px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            /* 亮色模式文字阴影 */
             text-shadow: 
                 0 0 10px rgba(0, 212, 255, 0.5),
                 0 1px 3px rgba(0, 0, 0, 0.5);
         }
         
         html.dark button {
-            background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
-            box-shadow: 0 4px 12px rgba(55, 65, 81, 0.3);
-            border: 2px solid rgba(20, 184, 166, 0.3);
+            /* 深色模式：霓虹科技感按钮 */
+            background: 
+                linear-gradient(135deg, 
+                    rgba(0, 212, 255, 0.2) 0%, 
+                    rgba(255, 0, 128, 0.15) 50%, 
+                    rgba(0, 255, 136, 0.2) 100%
+                ),
+                linear-gradient(45deg, var(--dark-surface) 0%, #1a1a2e 100%) !important;
+            color: white !important;
+            border: 1px solid rgba(0, 212, 255, 0.4) !important;
+            /* 深色模式霓虹阴影 */
+            box-shadow: 
+                0 0 20px rgba(0, 212, 255, 0.3),
+                0 4px 15px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+            /* 深色模式霓虹文字发光 */
+            text-shadow: 
+                0 0 10px rgba(0, 212, 255, 0.5),
+                0 1px 3px rgba(0, 0, 0, 0.5) !important;
         }
         
         button::before {
@@ -714,29 +801,42 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
 
         button:hover {
             transform: translateY(-3px) scale(1.02);
-            /* 悬停时的霓虹发光加强 */
+            /* 亮色模式悬停效果 */
+            box-shadow: 
+                0 6px 25px rgba(0, 212, 255, 0.2),
+                0 4px 15px rgba(0, 0, 0, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.7);
+            background: 
+                linear-gradient(135deg, 
+                    rgba(0, 212, 255, 0.12) 0%, 
+                    rgba(255, 0, 128, 0.1) 50%, 
+                    rgba(0, 255, 136, 0.12) 100%
+                ),
+                linear-gradient(45deg, var(--light-surface) 0%, #ffffff 100%);
+            border-color: rgba(0, 212, 255, 0.4);
+            text-shadow: 
+                0 0 15px rgba(0, 212, 255, 0.6),
+                0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        html.dark button:hover {
+            /* 深色模式悬停效果 */
             box-shadow: 
                 0 0 30px rgba(0, 212, 255, 0.6),
                 0 0 60px rgba(0, 212, 255, 0.3),
                 0 8px 25px rgba(0, 0, 0, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+                inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
             background: 
                 linear-gradient(135deg, 
                     rgba(0, 212, 255, 0.3) 0%, 
                     rgba(255, 0, 128, 0.25) 50%, 
                     rgba(0, 255, 136, 0.3) 100%
                 ),
-                linear-gradient(45deg, var(--dark-surface) 0%, #1a1a2e 100%);
-            border-color: rgba(0, 212, 255, 0.8);
+                linear-gradient(45deg, var(--dark-surface) 0%, #1a1a2e 100%) !important;
+            border-color: rgba(0, 212, 255, 0.8) !important;
             text-shadow: 
                 0 0 15px rgba(0, 212, 255, 0.8),
-                0 1px 3px rgba(0, 0, 0, 0.5);
-        }
-
-        html.dark button:hover {
-            box-shadow: 0 8px 20px rgba(55, 65, 81, 0.4);
-            background: linear-gradient(135deg, #4b5563 0%, #6b7280 100%);
-            border-color: #14b8a6;
+                0 1px 3px rgba(0, 0, 0, 0.5) !important;
         }
 
         button:active {
@@ -1237,40 +1337,71 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 display: block !important;
             }
             
-            /* 移动端科技感卡片 */
+            /* 移动端科技感卡片 - 亮色模式 */
             .radiator-type-card, .radiator-group-card, .batch-input-card {
-                /* 科技感卡片背景 */
+                /* 亮色模式卡片背景 */
+                background: 
+                    linear-gradient(145deg, 
+                        rgba(0, 212, 255, 0.04) 0%, 
+                        rgba(255, 0, 128, 0.025) 50%,
+                        rgba(0, 255, 136, 0.04) 100%
+                    ),
+                    rgba(255, 255, 255, 0.95);
+                border: 1px solid var(--light-border);
+                border-radius: 12px;
+                padding: 15px;
+                margin-bottom: 15px;
+                /* 亮色模式阴影 */
+                box-shadow: 
+                    0 4px 15px rgba(0, 212, 255, 0.1),
+                    0 2px 8px rgba(0, 0, 0, 0.08),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+                backdrop-filter: blur(10px);
+                position: relative;
+                transition: all var(--transition-fast);
+            }
+            
+            /* 移动端科技感卡片 - 深色模式 */
+            html.dark .radiator-type-card, 
+            html.dark .radiator-group-card, 
+            html.dark .batch-input-card {
+                /* 深色模式卡片背景 */
                 background: 
                     linear-gradient(145deg, 
                         rgba(0, 212, 255, 0.08) 0%, 
                         rgba(255, 0, 128, 0.05) 50%,
                         rgba(0, 255, 136, 0.08) 100%
                     ),
-                    rgba(17, 17, 34, 0.9);
-                border: 1px solid rgba(0, 212, 255, 0.3);
-                border-radius: 12px;
-                padding: 15px;
-                margin-bottom: 15px;
-                /* 科技感阴影和发光 */
+                    rgba(17, 17, 34, 0.9) !important;
+                border: 1px solid rgba(0, 212, 255, 0.3) !important;
+                /* 深色模式阴影 */
                 box-shadow: 
                     0 0 15px rgba(0, 212, 255, 0.2),
                     0 4px 15px rgba(0, 0, 0, 0.3),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-                backdrop-filter: blur(10px);
-                position: relative;
-                transition: all var(--transition-fast);
+                    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
             }
             
-            /* 移动端卡片悬停效果 */
+            /* 移动端卡片悬停效果 - 亮色模式 */
             .radiator-type-card:hover, 
             .radiator-group-card:hover, 
             .batch-input-card:hover {
                 transform: translateY(-2px) scale(1.02);
                 box-shadow: 
+                    0 6px 20px rgba(0, 212, 255, 0.15),
+                    0 4px 12px rgba(0, 0, 0, 0.12),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+                border-color: rgba(0, 212, 255, 0.3);
+            }
+            
+            /* 移动端卡片悬停效果 - 深色模式 */
+            html.dark .radiator-type-card:hover, 
+            html.dark .radiator-group-card:hover, 
+            html.dark .batch-input-card:hover {
+                box-shadow: 
                     0 0 25px rgba(0, 212, 255, 0.3),
                     0 8px 25px rgba(0, 0, 0, 0.4),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.12);
-                border-color: rgba(0, 212, 255, 0.5);
+                    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+                border-color: rgba(0, 212, 255, 0.5) !important;
             }
             
             .card-row {
@@ -1296,22 +1427,37 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 font-size: 16px !important; /* 防止iOS缩放 */
                 padding: 12px 10px !important;
                 min-height: 44px !important; /* Apple推荐触控目标 */
-                /* 科技感移动端输入框 */
-                border: 1px solid rgba(0, 212, 255, 0.4);
+                /* 亮色模式移动端输入框 */
+                border: 1px solid rgba(0, 212, 255, 0.2);
                 border-radius: 8px;
+                background: 
+                    linear-gradient(145deg, 
+                        rgba(0, 212, 255, 0.02) 0%, 
+                        rgba(255, 0, 128, 0.015) 100%
+                    ),
+                    rgba(255, 255, 255, 0.9);
+                color: var(--light-text);
+                box-sizing: border-box;
+                -webkit-appearance: none;
+                box-shadow: 
+                    0 2px 8px rgba(0, 212, 255, 0.08),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+                transition: all var(--transition-fast);
+            }
+            
+            /* 深色模式移动端输入框 */
+            html.dark .card-input {
+                border: 1px solid rgba(0, 212, 255, 0.4) !important;
                 background: 
                     linear-gradient(145deg, 
                         rgba(0, 212, 255, 0.03) 0%, 
                         rgba(255, 0, 128, 0.02) 100%
                     ),
-                    rgba(17, 17, 34, 0.8);
-                color: white;
-                box-sizing: border-box;
-                -webkit-appearance: none;
+                    rgba(17, 17, 34, 0.8) !important;
+                color: white !important;
                 box-shadow: 
                     0 0 8px rgba(0, 212, 255, 0.15),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-                transition: all var(--transition-fast);
+                    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
             }
             
             .card-input:focus {
