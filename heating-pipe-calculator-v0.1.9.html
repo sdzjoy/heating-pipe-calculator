@@ -323,7 +323,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 );
             animation: cyberScanLine 12s linear infinite;
             pointer-events: none;
-            z-index: 1000;
+            z-index: 5;
             mix-blend-mode: screen;
         }
         
@@ -3067,7 +3067,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         html.dark .flow-laminar { background-color: rgba(39, 174, 96, 0.25); color: #5ee890; }
 
         .theme-toggle, .update-btn { 
-            position: fixed; 
+            position: absolute; 
             top: 15px; 
             background: rgba(255, 255, 255, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.2);
@@ -3082,7 +3082,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             justify-content: center;
             opacity: 0.9; 
             transition: all var(--transition-fast); 
-            z-index: 10001;
+            z-index: 10;
             border-radius: 12px;
             backdrop-filter: blur(15px);
         }
