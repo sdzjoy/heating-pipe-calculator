@@ -1,6 +1,6 @@
 <!--
 ================================================================================
-             热水供暖管径计算器 v0.1.8 - 专业暖通空调管道设计工具
+             热水供暖管径计算器 v0.1.9 - 专业暖通空调管道设计工具
 ================================================================================
 
 这是一个专为暖通空调工程师设计的供暖管道直径计算工具。
@@ -20,7 +20,7 @@
 - 符合中国工程设计规范要求
 
 开源软件 - GitHub: https://github.com/sdzjoy/heating-pipe-calculator
-版本：v0.1.8
+版本：v0.1.9
 ================================================================================
 -->
 
@@ -48,7 +48,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- 网页标题，会显示在浏览器标签页上 -->
-    <title>热水供暖管径计算器v0.1.8</title>
+    <title>热水供暖管径计算器v0.1.9</title>
     
     <!-- 
     引入RemixIcon图标库，提供各种漂亮的图标
@@ -923,53 +923,172 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 font-size: 0.8rem;
             }
             
-            /* 环路计算模块移动端优化 */
+            /* 移动端环路计算 - 卡片式布局重新设计 */
             .loop-calculator-section {
-                gap: 20px !important;
+                gap: 15px !important;
             }
             
             .radiator-types, .radiator-groups {
-                padding: 15px !important;
-                overflow: hidden;
+                padding: 12px !important;
+                background: var(--input-bg);
+                border-radius: 12px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+                overflow: visible;
                 max-width: 100%;
                 box-sizing: border-box;
             }
             
-            .batch-table-container {
-                overflow-x: auto;
-                margin: 10px -5px; /* 负margin抵消padding */
-                -webkit-overflow-scrolling: touch; /* iOS smooth scrolling */
+            /* 隐藏移动端的表格，使用卡片布局 */
+            .radiator-types .batch-table-container,
+            .radiator-groups .batch-table-container,
+            #batch-mode-container .batch-table-container {
+                display: none !important;
             }
             
-            .batch-table {
-                min-width: 100%;
-                font-size: 0.85rem;
-                width: 100%;
-                table-layout: fixed; /* 改为固定布局 */
+            /* 显示移动端卡片容器 */
+            .mobile-radiator-types,
+            .mobile-radiator-groups,
+            .mobile-batch-inputs {
+                display: block !important;
             }
             
-            .batch-table th, .batch-table td {
-                padding: 8px 6px;
-                font-size: 0.85rem;
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
+            /* 移动端卡片式管理 */
+            .radiator-type-card, .radiator-group-card, .batch-input-card {
+                background: var(--bg-color);
+                border: 1px solid var(--border-color);
+                border-radius: 8px;
+                padding: 12px;
+                margin-bottom: 10px;
+                box-shadow: 0 1px 3px rgba(0,0,0,0.1);
             }
             
-            .batch-table input, .batch-table select {
-                font-size: 14px !important;
-                padding: 6px 8px;
-                width: 100%;
-                max-width: none; /* 移除max-width限制 */
+            .card-row {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 8px;
+            }
+            
+            .card-row:last-child {
+                margin-bottom: 0;
+            }
+            
+            .card-label {
+                flex: 0 0 70px;
+                font-size: 0.9rem;
+                font-weight: 500;
+                color: var(--text-color);
+            }
+            
+            .card-input {
+                flex: 1;
+                font-size: 16px !important; /* 防止iOS缩放 */
+                padding: 12px 10px !important;
+                min-height: 44px !important; /* Apple推荐触控目标 */
+                border: 1px solid var(--border-color);
+                border-radius: 6px;
+                background: var(--input-bg);
+                color: var(--text-color);
                 box-sizing: border-box;
+                -webkit-appearance: none;
             }
             
-            /* 移动端表格容器优化 - 去除多余边距 */
-            .batch-table-container {
-                overflow-x: visible;
-                margin: 10px 0;
-                -webkit-overflow-scrolling: auto;
-                padding: 0; /* 移除内边距 */
+            .card-input:focus {
+                outline: none;
+                border-color: #4A90E2;
+                box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+            }
+            
+            .card-input[type="text"] {
+                text-align: center;
+                max-width: 80px;
+            }
+            
+            .card-actions {
+                display: flex;
+                justify-content: flex-end;
+                margin-top: 8px;
+            }
+            
+            .card-delete-btn, .card-insert-btn {
+                color: white;
+                border: none;
+                border-radius: 4px;
+                padding: 6px 12px;
+                font-size: 0.8rem;
+                cursor: pointer;
+                min-height: 32px;
+            }
+            
+            .card-delete-btn {
+                background: #ff4757;
+            }
+            
+            .card-insert-btn {
+                background: #28a745;
+            }
+            
+            .card-delete-btn:hover {
+                background: #ff3838;
+            }
+            
+            .card-insert-btn:hover {
+                background: #218838;
+            }
+            
+            /* 桌面端操作按钮样式优化 */
+            .insert-row-btn {
+                background: #28a745 !important;
+                color: white !important;
+                border: 1px solid #28a745 !important;
+                margin-right: 5px;
+                min-width: 32px;
+                padding: 4px 8px;
+            }
+            
+            .insert-row-btn:hover {
+                background: #218838 !important;
+                border-color: #1e7e34 !important;
+            }
+            
+            .delete-row-btn {
+                background: #dc3545 !important;
+                color: white !important;
+                border: 1px solid #dc3545 !important;
+                min-width: 32px;
+                padding: 4px 8px;
+            }
+            
+            .delete-row-btn:hover {
+                background: #c82333 !important;
+                border-color: #bd2130 !important;
+            }
+            
+            /* 序号显示 */
+            .group-number, .batch-number {
+                flex: 0 0 30px;
+                text-align: center;
+                font-weight: bold;
+                color: #666;
+                background: #f0f0f0;
+                border-radius: 50%;
+                width: 24px;
+                height: 24px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.8rem;
+            }
+            
+            /* 批量计算卡片特殊布局 */
+            .batch-input-card .card-row {
+                justify-content: space-between;
+            }
+            
+            .batch-heat-load-input {
+                flex: 1;
+                margin-left: 15px;
+                margin-right: 10px;
             }
             
             .batch-table {
@@ -989,35 +1108,42 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }
             
             .batch-table th:first-child, .batch-table td:first-child {
-                padding-left: 4px !important; /* 第一列适当留空间 */
+                padding-left: 4px !important; /* 第一列最小留空间 */
             }
             
             .batch-table th:last-child, .batch-table td:last-child {
-                padding-right: 4px !important; /* 最后一列适当留空间 */
+                padding-right: 4px !important; /* 最后一列最小留空间 */
             }
             
             .batch-table th, .batch-table td {
-                padding: 6px 0px; /* 左右内边距设为0 */
+                padding: 10px 1px; /* 垂直内边距保留，水平内边距最小 */
                 font-size: 0.8rem;
                 white-space: nowrap;
-                overflow: hidden;
+                overflow: visible; /* 允许输入框内容可见 */
                 text-overflow: ellipsis;
                 line-height: 1.2;
+                vertical-align: middle; /* 垂直居中对齐 */
+                min-height: 44px; /* 确保行高满足触控目标 */
             }
             
             .batch-table th {
                 font-size: 0.75rem; /* 表头字体更小 */
                 font-weight: 600;
-                padding: 8px 0px; /* 表头也设为0边距 */
+                padding: 12px 0px; /* 表头增加垂直内边距 */
+                vertical-align: middle; /* 垂直居中对齐 */
+                min-height: 36px; /* 表头最小高度 */
             }
             
             .batch-table input, .batch-table select {
-                font-size: 13px !important;
-                padding: 4px 2px; /* 输入框保持最小内边距方便点击 */
+                font-size: 14px !important;
+                padding: 8px 6px !important; /* 增加内边距提升触控体验 */
                 width: 100%;
                 max-width: none;
                 box-sizing: border-box;
                 border-width: 1px;
+                min-height: 36px !important; /* 确保最小高度 */
+                border-radius: 4px;
+                -webkit-appearance: none; /* iOS样式重置 */
             }
             
             /* 进一步压缩表格间距 */
@@ -1026,68 +1152,130 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 border-collapse: collapse;
             }
             
-            /* 移动端散热器类型表格优化 - 均匀分布 */
+            /* 移动端散热器类型表格优化 - 极紧凑布局 */
             #radiator-types-table th:nth-child(1),
             #radiator-types-table td:nth-child(1) {
-                width: 25% !important; /* 类型列 */
+                width: 30% !important; /* 类型列 */
+                padding-left: 4px !important;
+                padding-right: 2px !important;
             }
             
             #radiator-types-table th:nth-child(2),
             #radiator-types-table td:nth-child(2) {
-                width: 55% !important; /* 散热量列 */
+                width: 50% !important; /* 散热量列 */
+                padding-left: 2px !important;
+                padding-right: 2px !important;
             }
             
             #radiator-types-table th:nth-child(3),
             #radiator-types-table td:nth-child(3) {
                 width: 20% !important; /* 操作列 */
+                padding-left: 2px !important;
+                padding-right: 4px !important;
             }
             
-            /* 移动端散热器组表格优化 - 均匀分布 */
+            /* 移动端散热器组表格优化 - 极紧凑布局 */
             #radiator-groups-table th:nth-child(1),
             #radiator-groups-table td:nth-child(1) {
-                width: 15% !important; /* 序号列 */
+                width: 18% !important; /* 序号列 */
+                padding-left: 4px !important;
+                padding-right: 1px !important;
             }
             
             #radiator-groups-table th:nth-child(2),
             #radiator-groups-table td:nth-child(2) {
-                width: 30% !important; /* 类型列 */
+                width: 32% !important; /* 类型列 */
+                padding-left: 1px !important;
+                padding-right: 1px !important;
             }
             
             #radiator-groups-table th:nth-child(3),
             #radiator-groups-table td:nth-child(3) {
-                width: 35% !important; /* 数量列 */
+                width: 32% !important; /* 数量列 */
+                padding-left: 1px !important;
+                padding-right: 1px !important;
             }
             
             #radiator-groups-table th:nth-child(4),
             #radiator-groups-table td:nth-child(4) {
-                width: 20% !important; /* 操作列 */
+                width: 18% !important; /* 操作列 */
+                padding-left: 1px !important;
+                padding-right: 4px !important;
             }
             
-            /* 移动端输入框优化 - 极度紧凑 */
+            /* 移动端输入框优化 - 触控友好且紧凑 */
             #radiator-types-table input[type="text"] {
-                max-width: 28px !important; /* 类型输入框极小 */
+                width: 95% !important; /* 充分利用列宽 */
+                max-width: 50px !important;
+                min-width: 40px !important;
                 text-align: center;
-                font-size: 12px !important;
-                padding: 3px 1px !important;
+                font-size: 14px !important;
+                padding: 8px 2px !important; /* 减少水平内边距 */
+                height: 36px !important;
+                box-sizing: border-box;
+                border-radius: 4px;
+                -webkit-appearance: none; /* iOS样式重置 */
             }
             
             #radiator-types-table input[type="number"] {
-                max-width: 45px !important; /* 散热量输入框极紧凑 */
-                font-size: 12px !important;
-                padding: 3px 1px !important;
+                width: 98% !important; /* 充分利用列宽 */
+                max-width: 80px !important;
+                min-width: 60px !important;
+                font-size: 14px !important;
+                padding: 8px 2px !important; /* 减少水平内边距 */
+                height: 36px !important;
+                box-sizing: border-box;
+                border-radius: 4px;
+                -webkit-appearance: none; /* iOS样式重置 */
             }
             
             #radiator-groups-table input[type="text"] {
-                max-width: 30px !important; /* 类型输入框极小 */
+                width: 95% !important; /* 充分利用列宽 */
+                max-width: 50px !important;
+                min-width: 40px !important;
                 text-align: center;
-                font-size: 12px !important;
-                padding: 3px 1px !important;
+                font-size: 14px !important;
+                padding: 8px 2px !important; /* 减少水平内边距 */
+                height: 36px !important;
+                box-sizing: border-box;
+                border-radius: 4px;
+                -webkit-appearance: none; /* iOS样式重置 */
             }
             
             #radiator-groups-table input[type="number"] {
-                max-width: 40px !important; /* 数量输入框极紧凑 */
-                font-size: 12px !important;
-                padding: 3px 1px !important;
+                width: 98% !important; /* 充分利用列宽 */
+                max-width: 70px !important;
+                min-width: 50px !important;
+                font-size: 14px !important;
+                padding: 8px 2px !important; /* 减少水平内边距 */
+                height: 36px !important;
+                box-sizing: border-box;
+                border-radius: 4px;
+                -webkit-appearance: none; /* iOS样式重置 */
+            }
+            
+            /* 移动端输入框焦点和触控优化 */
+            #radiator-types-table input:focus,
+            #radiator-groups-table input:focus {
+                outline: none !important;
+                border-color: #4A90E2 !important;
+                box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2) !important;
+                transform: scale(1.02); /* 轻微放大提供触控反馈 */
+                transition: all 0.2s ease;
+            }
+            
+            /* 移动端输入框触控区域优化 */
+            #radiator-types-table td,
+            #radiator-groups-table td {
+                position: relative;
+                cursor: pointer; /* 整个单元格可点击 */
+            }
+            
+            /* 确保输入框在触控时有足够的活动区域 */
+            #radiator-types-table input,
+            #radiator-groups-table input {
+                touch-action: manipulation; /* 优化触控响应 */
+                -webkit-tap-highlight-color: transparent; /* 移除点击高亮 */
             }
             
             .radiator-types h4, .radiator-groups h4 {
@@ -1095,11 +1283,28 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 margin-bottom: 15px !important;
             }
             
+            /* 按钮优化 */
             #add-radiator-type-btn, #add-radiator-group-btn {
-                font-size: 0.85rem !important;
-                padding: 6px 12px !important;
+                font-size: 0.9rem !important;
+                padding: 12px 16px !important;
+                width: 100% !important;
+                margin-top: 15px;
+                min-height: 44px !important;
+                border-radius: 8px;
+            }
+            
+            #clear-radiator-groups-btn {
+                font-size: 0.9rem !important;
+                padding: 12px 16px !important;
                 width: 100% !important;
                 margin-top: 10px;
+                min-height: 44px !important;
+                border-radius: 8px;
+            }
+            
+            .radiator-types h4, .radiator-groups h4 {
+                font-size: 1rem !important;
+                margin-bottom: 15px !important;
             }
         }
         
@@ -2680,11 +2885,192 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             color: #14b8a6; /* 暗色模式下使用更亮的青色 */
             text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
         }
+        /* ===== 实时计算预览样式 ===== */
+        .real-time-preview {
+            background: linear-gradient(135deg, var(--bg-color) 0%, rgba(var(--accent-rgb), 0.03) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .real-time-preview::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-color), var(--accent-hover));
+            border-radius: 12px 12px 0 0;
+        }
+        
+        .real-time-preview:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+        
+        .preview-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--accent-color);
+            font-size: 14px;
+        }
+        
+        .preview-header i {
+            font-size: 16px;
+            animation: preview-pulse 2s infinite;
+        }
+        
+        @keyframes preview-pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+        
+        .preview-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+        }
+        
+        .preview-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 12px;
+            background: rgba(var(--accent-rgb), 0.05);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-color);
+            transition: all 0.2s ease;
+        }
+        
+        .preview-item:hover {
+            background: rgba(var(--accent-rgb), 0.1);
+            transform: translateY(-1px);
+        }
+        
+        .preview-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .preview-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-color);
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+        }
+        
+        /* 移动端优化 */
+        @media (max-width: 768px) {
+            .real-time-preview {
+                margin: 15px 0;
+                padding: 12px;
+            }
+            
+            .preview-content {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            
+            .preview-item {
+                padding: 10px;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: 8px;
+            }
+            
+            .preview-label {
+                font-size: 11px;
+                flex: 1;
+            }
+            
+            .preview-value {
+                font-size: 14px;
+                text-align: right;
+            }
+            
+            .preview-header {
+                font-size: 13px;
+                margin-bottom: 10px;
+            }
+        }
+        
+        /* 小屏幕进一步优化 */
+        @media (max-width: 480px) {
+            .real-time-preview {
+                border-radius: 8px;
+                margin: 12px 0;
+            }
+            
+            .preview-item {
+                padding: 8px 10px;
+            }
+            
+            .preview-value {
+                font-size: 13px;
+            }
+        }
+        
+        /* 特定模式的预览样式 */
+        .single-mode-preview .preview-header {
+            color: var(--primary-color);
+        }
+        
+        .single-mode-preview::before {
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-hover));
+        }
+        
+        .batch-mode-preview .preview-header {
+            color: #10b981;
+        }
+        
+        .batch-mode-preview::before {
+            background: linear-gradient(90deg, #10b981, #059669);
+        }
+        
+        .loop-mode-preview .preview-header {
+            color: #8b5cf6;
+        }
+        
+        .loop-mode-preview::before {
+            background: linear-gradient(90deg, #8b5cf6, #7c3aed);
+        }
+        
+        /* 暗色模式适配 */
+        [data-theme="dark"] .real-time-preview {
+            background: linear-gradient(135deg, var(--bg-color) 0%, rgba(var(--accent-rgb), 0.08) 100%);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        [data-theme="dark"] .real-time-preview:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+        }
+        
+        [data-theme="dark"] .preview-item {
+            background: rgba(var(--accent-rgb), 0.1);
+        }
+        
+        [data-theme="dark"] .preview-item:hover {
+            background: rgba(var(--accent-rgb), 0.15);
+        }
+        
     </style>
 </head>
 <body>
     <div class="header">
-        <h1>热水供暖管径计算器v0.1.8</h1>
+        <h1>热水供暖管径计算器v0.1.9</h1>
         <p class="github-link">
             <a href="https://github.com/sdzjoy/heating-pipe-calculator" target="_blank" rel="noopener noreferrer" title="访问GitHub仓库">
                 <i class="ri-github-fill"></i>
@@ -2901,6 +3287,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                         <tbody></tbody>
                     </table>
                 </div>
+                <!-- 移动端卡片式布局 -->
+                <div class="mobile-batch-inputs" style="display: none;">
+                    <div id="mobile-batch-inputs-container"></div>
+                </div>
                 <div class="batch-actions">
                     <div class="add-rows-control">
                         <input type="number" id="num-to-add" value="1" min="1" title="要添加的管段数量">
@@ -2930,6 +3320,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                                 <tbody></tbody>
                             </table>
                         </div>
+                        <!-- 移动端卡片式布局 -->
+                        <div class="mobile-radiator-types" style="display: none;">
+                            <div id="mobile-radiator-types-container"></div>
+                        </div>
                         <button id="add-radiator-type-btn" class="secondary" style="width:auto; padding: 8px 15px; font-size: 0.9rem;"><i class="ri-add-line"></i> 添加类型</button>
                     </div>
                     <div class="radiator-groups">
@@ -2947,6 +3341,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                                 </thead>
                                 <tbody></tbody>
                             </table>
+                        </div>
+                        <!-- 移动端卡片式布局 -->
+                        <div class="mobile-radiator-groups" style="display: none;">
+                            <div id="mobile-radiator-groups-container"></div>
                         </div>
                         <div style="display: flex; gap: 10px; align-items: center;">
                             <button id="add-radiator-group-btn" class="secondary" style="width:auto; padding: 8px 15px; font-size: 0.9rem;"><i class="ri-add-line"></i> 添加散热器组</button>
@@ -3148,6 +3546,11 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             addRadiatorGroupBtn: document.getElementById('add-radiator-group-btn'),     // "添加散热器组"按钮  
             clearRadiatorGroupsBtn: document.getElementById('clear-radiator-groups-btn'), // "一键清空散热器组"按钮
             radiatorGroupsTableBody: document.querySelector('#radiator-groups-table tbody'), // 散热器组表格
+            
+            // === 移动端卡片容器 ===
+            mobileRadiatorTypesContainer: document.getElementById('mobile-radiator-types-container'),
+            mobileRadiatorGroupsContainer: document.getElementById('mobile-radiator-groups-container'),
+            mobileBatchInputsContainer: document.getElementById('mobile-batch-inputs-container'),
             
             // === 结果显示区域 ===
             /*
@@ -3592,17 +3995,46 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         dom.clearBatchBtn.addEventListener('click', () => {
              dom.batchInputTableBody.innerHTML = '';
              updateBatchRowNumbers();
+             updateMobileBatchInputs();
              dom.batchResultsSection.style.display = 'none';
         });
         dom.batchInputTableBody.addEventListener('paste', (e) => handlePaste(e));
+        
+        // 为批量计算表格添加实时预览监听
+        dom.batchInputTableBody.addEventListener('input', (e) => {
+            if (e.target.classList.contains('batch-load')) {
+                debouncedRealTimePreview();
+            }
+        });
 
         // Loop Mode Listeners
         dom.addRadiatorTypeBtn.addEventListener('click', () => addRadiatorTypeRow());
         dom.addRadiatorGroupBtn.addEventListener('click', addRadiatorGroupRow);
         dom.clearRadiatorGroupsBtn.addEventListener('click', clearAllRadiatorGroups);
         dom.radiatorGroupsTableBody.addEventListener('paste', (e) => handlePaste(e));
+        
+        // 为散热器类型表格添加实时预览监听
+        dom.radiatorTypesTableBody.addEventListener('input', (e) => {
+            if (e.target.classList.contains('radiator-type-name') || 
+                e.target.classList.contains('radiator-type-heat')) {
+                debouncedRealTimePreview();
+            }
+        });
+        
+        // 为散热器组表格添加实时预览监听  
+        dom.radiatorGroupsTableBody.addEventListener('input', (e) => {
+            if (e.target.classList.contains('radiator-group-type') || 
+                e.target.classList.contains('radiator-group-pieces')) {
+                debouncedRealTimePreview();
+            }
+        });
         dom.exportBatchCsvBtn.addEventListener('click', exportBatchResultsToCSV);
         dom.exportLoopCsvBtn.addEventListener('click', exportLoopResultsToCSV);
+        
+        // 初始化移动端卡片事件监听器
+        initMobileRadiatorTypesEvents();
+        initMobileRadiatorGroupsEvents();
+        initMobileBatchInputsEvents();
         
         // Database functionality
         dom.databaseCategory.addEventListener('change', handleDatabaseCategoryChange);
@@ -3991,18 +4423,39 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             dom.batchResultsSection.style.display = 'none';
             dom.loopResultsSection.style.display = 'none';
 
+            // 先隐藏所有预览
+            hideSinglePreview();
+            hideBatchPreview();
+            hideLoopPreview();
+
             ['single', 'batch', 'loop'].forEach(m => {
                 dom[`${m}ModeBtn`].classList.toggle('active', m === mode);
                 dom[`${m}ModeContainer`].classList.toggle('active', m === mode);
             });
             
-            if (mode === 'loop' && dom.radiatorTypesTableBody.rows.length === 0) {
-                addRadiatorTypeRow(180);
-                addRadiatorGroupRow();
+            if (mode === 'loop') {
+                if (dom.radiatorTypesTableBody.rows.length === 0) {
+                    addRadiatorTypeRow(180);
+                    addRadiatorGroupRow();
+                } else {
+                    // 更新移动端卡片
+                    updateMobileRadiatorTypes();
+                    updateMobileRadiatorGroups();
+                }
             }
-            if (mode === 'batch' && dom.batchInputTableBody.rows.length === 0) {
-                addBatchRow();
+            if (mode === 'batch') {
+                if (dom.batchInputTableBody.rows.length === 0) {
+                    addBatchRow();
+                } else {
+                    // 更新移动端卡片
+                    updateMobileBatchInputs();
+                }
             }
+            
+            // 延迟触发实时预览，确保界面切换完成
+            setTimeout(() => {
+                debouncedRealTimePreview();
+            }, 100);
         }
 
         function showToast(message, type = 'success') {
@@ -4069,7 +4522,11 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                     <button class="delete-row-btn" title="删除此行"><i class="ri-delete-bin-line"></i></button>
                 </td>`;
             
-            newRow.querySelector('.delete-row-btn').addEventListener('click', () => { newRow.remove(); updateBatchRowNumbers(); });
+            newRow.querySelector('.delete-row-btn').addEventListener('click', () => { 
+                newRow.remove(); 
+                updateBatchRowNumbers(); 
+                updateMobileBatchInputs();
+            });
             newRow.querySelector('.insert-row-btn').addEventListener('click', () => {
                 const newInsertedRow = addBatchRow('');
                 const currentIndex = Array.from(dom.batchInputTableBody.rows).indexOf(newRow);
@@ -4078,8 +4535,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                     dom.batchInputTableBody.insertBefore(newInsertedRow, nextRow);
                 }
                 updateBatchRowNumbers();
+                updateMobileBatchInputs();
             });
             updateBatchRowNumbers();
+            updateMobileBatchInputs();
             return newRow;
         }
 
@@ -4206,9 +4665,14 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                     <button class="delete-row-btn" title="删除此类型" aria-label="删除此类型"><i class="ri-delete-bin-line"></i></button>
                 </td>
             `;
-            newRow.querySelector('.delete-row-btn').addEventListener('click', () => {
+            const deleteBtn = newRow.querySelector('.delete-row-btn');
+            deleteBtn.addEventListener('click', () => {
                 newRow.remove();
+                updateMobileRadiatorTypes();
             });
+            
+            // 同时更新移动端卡片
+            updateMobileRadiatorTypes();
         }
         
         function addRadiatorGroupRow() {
@@ -4223,14 +4687,63 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 <td><input type="text" class="radiator-group-type" placeholder="请先定义散热器类型" value="${firstRadiatorType}"></td>
                 <td><input type="number" class="radiator-group-pieces" value="10"></td>
                 <td class="action-cell">
+                    <button class="insert-row-btn" title="在此行后插入" aria-label="在此行后插入"><i class="ri-add-line"></i></button>
                     <button class="delete-row-btn" title="删除此组" aria-label="删除此组"><i class="ri-delete-bin-line"></i></button>
                 </td>
             `;
             newRow.querySelector('.delete-row-btn').addEventListener('click', () => {
                 newRow.remove();
                 updateRadiatorGroupNumbers();
+                updateMobileRadiatorGroups();
             });
+            
+            newRow.querySelector('.insert-row-btn').addEventListener('click', () => {
+                insertRadiatorGroupRow(newRow);
+            });
+            
             updateRadiatorGroupNumbers();
+            updateMobileRadiatorGroups();
+            return newRow;
+        }
+        
+        function insertRadiatorGroupRow(afterRow) {
+            // 获取第一个已定义的散热器类型，如果没有则使用空值
+            const firstRadiatorType = dom.radiatorTypesTableBody.rows.length > 0 
+                ? dom.radiatorTypesTableBody.rows[0].querySelector('.radiator-type-name').value 
+                : '';
+            
+            const newRow = dom.radiatorGroupsTableBody.insertRow();
+            newRow.innerHTML = `
+                <td class="row-number"></td>
+                <td><input type="text" class="radiator-group-type" placeholder="请先定义散热器类型" value="${firstRadiatorType}"></td>
+                <td><input type="number" class="radiator-group-pieces" value="10"></td>
+                <td class="action-cell">
+                    <button class="insert-row-btn" title="在此行后插入" aria-label="在此行后插入"><i class="ri-add-line"></i></button>
+                    <button class="delete-row-btn" title="删除此组" aria-label="删除此组"><i class="ri-delete-bin-line"></i></button>
+                </td>
+            `;
+            
+            // 找到插入位置
+            const currentIndex = Array.from(dom.radiatorGroupsTableBody.rows).indexOf(afterRow);
+            if (currentIndex !== -1 && currentIndex < dom.radiatorGroupsTableBody.rows.length - 1) {
+                // 插入到指定位置的下一行
+                const nextRow = dom.radiatorGroupsTableBody.rows[currentIndex + 1];
+                dom.radiatorGroupsTableBody.insertBefore(newRow, nextRow);
+            }
+            
+            // 绑定事件监听器
+            newRow.querySelector('.delete-row-btn').addEventListener('click', () => {
+                newRow.remove();
+                updateRadiatorGroupNumbers();
+                updateMobileRadiatorGroups();
+            });
+            
+            newRow.querySelector('.insert-row-btn').addEventListener('click', () => {
+                insertRadiatorGroupRow(newRow);
+            });
+            
+            updateRadiatorGroupNumbers();
+            updateMobileRadiatorGroups();
             return newRow;
         }
         
@@ -4246,8 +4759,235 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             if (confirm(`确定要清空所有 ${rowCount} 个散热器组吗？此操作不可撤销。`)) {
                 // 清空表格内容
                 dom.radiatorGroupsTableBody.innerHTML = '';
+                updateMobileRadiatorGroups();
                 showToast(`已清空 ${rowCount} 个散热器组`, 'success');
             }
+        }
+        
+        // 移动端卡片管理函数
+        function updateMobileRadiatorTypes() {
+            if (!dom.mobileRadiatorTypesContainer) return;
+            
+            dom.mobileRadiatorTypesContainer.innerHTML = '';
+            const rows = dom.radiatorTypesTableBody.rows;
+            
+            for (let i = 0; i < rows.length; i++) {
+                const row = rows[i];
+                const nameInput = row.querySelector('.radiator-type-name');
+                const heatInput = row.querySelector('.radiator-type-heat');
+                
+                const card = document.createElement('div');
+                card.className = 'radiator-type-card';
+                card.innerHTML = `
+                    <div class="card-row">
+                        <div class="card-label">类型:</div>
+                        <input type="text" class="card-input" value="${nameInput.value}" data-row="${i}" data-field="name">
+                    </div>
+                    <div class="card-row">
+                        <div class="card-label">散热量:</div>
+                        <input type="number" class="card-input" placeholder="W/片" value="${heatInput.value}" data-row="${i}" data-field="heat">
+                    </div>
+                    <div class="card-actions">
+                        <button class="card-delete-btn" data-row="${i}">删除</button>
+                    </div>
+                `;
+                
+                dom.mobileRadiatorTypesContainer.appendChild(card);
+            }
+        }
+        
+        // 初始化移动端散热器类型事件监听器（只绑定一次）
+        function initMobileRadiatorTypesEvents() {
+            if (!dom.mobileRadiatorTypesContainer) return;
+            
+            dom.mobileRadiatorTypesContainer.addEventListener('input', (e) => {
+                if (e.target.classList.contains('card-input')) {
+                    const row = parseInt(e.target.dataset.row);
+                    const field = e.target.dataset.field;
+                    const tableRow = dom.radiatorTypesTableBody.rows[row];
+                    if (tableRow) {
+                        const input = field === 'name' 
+                            ? tableRow.querySelector('.radiator-type-name')
+                            : tableRow.querySelector('.radiator-type-heat');
+                        if (input) input.value = e.target.value;
+                    }
+                    // 触发实时预览
+                    debouncedRealTimePreview();
+                }
+            });
+            
+            dom.mobileRadiatorTypesContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('card-delete-btn')) {
+                    const row = parseInt(e.target.dataset.row);
+                    const tableRow = dom.radiatorTypesTableBody.rows[row];
+                    if (tableRow) {
+                        tableRow.remove();
+                        updateMobileRadiatorTypes();
+                    }
+                }
+            });
+        }
+        
+        function updateMobileRadiatorGroups() {
+            if (!dom.mobileRadiatorGroupsContainer) return;
+            
+            dom.mobileRadiatorGroupsContainer.innerHTML = '';
+            const rows = dom.radiatorGroupsTableBody.rows;
+            
+            for (let i = 0; i < rows.length; i++) {
+                const row = rows[i];
+                const typeInput = row.querySelector('.radiator-group-type');
+                const piecesInput = row.querySelector('.radiator-group-pieces');
+                
+                const card = document.createElement('div');
+                card.className = 'radiator-group-card';
+                card.innerHTML = `
+                    <div class="card-row">
+                        <div class="group-number">${i + 1}</div>
+                        <div class="card-label">类型:</div>
+                        <input type="text" class="card-input" value="${typeInput.value}" data-row="${i}" data-field="type">
+                    </div>
+                    <div class="card-row">
+                        <div class="card-label">数量:</div>
+                        <input type="number" class="card-input" placeholder="片" value="${piecesInput.value}" data-row="${i}" data-field="pieces">
+                    </div>
+                    <div class="card-actions">
+                        <button class="card-insert-btn" data-row="${i}" style="margin-right: 5px;">插入</button>
+                        <button class="card-delete-btn" data-row="${i}">删除</button>
+                    </div>
+                `;
+                
+                dom.mobileRadiatorGroupsContainer.appendChild(card);
+            }
+        }
+        
+        // 初始化移动端散热器组事件监听器（只绑定一次）
+        function initMobileRadiatorGroupsEvents() {
+            if (!dom.mobileRadiatorGroupsContainer) return;
+            
+            dom.mobileRadiatorGroupsContainer.addEventListener('input', (e) => {
+                if (e.target.classList.contains('card-input')) {
+                    const row = parseInt(e.target.dataset.row);
+                    const field = e.target.dataset.field;
+                    const tableRow = dom.radiatorGroupsTableBody.rows[row];
+                    if (tableRow) {
+                        const input = field === 'type' 
+                            ? tableRow.querySelector('.radiator-group-type')
+                            : tableRow.querySelector('.radiator-group-pieces');
+                        if (input) {
+                            input.value = e.target.value;
+                            
+                            // 为移动端卡片添加自动类型创建功能
+                            if (field === 'type') {
+                                const newTypeName = e.target.value.trim().toUpperCase();
+                                if (newTypeName) {
+                                    const existingTypes = Array.from(dom.radiatorTypesTableBody.querySelectorAll('.radiator-type-name'))
+                                                               .map(input => input.value.trim().toUpperCase());
+
+                                    if (!existingTypes.includes(newTypeName)) {
+                                        addRadiatorTypeRow('', newTypeName);
+                                        showToast(`已自动创建新类型 "${newTypeName}"，请在左侧补充其散热量 (W/片)`, 'success');
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    // 触发实时预览
+                    debouncedRealTimePreview();
+                }
+            });
+            
+            dom.mobileRadiatorGroupsContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('card-delete-btn')) {
+                    const row = parseInt(e.target.dataset.row);
+                    const tableRow = dom.radiatorGroupsTableBody.rows[row];
+                    if (tableRow) {
+                        tableRow.remove();
+                        updateRadiatorGroupNumbers();
+                        updateMobileRadiatorGroups();
+                    }
+                } else if (e.target.classList.contains('card-insert-btn')) {
+                    const row = parseInt(e.target.dataset.row);
+                    const tableRow = dom.radiatorGroupsTableBody.rows[row];
+                    if (tableRow) {
+                        insertRadiatorGroupRow(tableRow);
+                    }
+                }
+            });
+        }
+        
+        // 移动端批量计算管理函数
+        function updateMobileBatchInputs() {
+            if (!dom.mobileBatchInputsContainer) return;
+            
+            dom.mobileBatchInputsContainer.innerHTML = '';
+            const rows = dom.batchInputTableBody.rows;
+            
+            for (let i = 0; i < rows.length; i++) {
+                const row = rows[i];
+                const loadInput = row.querySelector('.batch-load');
+                
+                const card = document.createElement('div');
+                card.className = 'batch-input-card';
+                card.innerHTML = `
+                    <div class="card-row">
+                        <div class="batch-number">${i + 1}</div>
+                        <input type="number" class="card-input batch-heat-load-input" placeholder="热负荷值" value="${loadInput.value}" data-row="${i}">
+                        <div class="card-actions" style="flex: 0 0 auto;">
+                            <button class="card-delete-btn" data-row="${i}" style="margin-right: 5px;">删除</button>
+                            <button class="card-insert-btn" data-row="${i}">插入</button>
+                        </div>
+                    </div>
+                `;
+                
+                dom.mobileBatchInputsContainer.appendChild(card);
+            }
+        }
+        
+        // 初始化移动端批量计算事件监听器（只绑定一次）
+        function initMobileBatchInputsEvents() {
+            if (!dom.mobileBatchInputsContainer) return;
+            
+            dom.mobileBatchInputsContainer.addEventListener('input', (e) => {
+                if (e.target.classList.contains('batch-heat-load-input')) {
+                    const row = parseInt(e.target.dataset.row);
+                    const tableRow = dom.batchInputTableBody.rows[row];
+                    if (tableRow) {
+                        const input = tableRow.querySelector('.batch-load');
+                        if (input) input.value = e.target.value;
+                    }
+                    // 触发实时预览
+                    debouncedRealTimePreview();
+                }
+            });
+            
+            dom.mobileBatchInputsContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('card-delete-btn')) {
+                    const row = parseInt(e.target.dataset.row);
+                    const tableRow = dom.batchInputTableBody.rows[row];
+                    if (tableRow) {
+                        tableRow.remove();
+                        updateBatchRowNumbers();
+                        updateMobileBatchInputs();
+                    }
+                } else if (e.target.classList.contains('card-insert-btn')) {
+                    const row = parseInt(e.target.dataset.row);
+                    const newInsertedRow = addBatchRow('');
+                    if (row < dom.batchInputTableBody.rows.length - 1) {
+                        const nextRow = dom.batchInputTableBody.rows[row + 1];
+                        dom.batchInputTableBody.insertBefore(newInsertedRow, nextRow);
+                    }
+                    updateBatchRowNumbers();
+                    updateMobileBatchInputs();
+                }
+            });
+            
+            // 为移动端批量计算容器添加粘贴支持
+            dom.mobileBatchInputsContainer.addEventListener('paste', (e) => {
+                if (e.target.classList.contains('batch-heat-load-input')) {
+                    handlePaste(e);
+                }
+            });
         }
 
         function updateRadiatorGroupNumbers() {
@@ -4627,14 +5367,39 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             const target = event.target;
             const targetTableBody = target.closest('tbody');
             
-            if (targetTableBody === dom.batchInputTableBody) {
+            // 检查是否是移动端批量计算输入框
+            const isMobileBatchInput = target.classList.contains('batch-heat-load-input');
+            
+            if (targetTableBody === dom.batchInputTableBody || isMobileBatchInput) {
                 const numericValues = values.map(v => parseFloat(v.trim())).filter(v => !isNaN(v) && v > 0);
-                let currentRow = target.closest('tr');
-                numericValues.forEach((value) => {
-                    if (!currentRow) currentRow = addBatchRow();
-                    currentRow.querySelector('.batch-load').value = value;
-                    currentRow = currentRow.nextElementSibling;
+                let currentRowIndex = 0;
+                
+                if (isMobileBatchInput) {
+                    // 移动端卡片：从当前输入框的位置开始
+                    currentRowIndex = parseInt(target.dataset.row) || 0;
+                } else {
+                    // 桌面端表格：从当前行开始
+                    const currentRow = target.closest('tr');
+                    currentRowIndex = currentRow ? Array.from(dom.batchInputTableBody.rows).indexOf(currentRow) : 0;
+                }
+                
+                numericValues.forEach((value, index) => {
+                    let targetRowIndex = currentRowIndex + index;
+                    
+                    // 如果需要的行不存在，创建新行
+                    while (dom.batchInputTableBody.rows.length <= targetRowIndex) {
+                        addBatchRow();
+                    }
+                    
+                    // 更新表格数据
+                    const tableRow = dom.batchInputTableBody.rows[targetRowIndex];
+                    if (tableRow) {
+                        tableRow.querySelector('.batch-load').value = value;
+                    }
                 });
+                
+                // 更新移动端卡片显示
+                updateMobileBatchInputs();
                 showToast(`已通过粘贴添加/更新 ${numericValues.length} 行数据`);
             } else if (targetTableBody === dom.radiatorGroupsTableBody) {
                 
@@ -5636,6 +6401,320 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                     dom.calculateBtn.classList.remove('breathing');
                 }
             }
+            // 触发实时预览计算
+            debouncedRealTimePreview();
+        }
+
+        // ===== 实时计算预览功能 =====
+        let previewDebounceTimer = null;
+        
+        // 防抖动的实时预览函数
+        function debouncedRealTimePreview() {
+            if (previewDebounceTimer) {
+                clearTimeout(previewDebounceTimer);
+            }
+            
+            previewDebounceTimer = setTimeout(() => {
+                updateRealTimePreview();
+            }, 500); // 500ms防抖延时
+        }
+        
+        // 实时预览计算函数
+        function updateRealTimePreview() {
+            try {
+                const currentMode = getCurrentMode();
+                
+                switch(currentMode) {
+                    case 'single':
+                        updateSingleModePreview();
+                        break;
+                    case 'batch':
+                        updateBatchModePreview();
+                        break;
+                    case 'loop':
+                        updateLoopModePreview();
+                        break;
+                }
+            } catch (error) {
+                console.log('实时预览计算出错:', error);
+                // 静默处理错误，不影响用户操作
+            }
+        }
+        
+        // 获取当前模式
+        function getCurrentMode() {
+            if (dom.singleModeContainer.style.display !== 'none' && 
+                dom.singleModeContainer.classList.contains('mode-active')) {
+                return 'single';
+            } else if (dom.batchModeContainer.style.display !== 'none' && 
+                       dom.batchModeContainer.classList.contains('mode-active')) {
+                return 'batch';
+            } else if (dom.loopModeContainer.style.display !== 'none' && 
+                       dom.loopModeContainer.classList.contains('mode-active')) {
+                return 'loop';
+            }
+            return 'single'; // 默认单管模式
+        }
+        
+        // 单管模式实时预览
+        function updateSingleModePreview() {
+            const heatLoadInput = document.getElementById('heat-load');
+            const heatLoad = parseFloat(heatLoadInput.value);
+            
+            if (isNaN(heatLoad) || heatLoad <= 0) {
+                hideSinglePreview();
+                return;
+            }
+            
+            if (!validateCommonInputs()) {
+                hideSinglePreview();
+                return;
+            }
+            
+            const unit = document.getElementById('heat-load-unit-global').value;
+            const heatLoadKW = unit === 'kW' ? heatLoad : heatLoad / 1000;
+            const commonParams = getCommonParams();
+            
+            // 快速计算（只计算流量和基本参数，不计算所有管径）
+            const { supplyTemp, returnTemp, density, specificHeat } = commonParams;
+            const deltaTempK = supplyTemp - returnTemp;
+            
+            if (deltaTempK <= 0) {
+                hideSinglePreview();
+                return;
+            }
+            
+            // 计算流量
+            const massFlowRate = (heatLoadKW * 1000) / (specificHeat * 1000 * deltaTempK);
+            const flowRateMS = massFlowRate / density;
+            const flowRate = flowRateMS * 3600; // m³/h
+            
+            // 快速估算建议管径（基于经验流速范围）
+            const recommendedVelocity = 1.2; // 建议流速 m/s
+            const recommendedDiameter = Math.sqrt((4 * flowRateMS) / (Math.PI * recommendedVelocity)) * 1000; // mm
+            
+            showSinglePreview({
+                heatLoad: heatLoadKW,
+                flowRate: flowRate,
+                recommendedDiameter: recommendedDiameter
+            });
+        }
+        
+        // 批量模式实时预览
+        function updateBatchModePreview() {
+            const rows = Array.from(dom.batchInputTableBody.rows);
+            if (rows.length === 0) {
+                hideBatchPreview();
+                return;
+            }
+            
+            let totalHeatLoad = 0;
+            let validRowCount = 0;
+            const unit = document.getElementById('heat-load-unit-global').value;
+            
+            rows.forEach(row => {
+                const heatLoadCell = row.cells[1];
+                const input = heatLoadCell.querySelector('input');
+                const heatLoad = parseFloat(input.value);
+                
+                if (!isNaN(heatLoad) && heatLoad > 0) {
+                    totalHeatLoad += unit === 'kW' ? heatLoad : heatLoad / 1000;
+                    validRowCount++;
+                }
+            });
+            
+            if (validRowCount === 0) {
+                hideBatchPreview();
+                return;
+            }
+            
+            showBatchPreview({
+                totalHeatLoad: totalHeatLoad,
+                validRowCount: validRowCount,
+                averageLoad: totalHeatLoad / validRowCount
+            });
+        }
+        
+        // 环路模式实时预览
+        function updateLoopModePreview() {
+            const radiatorTypeRows = Array.from(dom.radiatorTypesTableBody.rows);
+            const radiatorGroupRows = Array.from(dom.radiatorGroupsTableBody.rows);
+            
+            if (radiatorTypeRows.length === 0 || radiatorGroupRows.length === 0) {
+                hideLoopPreview();
+                return;
+            }
+            
+            // 构建散热器类型映射
+            const radiatorTypeMap = new Map();
+            radiatorTypeRows.forEach(row => {
+                const name = row.querySelector('.radiator-type-name').value.trim().toUpperCase();
+                const heatOutput = parseFloat(row.querySelector('.radiator-type-heat').value);
+                if (name && !isNaN(heatOutput) && heatOutput > 0) {
+                    radiatorTypeMap.set(name, heatOutput);
+                }
+            });
+            
+            // 计算总热负荷
+            let totalHeatLoad = 0;
+            let validGroupCount = 0;
+            
+            radiatorGroupRows.forEach(row => {
+                const typeName = row.querySelector('.radiator-group-type').value.trim().toUpperCase();
+                const pieces = parseInt(row.querySelector('.radiator-group-pieces').value, 10);
+                
+                if (typeName && !isNaN(pieces) && pieces > 0 && radiatorTypeMap.has(typeName)) {
+                    const groupHeatLoad = radiatorTypeMap.get(typeName) * pieces;
+                    totalHeatLoad += groupHeatLoad;
+                    validGroupCount++;
+                }
+            });
+            
+            if (validGroupCount === 0) {
+                hideLoopPreview();
+                return;
+            }
+            
+            showLoopPreview({
+                totalHeatLoad: totalHeatLoad / 1000, // 转换为kW
+                groupCount: validGroupCount,
+                averageGroupLoad: (totalHeatLoad / validGroupCount) / 1000
+            });
+        }
+        
+        // ===== 实时预览显示函数 =====
+        // 显示单管模式预览
+        function showSinglePreview(data) {
+            let previewElement = document.querySelector('.single-mode-preview');
+            if (!previewElement) {
+                previewElement = createPreviewElement('single-mode-preview');
+                const inputSection = document.querySelector('.calculation-input-section .parameter-grid');
+                if (inputSection) {
+                    inputSection.parentNode.insertBefore(previewElement, inputSection.nextSibling);
+                }
+            }
+            
+            previewElement.innerHTML = `
+                <div class="preview-header">
+                    <i class="ri-eye-line"></i>
+                    <span>实时预览</span>
+                </div>
+                <div class="preview-content">
+                    <div class="preview-item">
+                        <span class="preview-label">热负荷</span>
+                        <span class="preview-value">${data.heatLoad.toFixed(3)} kW</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">预计流量</span>
+                        <span class="preview-value">${data.flowRate.toFixed(4)} m³/h</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">建议管径</span>
+                        <span class="preview-value">≈ DN${Math.round(data.recommendedDiameter)}</span>
+                    </div>
+                </div>
+            `;
+            previewElement.style.display = 'block';
+        }
+        
+        // 隐藏单管模式预览
+        function hideSinglePreview() {
+            const previewElement = document.querySelector('.single-mode-preview');
+            if (previewElement) {
+                previewElement.style.display = 'none';
+            }
+        }
+        
+        // 显示批量模式预览
+        function showBatchPreview(data) {
+            let previewElement = document.querySelector('.batch-mode-preview');
+            if (!previewElement) {
+                previewElement = createPreviewElement('batch-mode-preview');
+                const batchSection = document.querySelector('#batch-mode-container .parameter-grid');
+                if (batchSection) {
+                    batchSection.parentNode.insertBefore(previewElement, batchSection.nextSibling);
+                }
+            }
+            
+            previewElement.innerHTML = `
+                <div class="preview-header">
+                    <i class="ri-eye-line"></i>
+                    <span>批量预览</span>
+                </div>
+                <div class="preview-content">
+                    <div class="preview-item">
+                        <span class="preview-label">有效管段</span>
+                        <span class="preview-value">${data.validRowCount} 段</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">总热负荷</span>
+                        <span class="preview-value">${data.totalHeatLoad.toFixed(2)} kW</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">平均热负荷</span>
+                        <span class="preview-value">${data.averageLoad.toFixed(3)} kW</span>
+                    </div>
+                </div>
+            `;
+            previewElement.style.display = 'block';
+        }
+        
+        // 隐藏批量模式预览
+        function hideBatchPreview() {
+            const previewElement = document.querySelector('.batch-mode-preview');
+            if (previewElement) {
+                previewElement.style.display = 'none';
+            }
+        }
+        
+        // 显示环路模式预览
+        function showLoopPreview(data) {
+            let previewElement = document.querySelector('.loop-mode-preview');
+            if (!previewElement) {
+                previewElement = createPreviewElement('loop-mode-preview');
+                const loopSection = document.querySelector('#loop-mode-container .loop-calculator-section');
+                if (loopSection) {
+                    loopSection.parentNode.insertBefore(previewElement, loopSection.nextSibling);
+                }
+            }
+            
+            previewElement.innerHTML = `
+                <div class="preview-header">
+                    <i class="ri-eye-line"></i>
+                    <span>环路预览</span>
+                </div>
+                <div class="preview-content">
+                    <div class="preview-item">
+                        <span class="preview-label">散热器组</span>
+                        <span class="preview-value">${data.groupCount} 组</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">总热负荷</span>
+                        <span class="preview-value">${data.totalHeatLoad.toFixed(2)} kW</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">平均组负荷</span>
+                        <span class="preview-value">${data.averageGroupLoad.toFixed(3)} kW</span>
+                    </div>
+                </div>
+            `;
+            previewElement.style.display = 'block';
+        }
+        
+        // 隐藏环路模式预览
+        function hideLoopPreview() {
+            const previewElement = document.querySelector('.loop-mode-preview');
+            if (previewElement) {
+                previewElement.style.display = 'none';
+            }
+        }
+        
+        // 创建预览元素
+        function createPreviewElement(className) {
+            const element = document.createElement('div');
+            element.className = `real-time-preview ${className}`;
+            element.style.display = 'none';
+            return element;
         }
 
         // 新增函数：切换详细视图
@@ -5735,6 +6814,11 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         initialize();
+        
+        // 初始化实时预览
+        setTimeout(() => {
+            debouncedRealTimePreview();
+        }, 300);
         
         // 启动时预计算常用温度，提升首次计算性能
         console.time('水物性预计算');
