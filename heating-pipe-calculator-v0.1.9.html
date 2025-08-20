@@ -108,6 +108,18 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             --warning-color: #ffaa00;        /* 警告色：霓虹橙，用于警告提示 */
             --error-color: #ff4444;          /* 错误色：霓虹红，用于错误提示 */
             
+            /* === 赛博朋克扩展色彩 === */
+            --cyber-purple: #8b00ff;         /* 赛博紫：紫罗兰数码紫 */
+            --cyber-cyan: #00ffff;           /* 赛博青：电光青色 */
+            --cyber-yellow: #ffff00;         /* 赛博黄：明黄色 */
+            --cyber-orange: #ff6600;         /* 赛博橙：鳖橙色 */
+            --cyber-lime: #ccff00;           /* 赛博柠檬绿 */
+            
+            /* === 超强霓虹发光效果 === */
+            --neon-glow-intense: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 20px currentColor, 0 0 40px currentColor;
+            --cyber-scan-line: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.8), transparent);
+            --cyber-grid: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 255, 255, 0.1) 2px, rgba(0, 255, 255, 0.1) 4px);
+            
             /* === 亮色模式科技感主题 === */
             --light-bg: #f8fafc;             /* 浅灰白色背景 */
             --light-surface: #ffffff;        /* 纯白卡片背景 */
@@ -145,6 +157,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             --primary-rgb: 0, 212, 255;     /* 霓虹蓝RGB */
             --secondary-rgb: 255, 0, 128;   /* 霓虹粉RGB */
             --accent-rgb: 0, 255, 136;      /* 霓虹绿RGB */
+            --cyber-purple-rgb: 139, 0, 255; /* 赛博紫RGB */
+            --cyber-cyan-rgb: 0, 255, 255;   /* 赛博青RGB */
+            --cyber-yellow-rgb: 255, 255, 0; /* 赛博黄RGB */
         }
 
         /* 
@@ -201,21 +216,57 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }
         }
         
-        /* 深色模式背景动画 */
+        /* 极致赛博朋克背景动画 */
         @keyframes backgroundShiftDark {
-            0%, 100% { 
+            0% { 
                 background: 
-                    radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.05) 0%, transparent 50%),
-                    radial-gradient(circle at 80% 20%, rgba(255, 0, 128, 0.05) 0%, transparent 50%),
-                    radial-gradient(circle at 40% 80%, rgba(0, 255, 136, 0.03) 0%, transparent 50%),
-                    linear-gradient(135deg, var(--dark-bg) 0%, #0a0a1a 50%, var(--dark-bg) 100%);
+                    radial-gradient(ellipse at 20% 50%, rgba(0, 212, 255, 0.15) 0%, transparent 40%),
+                    radial-gradient(ellipse at 80% 20%, rgba(255, 0, 128, 0.12) 0%, transparent 45%),
+                    radial-gradient(ellipse at 40% 80%, rgba(0, 255, 136, 0.1) 0%, transparent 35%),
+                    radial-gradient(ellipse at 60% 30%, rgba(139, 0, 255, 0.08) 0%, transparent 50%),
+                    radial-gradient(ellipse at 10% 90%, rgba(0, 255, 255, 0.06) 0%, transparent 40%),
+                    linear-gradient(135deg, var(--dark-bg) 0%, #0a0a1a 25%, #1a0a1a 50%, #0a1a0a 75%, var(--dark-bg) 100%),
+                    var(--cyber-grid);
+            }
+            25% {
+                background: 
+                    radial-gradient(ellipse at 70% 60%, rgba(255, 0, 128, 0.18) 0%, transparent 45%),
+                    radial-gradient(ellipse at 30% 30%, rgba(0, 255, 136, 0.12) 0%, transparent 40%),
+                    radial-gradient(ellipse at 90% 70%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+                    radial-gradient(ellipse at 15% 40%, rgba(0, 255, 255, 0.1) 0%, transparent 35%),
+                    radial-gradient(ellipse at 50% 10%, rgba(255, 255, 0, 0.08) 0%, transparent 45%),
+                    linear-gradient(135deg, #1a0a1a 0%, var(--dark-bg) 25%, #0a1a0a 50%, #0a0a1a 75%, var(--dark-bg) 100%),
+                    var(--cyber-grid);
             }
             50% { 
                 background: 
-                    radial-gradient(circle at 80% 30%, rgba(0, 212, 255, 0.06) 0%, transparent 50%),
-                    radial-gradient(circle at 20% 70%, rgba(255, 0, 128, 0.06) 0%, transparent 50%),
-                    radial-gradient(circle at 60% 20%, rgba(0, 255, 136, 0.04) 0%, transparent 50%),
-                    linear-gradient(135deg, #0a0a1a 0%, var(--dark-bg) 50%, #0a0a1a 100%);
+                    radial-gradient(ellipse at 80% 30%, rgba(0, 212, 255, 0.2) 0%, transparent 50%),
+                    radial-gradient(ellipse at 20% 70%, rgba(255, 0, 128, 0.15) 0%, transparent 45%),
+                    radial-gradient(ellipse at 60% 20%, rgba(0, 255, 136, 0.12) 0%, transparent 40%),
+                    radial-gradient(ellipse at 40% 60%, rgba(139, 0, 255, 0.1) 0%, transparent 55%),
+                    radial-gradient(ellipse at 85% 85%, rgba(255, 102, 0, 0.08) 0%, transparent 35%),
+                    linear-gradient(135deg, #0a1a0a 0%, var(--dark-bg) 25%, #1a0a1a 50%, #0a0a1a 75%, var(--dark-bg) 100%),
+                    var(--cyber-grid);
+            }
+            75% {
+                background: 
+                    radial-gradient(ellipse at 30% 80%, rgba(0, 255, 255, 0.16) 0%, transparent 50%),
+                    radial-gradient(ellipse at 90% 40%, rgba(139, 0, 255, 0.14) 0%, transparent 45%),
+                    radial-gradient(ellipse at 10% 20%, rgba(255, 0, 128, 0.18) 0%, transparent 40%),
+                    radial-gradient(ellipse at 70% 90%, rgba(0, 255, 136, 0.1) 0%, transparent 55%),
+                    radial-gradient(ellipse at 50% 50%, rgba(204, 255, 0, 0.06) 0%, transparent 35%),
+                    linear-gradient(135deg, #0a0a1a 0%, #1a0a1a 25%, var(--dark-bg) 50%, #0a1a0a 75%, var(--dark-bg) 100%),
+                    var(--cyber-grid);
+            }
+            100% { 
+                background: 
+                    radial-gradient(ellipse at 20% 50%, rgba(0, 212, 255, 0.15) 0%, transparent 40%),
+                    radial-gradient(ellipse at 80% 20%, rgba(255, 0, 128, 0.12) 0%, transparent 45%),
+                    radial-gradient(ellipse at 40% 80%, rgba(0, 255, 136, 0.1) 0%, transparent 35%),
+                    radial-gradient(ellipse at 60% 30%, rgba(139, 0, 255, 0.08) 0%, transparent 50%),
+                    radial-gradient(ellipse at 10% 90%, rgba(0, 255, 255, 0.06) 0%, transparent 40%),
+                    linear-gradient(135deg, var(--dark-bg) 0%, #0a0a1a 25%, #1a0a1a 50%, #0a1a0a 75%, var(--dark-bg) 100%),
+                    var(--cyber-grid);
             }
         }
         
@@ -241,14 +292,91 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         这是通过JavaScript动态添加/移除dark类来实现主题切换
         */
         html.dark body {
-            /* 深色模式：酷炫科技感背景 */
+            /* 深色模式：极致赛博朋克背景 */
             background: 
                 radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.05) 0%, transparent 50%),
                 radial-gradient(circle at 80% 20%, rgba(255, 0, 128, 0.05) 0%, transparent 50%),
                 radial-gradient(circle at 40% 80%, rgba(0, 255, 136, 0.03) 0%, transparent 50%),
                 linear-gradient(135deg, var(--dark-bg) 0%, #0a0a1a 50%, var(--dark-bg) 100%) !important;
             color: var(--dark-text) !important;            
-            animation: backgroundShiftDark 20s ease-in-out infinite !important;
+            animation: backgroundShiftDark 15s ease-in-out infinite !important;
+            overflow-x: hidden;
+        }
+        
+        /* 极致赛博朋克扫描线效果 */
+        html.dark body::after {
+            content: '';
+            position: fixed;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 300%;
+            background: 
+                linear-gradient(180deg, 
+                    transparent 0%, 
+                    rgba(0, 255, 255, 0.05) 48%, 
+                    rgba(0, 255, 255, 0.8) 49%, 
+                    rgba(255, 0, 255, 0.9) 49.5%, 
+                    rgba(0, 255, 255, 0.8) 50.5%, 
+                    rgba(0, 255, 255, 0.05) 52%, 
+                    transparent 100%
+                );
+            animation: cyberScanLine 12s linear infinite;
+            pointer-events: none;
+            z-index: 1000;
+            mix-blend-mode: screen;
+        }
+        
+        /* 数据流扫描线动画 */
+        @keyframes cyberScanLine {
+            0% { 
+                transform: translateY(-100%); 
+                opacity: 0;
+            }
+            10% { 
+                opacity: 1;
+            }
+            90% { 
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(100vh); 
+                opacity: 0;
+            }
+        }
+        
+        /* 网格覆盖层 */
+        html.dark body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 3px,
+                    rgba(0, 255, 255, 0.03) 3px,
+                    rgba(0, 255, 255, 0.03) 4px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 3px,
+                    rgba(255, 0, 255, 0.025) 3px,
+                    rgba(255, 0, 255, 0.025) 4px
+                );
+            pointer-events: none;
+            z-index: 1;
+            animation: gridShimmer 6s ease-in-out infinite alternate;
+        }
+        
+        /* 网格闪烁动画 */
+        @keyframes gridShimmer {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.8; }
         }
 
         .header {
@@ -358,17 +486,85 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
         
         html.dark .header h1 {
-            /* 深色模式：霓虹科技感文字 */
+            /* 深色模式：极致赛博朋克霓虹文字 */
             text-shadow: 
-                0 0 10px rgba(0, 212, 255, 0.8),
-                0 0 20px rgba(0, 212, 255, 0.5),
-                0 0 40px rgba(0, 212, 255, 0.3),
-                0 2px 5px rgba(0,0,0,0.5) !important;
-            /* 深色模式霓虹文字渐变 */
-            background: linear-gradient(45deg, #00d4ff, #ffffff, #ff0080) !important;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+                0 0 5px currentColor,
+                0 0 10px currentColor,
+                0 0 20px currentColor,
+                0 0 40px currentColor,
+                0 0 80px rgba(0, 212, 255, 0.5),
+                0 0 120px rgba(255, 0, 128, 0.3),
+                0 2px 8px rgba(0,0,0,0.8) !important;
+            /* 极致赛博朋克文字渐变 */
+            background: 
+                linear-gradient(45deg, 
+                    #00ffff 0%, 
+                    #00d4ff 15%, 
+                    #ffffff 30%, 
+                    #ff0080 50%, 
+                    #8b00ff 70%, 
+                    #00ff88 85%, 
+                    #00ffff 100%
+                ) !important;
+            background-size: 400% 400% !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            animation: titleGlowCyber 3s ease-in-out infinite alternate, 
+                       titleRainbow 6s ease-in-out infinite !important;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* 极致赛博朋克标题动画 */
+        @keyframes titleGlowCyber {
+            0% {
+                text-shadow: 
+                    0 0 5px rgba(0, 255, 255, 1),
+                    0 0 10px rgba(0, 255, 255, 0.8),
+                    0 0 20px rgba(0, 255, 255, 0.6),
+                    0 0 40px rgba(0, 212, 255, 0.4),
+                    0 0 80px rgba(0, 212, 255, 0.3),
+                    0 0 120px rgba(255, 0, 128, 0.2);
+                filter: brightness(1.2) saturate(1.5);
+            }
+            33% {
+                text-shadow: 
+                    0 0 5px rgba(255, 0, 255, 1),
+                    0 0 10px rgba(255, 0, 255, 0.8),
+                    0 0 20px rgba(255, 0, 128, 0.6),
+                    0 0 40px rgba(139, 0, 255, 0.4),
+                    0 0 80px rgba(255, 0, 128, 0.3),
+                    0 0 120px rgba(0, 255, 255, 0.2);
+                filter: brightness(1.5) saturate(2);
+            }
+            66% {
+                text-shadow: 
+                    0 0 5px rgba(0, 255, 136, 1),
+                    0 0 10px rgba(0, 255, 136, 0.8),
+                    0 0 20px rgba(0, 255, 136, 0.6),
+                    0 0 40px rgba(0, 255, 88, 0.4),
+                    0 0 80px rgba(204, 255, 0, 0.3),
+                    0 0 120px rgba(0, 255, 255, 0.2);
+                filter: brightness(1.3) saturate(1.8);
+            }
+            100% {
+                text-shadow: 
+                    0 0 5px rgba(0, 255, 255, 1),
+                    0 0 10px rgba(0, 255, 255, 0.8),
+                    0 0 20px rgba(0, 255, 255, 0.6),
+                    0 0 40px rgba(0, 212, 255, 0.4),
+                    0 0 80px rgba(0, 212, 255, 0.3),
+                    0 0 120px rgba(255, 0, 128, 0.2);
+                filter: brightness(1.2) saturate(1.5);
+            }
+        }
+        
+        /* 彩虹渐变动画 */
+        @keyframes titleRainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
         
         @keyframes titleGlow {
@@ -756,25 +952,84 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
         
         html.dark button {
-            /* 深色模式：霓虹科技感按钮 */
+            /* 深色模式：极致赛博朋克按钮 */
             background: 
                 linear-gradient(135deg, 
-                    rgba(0, 212, 255, 0.2) 0%, 
-                    rgba(255, 0, 128, 0.15) 50%, 
-                    rgba(0, 255, 136, 0.2) 100%
+                    rgba(0, 255, 255, 0.25) 0%, 
+                    rgba(255, 0, 128, 0.2) 25%, 
+                    rgba(139, 0, 255, 0.2) 50%, 
+                    rgba(0, 255, 136, 0.25) 75%,
+                    rgba(0, 212, 255, 0.3) 100%
                 ),
-                linear-gradient(45deg, var(--dark-surface) 0%, #1a1a2e 100%) !important;
+                linear-gradient(45deg, var(--dark-surface) 0%, #1a1a2e 50%, #2e1a2e 100%) !important;
             color: white !important;
-            border: 1px solid rgba(0, 212, 255, 0.4) !important;
-            /* 深色模式霓虹阴影 */
+            border: 2px solid transparent !important;
+            background-clip: padding-box !important;
+            position: relative !important;
+            /* 极致赛博朋克阴影 */
             box-shadow: 
-                0 0 20px rgba(0, 212, 255, 0.3),
-                0 4px 15px rgba(0, 0, 0, 0.3),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
-            /* 深色模式霓虹文字发光 */
+                0 0 30px rgba(0, 255, 255, 0.4),
+                0 0 60px rgba(255, 0, 255, 0.2),
+                0 8px 25px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                inset 0 -1px 0 rgba(0, 255, 255, 0.3) !important;
+            /* 极致霓虹文字发光 */
             text-shadow: 
-                0 0 10px rgba(0, 212, 255, 0.5),
-                0 1px 3px rgba(0, 0, 0, 0.5) !important;
+                0 0 5px currentColor,
+                0 0 10px rgba(0, 255, 255, 0.8),
+                0 0 20px rgba(255, 0, 255, 0.5),
+                0 2px 5px rgba(0, 0, 0, 0.8) !important;
+            animation: cyberButtonPulse 2s ease-in-out infinite alternate !important;
+            overflow: hidden !important;
+        }
+        
+        /* 极致赛博朋克按钮边框 */
+        html.dark button::before {
+            content: '' !important;
+            position: absolute !important;
+            top: -2px !important;
+            left: -2px !important;
+            right: -2px !important;
+            bottom: -2px !important;
+            background: linear-gradient(45deg, 
+                #00ffff 0%, 
+                #ff0080 25%, 
+                #8b00ff 50%, 
+                #00ff88 75%, 
+                #00ffff 100%
+            ) !important;
+            border-radius: inherit !important;
+            z-index: -1 !important;
+            animation: cyberBorderRotate 3s linear infinite !important;
+        }
+        
+        /* 按钮脉冲动画 */
+        @keyframes cyberButtonPulse {
+            0% {
+                box-shadow: 
+                    0 0 30px rgba(0, 255, 255, 0.4),
+                    0 0 60px rgba(255, 0, 255, 0.2),
+                    0 8px 25px rgba(0, 0, 0, 0.5),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                    inset 0 -1px 0 rgba(0, 255, 255, 0.3);
+                filter: brightness(1) saturate(1.2);
+            }
+            100% {
+                box-shadow: 
+                    0 0 40px rgba(0, 255, 255, 0.6),
+                    0 0 80px rgba(255, 0, 255, 0.4),
+                    0 0 120px rgba(139, 0, 255, 0.3),
+                    0 8px 25px rgba(0, 0, 0, 0.5),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+                    inset 0 -1px 0 rgba(0, 255, 255, 0.5);
+                filter: brightness(1.3) saturate(1.8);
+            }
+        }
+        
+        /* 边框旋转动画 */
+        @keyframes cyberBorderRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
         
         button::before {
@@ -820,23 +1075,92 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         html.dark button:hover {
-            /* 深色模式悬停效果 */
-            box-shadow: 
-                0 0 30px rgba(0, 212, 255, 0.6),
-                0 0 60px rgba(0, 212, 255, 0.3),
-                0 8px 25px rgba(0, 0, 0, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+            /* 极致赛博朋克悬停效果 */
             background: 
                 linear-gradient(135deg, 
-                    rgba(0, 212, 255, 0.3) 0%, 
-                    rgba(255, 0, 128, 0.25) 50%, 
-                    rgba(0, 255, 136, 0.3) 100%
+                    rgba(0, 255, 255, 0.4) 0%, 
+                    rgba(255, 0, 128, 0.35) 20%, 
+                    rgba(139, 0, 255, 0.35) 40%, 
+                    rgba(0, 255, 136, 0.4) 60%,
+                    rgba(255, 255, 0, 0.3) 80%,
+                    rgba(0, 212, 255, 0.45) 100%
                 ),
-                linear-gradient(45deg, var(--dark-surface) 0%, #1a1a2e 100%) !important;
-            border-color: rgba(0, 212, 255, 0.8) !important;
+                linear-gradient(45deg, #2a2a4a 0%, #1a1a3e 50%, #3e1a3e 100%) !important;
+            box-shadow: 
+                0 0 50px rgba(0, 255, 255, 0.8),
+                0 0 100px rgba(255, 0, 255, 0.6),
+                0 0 150px rgba(139, 0, 255, 0.4),
+                0 0 200px rgba(0, 255, 136, 0.3),
+                0 12px 35px rgba(0, 0, 0, 0.6),
+                inset 0 2px 0 rgba(255, 255, 255, 0.3),
+                inset 0 -2px 0 rgba(0, 255, 255, 0.6) !important;
             text-shadow: 
-                0 0 15px rgba(0, 212, 255, 0.8),
-                0 1px 3px rgba(0, 0, 0, 0.5) !important;
+                0 0 5px #ffffff,
+                0 0 10px rgba(0, 255, 255, 1),
+                0 0 20px rgba(255, 0, 255, 0.8),
+                0 0 40px rgba(139, 0, 255, 0.6),
+                0 3px 8px rgba(0, 0, 0, 0.8) !important;
+            filter: brightness(1.5) saturate(2) contrast(1.2) !important;
+            animation: cyberButtonHoverPulse 0.8s ease-in-out infinite alternate !important;
+        }
+        
+        /* 悬停时的强化脉冲动画 */
+        @keyframes cyberButtonHoverPulse {
+            0% {
+                transform: translateY(-3px) scale(1.02);
+                box-shadow: 
+                    0 0 50px rgba(0, 255, 255, 0.8),
+                    0 0 100px rgba(255, 0, 255, 0.6),
+                    0 0 150px rgba(139, 0, 255, 0.4),
+                    0 12px 35px rgba(0, 0, 0, 0.6),
+                    inset 0 2px 0 rgba(255, 255, 255, 0.3);
+                filter: brightness(1.5) saturate(2) hue-rotate(0deg);
+            }
+            100% {
+                transform: translateY(-3px) scale(1.02);
+                box-shadow: 
+                    0 0 60px rgba(0, 255, 255, 1),
+                    0 0 120px rgba(255, 0, 255, 0.8),
+                    0 0 180px rgba(139, 0, 255, 0.6),
+                    0 0 240px rgba(0, 255, 136, 0.4),
+                    0 12px 35px rgba(0, 0, 0, 0.6),
+                    inset 0 2px 0 rgba(255, 255, 255, 0.4);
+                filter: brightness(1.8) saturate(2.5) hue-rotate(15deg);
+            }
+        }
+        
+        /* 按钮悬停时边框增强 */
+        html.dark button:hover::before {
+            animation: cyberBorderRotate 1.5s linear infinite, 
+                       cyberBorderIntensify 0.8s ease-in-out infinite alternate !important;
+        }
+        
+        /* 边框增强动画 */
+        @keyframes cyberBorderIntensify {
+            0% {
+                background: linear-gradient(45deg, 
+                    #00ffff 0%, 
+                    #ff0080 25%, 
+                    #8b00ff 50%, 
+                    #00ff88 75%, 
+                    #00ffff 100%
+                );
+                filter: brightness(1.2);
+            }
+            100% {
+                background: linear-gradient(45deg, 
+                    #ffffff 0%,
+                    #00ffff 12.5%, 
+                    #ff0080 25%, 
+                    #ffff00 37.5%,
+                    #8b00ff 50%, 
+                    #ff6600 62.5%,
+                    #00ff88 75%, 
+                    #ff0080 87.5%,
+                    #00ffff 100%
+                );
+                filter: brightness(2) saturate(2);
+            }
         }
 
         button:active {
@@ -1361,24 +1685,80 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 transition: all var(--transition-fast);
             }
             
-            /* 移动端科技感卡片 - 深色模式 */
+            /* 移动端极致赛博朋克卡片 - 深色模式 */
             html.dark .radiator-type-card, 
             html.dark .radiator-group-card, 
             html.dark .batch-input-card {
-                /* 深色模式卡片背景 */
+                /* 极致赛博朋克卡片背景 */
                 background: 
                     linear-gradient(145deg, 
-                        rgba(0, 212, 255, 0.08) 0%, 
-                        rgba(255, 0, 128, 0.05) 50%,
-                        rgba(0, 255, 136, 0.08) 100%
+                        rgba(0, 255, 255, 0.12) 0%, 
+                        rgba(255, 0, 128, 0.1) 25%,
+                        rgba(139, 0, 255, 0.08) 50%,
+                        rgba(0, 255, 136, 0.1) 75%,
+                        rgba(0, 212, 255, 0.12) 100%
                     ),
-                    rgba(17, 17, 34, 0.9) !important;
-                border: 1px solid rgba(0, 212, 255, 0.3) !important;
-                /* 深色模式阴影 */
+                    rgba(17, 17, 34, 0.95) !important;
+                border: 2px solid transparent !important;
+                position: relative !important;
+                /* 极致赛博朋克阴影 */
                 box-shadow: 
-                    0 0 15px rgba(0, 212, 255, 0.2),
-                    0 4px 15px rgba(0, 0, 0, 0.3),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+                    0 0 25px rgba(0, 255, 255, 0.3),
+                    0 0 50px rgba(255, 0, 255, 0.15),
+                    0 8px 20px rgba(0, 0, 0, 0.5),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+                    inset 0 -1px 0 rgba(0, 255, 255, 0.2) !important;
+                animation: cyberCardPulse 3s ease-in-out infinite alternate !important;
+                overflow: hidden !important;
+            }
+            
+            /* 移动端卡片霓虹边框 */
+            html.dark .radiator-type-card::before,
+            html.dark .radiator-group-card::before,
+            html.dark .batch-input-card::before {
+                content: '' !important;
+                position: absolute !important;
+                top: -2px !important;
+                left: -2px !important;
+                right: -2px !important;
+                bottom: -2px !important;
+                background: linear-gradient(45deg,
+                    #00ffff 0%,
+                    #ff0080 33%,
+                    #8b00ff 66%,
+                    #00ffff 100%
+                ) !important;
+                border-radius: inherit !important;
+                z-index: -1 !important;
+                animation: cyberCardBorderFlow 4s linear infinite !important;
+            }
+            
+            /* 卡片脉冲动画 */
+            @keyframes cyberCardPulse {
+                0% {
+                    box-shadow: 
+                        0 0 25px rgba(0, 255, 255, 0.3),
+                        0 0 50px rgba(255, 0, 255, 0.15),
+                        0 8px 20px rgba(0, 0, 0, 0.5),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+                    filter: brightness(1) saturate(1.3);
+                }
+                100% {
+                    box-shadow: 
+                        0 0 30px rgba(0, 255, 255, 0.5),
+                        0 0 60px rgba(255, 0, 255, 0.25),
+                        0 0 90px rgba(139, 0, 255, 0.15),
+                        0 8px 20px rgba(0, 0, 0, 0.5),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+                    filter: brightness(1.2) saturate(1.6);
+                }
+            }
+            
+            /* 卡片边框流光动画 */
+            @keyframes cyberCardBorderFlow {
+                0% { transform: rotate(0deg) scale(1); }
+                50% { transform: rotate(180deg) scale(1.02); }
+                100% { transform: rotate(360deg) scale(1); }
             }
             
             /* 移动端卡片悬停效果 - 亮色模式 */
@@ -1393,15 +1773,83 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 border-color: rgba(0, 212, 255, 0.3);
             }
             
-            /* 移动端卡片悬停效果 - 深色模式 */
+            /* 移动端卡片极致悬停效果 - 深色模式 */
             html.dark .radiator-type-card:hover, 
             html.dark .radiator-group-card:hover, 
             html.dark .batch-input-card:hover {
+                background: 
+                    linear-gradient(145deg, 
+                        rgba(0, 255, 255, 0.18) 0%, 
+                        rgba(255, 0, 128, 0.15) 20%,
+                        rgba(139, 0, 255, 0.12) 40%,
+                        rgba(0, 255, 136, 0.15) 60%,
+                        rgba(255, 255, 0, 0.1) 80%,
+                        rgba(0, 212, 255, 0.18) 100%
+                    ),
+                    rgba(25, 25, 45, 0.98) !important;
                 box-shadow: 
-                    0 0 25px rgba(0, 212, 255, 0.3),
-                    0 8px 25px rgba(0, 0, 0, 0.4),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
-                border-color: rgba(0, 212, 255, 0.5) !important;
+                    0 0 40px rgba(0, 255, 255, 0.5),
+                    0 0 80px rgba(255, 0, 255, 0.3),
+                    0 0 120px rgba(139, 0, 255, 0.2),
+                    0 12px 30px rgba(0, 0, 0, 0.6),
+                    inset 0 2px 0 rgba(255, 255, 255, 0.2),
+                    inset 0 -2px 0 rgba(0, 255, 255, 0.3) !important;
+                transform: translateY(-3px) scale(1.03) !important;
+                filter: brightness(1.4) saturate(1.8) !important;
+                animation: cyberCardHoverPulse 1s ease-in-out infinite alternate !important;
+            }
+            
+            /* 悬停时的强化脉冲动画 */
+            @keyframes cyberCardHoverPulse {
+                0% {
+                    box-shadow: 
+                        0 0 40px rgba(0, 255, 255, 0.5),
+                        0 0 80px rgba(255, 0, 255, 0.3),
+                        0 0 120px rgba(139, 0, 255, 0.2),
+                        0 12px 30px rgba(0, 0, 0, 0.6),
+                        inset 0 2px 0 rgba(255, 255, 255, 0.2);
+                    filter: brightness(1.4) saturate(1.8) hue-rotate(0deg);
+                }
+                100% {
+                    box-shadow: 
+                        0 0 50px rgba(0, 255, 255, 0.7),
+                        0 0 100px rgba(255, 0, 255, 0.5),
+                        0 0 150px rgba(139, 0, 255, 0.3),
+                        0 0 200px rgba(0, 255, 136, 0.2),
+                        0 12px 30px rgba(0, 0, 0, 0.6),
+                        inset 0 2px 0 rgba(255, 255, 255, 0.3);
+                    filter: brightness(1.7) saturate(2.2) hue-rotate(10deg);
+                }
+            }
+            
+            /* 悬停时边框增强效果 */
+            html.dark .radiator-type-card:hover::before,
+            html.dark .radiator-group-card:hover::before,
+            html.dark .batch-input-card:hover::before {
+                background: linear-gradient(45deg,
+                    #ffffff 0%,
+                    #00ffff 14%,
+                    #ff0080 28%,
+                    #ffff00 42%,
+                    #8b00ff 56%,
+                    #ff6600 70%,
+                    #00ff88 84%,
+                    #ffffff 100%
+                ) !important;
+                animation: cyberCardBorderFlow 2s linear infinite,
+                           cyberCardBorderIntensify 1s ease-in-out infinite alternate !important;
+            }
+            
+            /* 边框强化动画 */
+            @keyframes cyberCardBorderIntensify {
+                0% { 
+                    filter: brightness(1.5) saturate(1.5);
+                    transform: rotate(0deg) scale(1.02);
+                }
+                100% { 
+                    filter: brightness(2.5) saturate(2.5);
+                    transform: rotate(180deg) scale(1.05);
+                }
             }
             
             .card-row {
@@ -1445,19 +1893,124 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 transition: all var(--transition-fast);
             }
             
-            /* 深色模式移动端输入框 */
+            /* 极致赛博朋克移动端输入框 - 深色模式 */
             html.dark .card-input {
-                border: 1px solid rgba(0, 212, 255, 0.4) !important;
+                border: 2px solid transparent !important;
                 background: 
                     linear-gradient(145deg, 
-                        rgba(0, 212, 255, 0.03) 0%, 
-                        rgba(255, 0, 128, 0.02) 100%
+                        rgba(0, 255, 255, 0.08) 0%, 
+                        rgba(255, 0, 128, 0.06) 50%,
+                        rgba(139, 0, 255, 0.05) 100%
                     ),
-                    rgba(17, 17, 34, 0.8) !important;
+                    rgba(17, 17, 34, 0.9) !important;
+                background-clip: padding-box !important;
                 color: white !important;
+                position: relative !important;
                 box-shadow: 
-                    0 0 8px rgba(0, 212, 255, 0.15),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+                    0 0 15px rgba(0, 255, 255, 0.2),
+                    0 0 30px rgba(255, 0, 255, 0.1),
+                    0 4px 12px rgba(0, 0, 0, 0.4),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                    inset 0 -1px 0 rgba(0, 255, 255, 0.15) !important;
+                text-shadow: 0 0 8px rgba(0, 255, 255, 0.5) !important;
+                animation: cyberInputPulse 2s ease-in-out infinite alternate !important;
+            }
+            
+            /* 输入框霓虹边框 */
+            html.dark .card-input::before {
+                content: '' !important;
+                position: absolute !important;
+                top: -2px !important;
+                left: -2px !important;
+                right: -2px !important;
+                bottom: -2px !important;
+                background: linear-gradient(90deg,
+                    #00ffff 0%,
+                    #ff0080 50%,
+                    #00ffff 100%
+                ) !important;
+                border-radius: inherit !important;
+                z-index: -1 !important;
+                animation: cyberInputBorderFlow 3s linear infinite !important;
+            }
+            
+            /* 输入框脉冲动画 */
+            @keyframes cyberInputPulse {
+                0% {
+                    box-shadow: 
+                        0 0 15px rgba(0, 255, 255, 0.2),
+                        0 0 30px rgba(255, 0, 255, 0.1),
+                        0 4px 12px rgba(0, 0, 0, 0.4),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+                    filter: brightness(1) saturate(1.2);
+                }
+                100% {
+                    box-shadow: 
+                        0 0 20px rgba(0, 255, 255, 0.4),
+                        0 0 40px rgba(255, 0, 255, 0.2),
+                        0 0 60px rgba(139, 0, 255, 0.1),
+                        0 4px 12px rgba(0, 0, 0, 0.4),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+                    filter: brightness(1.2) saturate(1.5);
+                }
+            }
+            
+            /* 输入框边框流动动画 */
+            @keyframes cyberInputBorderFlow {
+                0% { background-position: 0% 50%; }
+                50% { background-position: 100% 50%; }
+                100% { background-position: 0% 50%; }
+            }
+            
+            /* 输入框焦点极致效果 - 深色模式 */
+            html.dark .card-input:focus {
+                outline: none !important;
+                background: 
+                    linear-gradient(145deg, 
+                        rgba(0, 255, 255, 0.15) 0%, 
+                        rgba(255, 0, 128, 0.12) 30%,
+                        rgba(139, 0, 255, 0.1) 60%,
+                        rgba(0, 255, 136, 0.12) 100%
+                    ),
+                    rgba(25, 25, 50, 0.95) !important;
+                box-shadow: 
+                    0 0 30px rgba(0, 255, 255, 0.6),
+                    0 0 60px rgba(255, 0, 255, 0.4),
+                    0 0 90px rgba(139, 0, 255, 0.3),
+                    0 0 2px rgba(0, 255, 255, 1),
+                    0 6px 15px rgba(0, 0, 0, 0.5),
+                    inset 0 2px 0 rgba(255, 255, 255, 0.2) !important;
+                transform: scale(1.05) !important;
+                text-shadow: 
+                    0 0 5px #ffffff,
+                    0 0 10px rgba(0, 255, 255, 1),
+                    0 0 20px rgba(255, 0, 255, 0.7) !important;
+                animation: cyberInputFocusPulse 1s ease-in-out infinite alternate !important;
+            }
+            
+            /* 焦点时的强化脉冲动画 */
+            @keyframes cyberInputFocusPulse {
+                0% {
+                    box-shadow: 
+                        0 0 30px rgba(0, 255, 255, 0.6),
+                        0 0 60px rgba(255, 0, 255, 0.4),
+                        0 0 90px rgba(139, 0, 255, 0.3),
+                        0 0 2px rgba(0, 255, 255, 1),
+                        0 6px 15px rgba(0, 0, 0, 0.5),
+                        inset 0 2px 0 rgba(255, 255, 255, 0.2);
+                    filter: brightness(1.3) saturate(1.8);
+                }
+                100% {
+                    box-shadow: 
+                        0 0 40px rgba(0, 255, 255, 0.8),
+                        0 0 80px rgba(255, 0, 255, 0.6),
+                        0 0 120px rgba(139, 0, 255, 0.5),
+                        0 0 160px rgba(0, 255, 136, 0.3),
+                        0 0 3px rgba(0, 255, 255, 1),
+                        0 6px 15px rgba(0, 0, 0, 0.5),
+                        inset 0 2px 0 rgba(255, 255, 255, 0.3);
+                    filter: brightness(1.6) saturate(2.2);
+                }
             }
             
             .card-input:focus {
