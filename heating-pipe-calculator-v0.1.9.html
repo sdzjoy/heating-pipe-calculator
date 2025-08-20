@@ -303,47 +303,6 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             overflow-x: hidden;
         }
         
-        /* 极致赛博朋克扫描线效果 */
-        html.dark body::after {
-            content: '';
-            position: fixed;
-            top: -100%;
-            left: 0;
-            width: 100%;
-            height: 300%;
-            background: 
-                linear-gradient(180deg, 
-                    transparent 0%, 
-                    rgba(0, 255, 255, 0.05) 48%, 
-                    rgba(0, 255, 255, 0.8) 49%, 
-                    rgba(255, 0, 255, 0.9) 49.5%, 
-                    rgba(0, 255, 255, 0.8) 50.5%, 
-                    rgba(0, 255, 255, 0.05) 52%, 
-                    transparent 100%
-                );
-            animation: cyberScanLine 12s linear infinite;
-            pointer-events: none;
-            z-index: 5;
-            mix-blend-mode: screen;
-        }
-        
-        /* 数据流扫描线动画 */
-        @keyframes cyberScanLine {
-            0% { 
-                transform: translateY(-100%); 
-                opacity: 0;
-            }
-            10% { 
-                opacity: 1;
-            }
-            90% { 
-                opacity: 1;
-            }
-            100% { 
-                transform: translateY(100vh); 
-                opacity: 0;
-            }
-        }
         
         /* 网格覆盖层 */
         html.dark body::before {
