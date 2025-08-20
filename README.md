@@ -1,4 +1,4 @@
-# Hot Water Heating Pipe Calculator v0.1.7
+# Hot Water Heating Pipe Calculator v0.1.8
 ## 热水供暖管径计算器
 
 <div align="center">
@@ -22,11 +22,11 @@ A professional hot water heating pipe diameter calculation tool designed for HVA
 
 ### 📥 Download | 下载
 
-**Latest Version v0.1.7 | 最新版本 v0.1.7:**
+**Latest Version v0.1.8 | 最新版本 v0.1.8:**
 
-- **[⬇️ Download v0.1.7](https://github.com/sdzjoy/heating-pipe-calculator/releases/latest/download/heating-pipe-calculator-v0.1.7.html)**
+- **[⬇️ Download v0.1.8](https://github.com/sdzjoy/heating-pipe-calculator/releases/latest/download/heating-pipe-calculator-v0.1.8.html)**
 - **[🔗 View All Releases | 查看所有版本](https://github.com/sdzjoy/heating-pipe-calculator/releases)**
-- **[📋 Raw File | 源文件](https://raw.githubusercontent.com/sdzjoy/heating-pipe-calculator/main/heating-pipe-calculator-v0.1.7.html)**
+- **[📋 Raw File | 源文件](https://raw.githubusercontent.com/sdzjoy/heating-pipe-calculator/main/heating-pipe-calculator-v0.1.8.html)**
 
 ### 🚀 Getting Started | 开始使用
 
@@ -54,7 +54,7 @@ A professional hot water heating pipe diameter calculation tool designed for HVA
 
 ## Usage | 使用方法
 
-1. Open `heating-pipe-calculator-v0.1.7.html` directly in your browser | 直接在浏览器中打开 `heating-pipe-calculator-v0.1.7.html` 文件
+1. Open `heating-pipe-calculator-v0.1.8.html` directly in your browser | 直接在浏览器中打开 `heating-pipe-calculator-v0.1.8.html` 文件
 2. Select calculation mode (single pipe/batch/loop calculation) | 选择计算模式（单管/批量/环路计算）
 3. Input relevant parameters (temperature, flow rate, pipe material, etc.) | 输入相关参数（温度、流量、管材等）
 4. Click calculate button to get results | 点击计算按钮获取结果
@@ -69,10 +69,22 @@ A professional hot water heating pipe diameter calculation tool designed for HVA
 
 ## Version History | 版本历史
 
-### v0.1.7 (Latest | 最新版本)
+### v0.1.8 (Latest | 最新版本)
+- **🆕 New Feature | 新功能**:
+  - Added one-click clear function for radiator groups in loop calculation mode | 为环路计算散热器组添加一键清空功能
+  - Enhanced user operation efficiency for bulk data management | 提升大批量数据的操作效率
+- **🛡️ Safety Enhancement | 安全增强**:
+  - Added confirmation dialog to prevent accidental data clearing | 添加确认对话框防止误操作
+  - Smart validation for empty data scenarios | 智能检测空数据场景
+- **🎨 UI Improvement | 界面改进**:
+  - Optimized button layout with flex design | 优化按钮布局使用弹性设计
+  - Added distinctive red gradient styling for clear operation | 为清空操作添加醒目的红色渐变样式
+  - Full support for light/dark theme modes | 完全支持明暗主题模式
+
+### v0.1.7
 - **🏷️ Name Update | 名称更新**:
-  - Updated software name from "供暖管径计算器" to "热水供暖管径计算器" | 将软件名称从“供暖管径计算器”更新为“热水供暖管径计算器”
-  - English name updated to "Hot Water Heating Pipe Calculator" | 英文名称更新为“Hot Water Heating Pipe Calculator”
+  - Updated software name from "供暖管径计算器" to "热水供暖管径计算器" | 将软件名称从"供暖管径计算器"更新为"热水供暖管径计算器"
+  - English name updated to "Hot Water Heating Pipe Calculator" | 英文名称更新为"Hot Water Heating Pipe Calculator"
   - Clarified that the tool is specifically for hot water heating systems | 明确说明该工具专用于热水供暖系统
 
 ### v0.1.6
