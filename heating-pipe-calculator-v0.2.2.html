@@ -3586,8 +3586,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             <!-- 计算输入区域 -->
             <div class="calculation-input-section">
                 <div class="section-header">
-                    <h3><i class="ri-calculator-line"></i> 开始计算</h3>
-                    <p class="section-description">输入热负荷值，系统将为您推荐最适合的管径规格</p>
+                    <h3><i class="ri-calculator-line"></i> 参数输入</h3>
+                    <p class="section-description" id="section-description-text">输入热负荷值，系统将为您推荐最适合的管径规格</p>
                 </div>
             </div>
 
@@ -3686,7 +3686,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                     <div class="help-text" style="background: #f0f9ff; border-left: 4px solid #0ea5e9; padding: 12px; margin-bottom: 20px; border-radius: 6px; font-size: 0.9rem;">
                         <p style="margin: 0 0 8px 0; font-weight: 600; color: #0369a1;"><i class="ri-lightbulb-line"></i> 快速上手指南</p>
                         <p style="margin: 0 0 6px 0;">1️⃣ <strong>定义散热器型号</strong>：设置不同规格散热器的单片散热量（如A型180W/片，B型220W/片）</p>
-                        <p style="margin: 0 0 6px 0;">2️⃣ <strong>布置散热器组</strong>：按房间实际布局，从最末端开始依次输入各房间的散热器</p>
+                        <p style="margin: 0 0 6px 0;">2️⃣ <strong>布置散热器组</strong>：按实际布局，从最末端开始依次输入各组散热器</p>
                         <p style="margin: 0;">💡 <strong>小贴士</strong>：系统将自动计算每段管道的最优直径，确保水力平衡</p>
                     </div>
                 <div class="loop-calculator-section">
@@ -3718,16 +3718,16 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                         </div>
                     </div>
                     <div class="radiator-groups">
-                        <h4><i class="ri-list-ordered"></i> 步骤二：布置各房间散热器（重要：从最末端房间开始）</h4>
+                        <h4><i class="ri-list-ordered"></i> 步骤二：配置散热器组（重要：从最末端开始）</h4>
                         <div class="step-description" style="margin: 0 0 15px 0; color: #64748b; font-size: 0.9rem; background: #fef3c7; padding: 10px; border-radius: 6px; border-left: 4px solid #f59e0b;">
-                            <p style="margin: 0 0 6px 0;"><i class="ri-route-line"></i> <strong>输入顺序说明：</strong>按水流方向，从离锅炉最远的房间开始依次输入</p>
+                            <p style="margin: 0 0 6px 0;"><i class="ri-route-line"></i> <strong>输入顺序说明：</strong>按水流方向，从离锅炉最远的散热器组开始依次输入</p>
                             <p style="margin: 0;"><i class="ri-keyboard-box-line"></i> <strong>快捷操作：</strong>可从Excel复制散热器型号(A,B,C...)或片数，直接粘贴到表格中</p>
                         </div>
                         <div class="batch-table-container" style="margin-top:0;">
                             <table class="batch-table" id="radiator-groups-table">
                                 <thead>
                                     <tr>
-                                        <th>房间序号</th>
+                                        <th>序号</th>
                                         <th>散热器型号</th>
                                         <th>安装片数</th>
                                         <th class="action-cell">操作</th>
@@ -3741,7 +3741,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                             <div id="mobile-radiator-groups-container"></div>
                         </div>
                         <div style="display: flex; gap: 10px; align-items: center;">
-                            <button id="add-radiator-group-btn" class="secondary" style="width:auto; padding: 8px 15px; font-size: 0.9rem;"><i class="ri-add-line"></i> 添加房间</button>
+                            <button id="add-radiator-group-btn" class="secondary" style="width:auto; padding: 8px 15px; font-size: 0.9rem;"><i class="ri-add-line"></i> 添加散热器组</button>
                             <button id="clear-radiator-groups-btn" class="secondary" style="width:auto; padding: 8px 15px; font-size: 0.9rem; background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); color: white; border-color: #dc2626;"><i class="ri-delete-bin-line"></i> 一键清空</button>
                         </div>
                         <div class="example-hint" style="margin-top: 10px; padding: 8px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.85rem; color: #475569;">
@@ -4895,6 +4895,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 dom[`${m}ModeContainer`].classList.toggle('active', m === mode);
             });
             
+            // 更新描述文字
+            updateSectionDescription(mode);
+            
             if (mode === 'loop') {
                 if (dom.radiatorTypesTableBody.rows.length === 0) {
                     addRadiatorTypeRow(180);
@@ -4926,6 +4929,20 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             setTimeout(() => {
                 debouncedRealTimePreview();
             }, 100);
+        }
+
+        function updateSectionDescription(mode) {
+            const descriptions = {
+                'single': '输入热负荷值，系统将为您推荐最适合的管径规格',
+                'batch': '批量输入多个管段的热负荷，一次性计算所有管径',
+                'pipeline': '输入各节点接入热负荷，计算热力外线分布管网的管径',
+                'loop': '设置散热器规格和系统布局，计算环路供回水管径'
+            };
+            
+            const descriptionElement = document.getElementById('section-description-text');
+            if (descriptionElement && descriptions[mode]) {
+                descriptionElement.textContent = descriptions[mode];
+            }
         }
 
         function showToast(message, type = 'success') {
@@ -5939,7 +5956,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 return { typeName, pieces };
             }).filter(Boolean);
 
-            if (groups.length === 0) { showToast('⚠️ 请先在"步骤二"中添加房间散热器，并确保散热器型号已在步骤一中定义', 'error'); return; }
+            if (groups.length === 0) { showToast('⚠️ 请先在"步骤二"中添加散热器组，并确保散热器型号已在步骤一中定义', 'error'); return; }
 
             dom.loadingDiv.style.display = 'block';
             dom.loopResultsSection.style.display = 'none';
@@ -5950,8 +5967,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 
                 const totalLoadW = physicalLoadsW.reduce((sum, load) => sum + load, 0);
                 
-                // 供水管：从热源到末端，流量逐渐减小（因为沿途分流给各房间）
-                // 第一段管道需要承载所有房间的总负荷，最后一段只承载末端房间的负荷
+                // 供水管：从热源到末端，流量逐渐减小（因为沿途分流给各散热器组）
+                // 第一段管道需要承载所有散热器组的总负荷，最后一段只承载末端散热器组的负荷
                 let supplyLoadsW = [];
                 let remainingLoad = totalLoadW;
                 for (const load of physicalLoadsW) {
@@ -5959,8 +5976,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                     remainingLoad -= load;
                 }
 
-                // 回水管：从末端到热源，流量逐渐增大（因为收集各房间的回水）
-                // 第一段管道只收集末端房间的回水，最后一段收集所有房间的回水
+                // 回水管：从末端到热源，流量逐渐增大（因为收集各散热器组的回水）
+                // 第一段管道只收集末端散热器组的回水，最后一段收集所有散热器组的回水
                 // 注意：回水管应该按原始输入顺序（末端→热源）计算累加负荷
                 const originalLoadsW = groups.map(g => (radiatorTypeDetails.get(g.typeName)?.heatOutput || 0) * g.pieces);
                 let returnLoadsW = [];
@@ -5997,7 +6014,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 <div class="loop-result-table-wrapper" style="margin-bottom: 25px;">
                     <h4><i class="ri-arrow-right-up-line"></i> 供水管道计算结果</h4>
                     <p class="result-description" style="margin: 0 0 15px 0; color: #64748b; font-size: 0.9rem;">
-                        <i class="ri-information-line"></i> 从锅炉到各房间的供水管道规格，按水流方向排列
+                        <i class="ri-information-line"></i> 从锅炉到各散热器组的供水管道规格，按水流方向排列
                     </p>
                     <div class="result-table-container">
                         <table class="result-table" id="loop-supply-results-table">
@@ -6019,7 +6036,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 <div class="loop-result-table-wrapper">
                     <h4><i class="ri-arrow-left-down-line"></i> 回水管道计算结果</h4>
                     <p class="result-description" style="margin: 0 0 15px 0; color: #64748b; font-size: 0.9rem;">
-                        <i class="ri-information-line"></i> 从各房间回流到锅炉的回水管道规格，按相同顺序排列便于对比
+                        <i class="ri-information-line"></i> 从各散热器组回流到锅炉的回水管道规格，按相同顺序排列便于对比
                     </p>
                     <div class="result-table-container">
                         <table class="result-table" id="loop-return-results-table">

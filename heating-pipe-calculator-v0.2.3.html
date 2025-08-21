@@ -1,6 +1,6 @@
 <!--
 ================================================================================
-             热水供暖管径计算器 v0.1.9.7 - 专业暖通空调管道设计工具
+             热水供暖管径计算器 v0.2.3 - 专业暖通空调管道设计工具
 ================================================================================
 
 这是一个专为暖通空调工程师设计的供暖管道直径计算工具。
@@ -20,7 +20,7 @@
 - 符合中国工程设计规范要求
 
 开源软件 - GitHub: https://github.com/sdzjoy/heating-pipe-calculator
-版本：v0.1.9.7
+版本：v0.2.3
 ================================================================================
 -->
 
@@ -48,13 +48,15 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- 网页标题，会显示在浏览器标签页上 -->
-    <title>热水供暖管径计算器v0.1.9.7</title>
+    <title>热水供暖管径计算器v0.2.3</title>
+    
+    <!-- Excel导出库 -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     
     <!-- 
-    引入RemixIcon图标库，提供各种漂亮的图标
-    这是一个在线图标库，需要网络连接才能加载
+    本地图标系统，替代在线Remix Icon图标库
+    基于简单的CSS类和Unicode符号实现，无需网络连接
     -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
     
     <!-- 
     引入MathJax数学公式渲染库
@@ -86,6 +88,74 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
     <style>
         /* 
         ========================================================================
+                                本地图标系统 (替代Remix Icon)
+        ========================================================================
+        使用Unicode符号和CSS实现本地图标，无需在线资源
+        */
+        
+        .ri-thermometer-line::before { content: "🌡️"; font-size: 1.1em; }
+        .ri-hammer-line::before { content: "🔧"; }
+        .ri-scales-3-line::before { content: "⚖️"; }
+        .ri-calculator-line::before { content: "🧮"; }
+        .ri-ruler-2-line::before { content: "📏"; }
+        .ri-file-list-3-line::before { content: "📋"; }
+        .ri-route-line::before { content: "🗺️"; }
+        .ri-refresh-line::before { content: "↻"; font-weight: bold; }
+        .ri-keyboard-box-line::before { content: "⌨️"; }
+        .ri-add-line::before { content: "+"; font-weight: bold; font-size: 1.2em; }
+        .ri-delete-bin-line::before { content: "🗑️"; }
+        .ri-play-list-add-line::before { content: "▶"; font-weight: bold; }
+        .ri-lightbulb-line::before { content: "💡"; }
+        .ri-information-line::before { content: "ℹ️"; }
+        .ri-settings-3-line::before { content: "⚙️"; }
+        .ri-list-ordered::before { content: "📝"; }
+        .ri-lightbulb-flash-line::before { content: "⚡"; }
+        .ri-github-fill::before { content: "🐙"; }
+        .ri-sun-line::before { content: "☀"; font-weight: bold; font-size: 1.1em; }
+        .ri-moon-line::before { content: "☽"; font-weight: bold; font-size: 1.1em; }
+        .ri-database-2-line::before { content: "🗄️"; }
+        .ri-file-excel-2-line::before { content: "📊"; }
+        .ri-tools-line::before { content: "🔧"; }
+        .ri-circle-line::before { content: "⭕"; }
+        .ri-stack-line::before { content: "📚"; }
+        .ri-drop-line::before { content: "💧"; }
+        .ri-water-flash-line::before { content: "💦"; }
+        .ri-water-flash-fill::before { content: "🌊"; }
+        .ri-bubble-chart-line::before { content: "○"; }
+        .ri-bubble-chart-fill::before { content: "●"; }
+        .ri-error-warning-line::before { content: "⚠"; font-weight: bold; font-size: 1.1em; }
+        .ri-check-line::before { content: "✓"; font-weight: bold; color: #10b981; }
+        .ri-check-double-line::before { content: "✓"; font-weight: bold; }
+        .ri-award-line::before { content: "🏆"; }
+        .ri-bar-chart-line::before { content: "📊"; }
+        .ri-close-line::before { content: "×"; font-weight: bold; font-size: 1.3em; }
+        .ri-arrow-right-up-line::before { content: "↗"; font-weight: bold; }
+        .ri-arrow-left-down-line::before { content: "↙"; font-weight: bold; }
+        
+        /* 图标基础样式 */
+        [class*="ri-"] {
+            display: inline-block;
+            font-style: normal;
+            font-weight: normal;
+            font-variant: normal;
+            text-transform: none;
+            line-height: 1;
+            vertical-align: baseline;
+        }
+        
+        [class*="ri-"]::before {
+            display: inline-block;
+            font-size: 1em;
+            margin-right: 0.3em;
+            vertical-align: baseline;
+            font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+            text-rendering: optimizeLegibility;
+            width: 1.2em;
+            text-align: center;
+        }
+        
+        /* 
+        ========================================================================
                                     CSS样式定义部分
         ========================================================================
         这部分定义了网页的外观样式，包括颜色、字体、布局等
@@ -99,67 +169,44 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         使用CSS变量的好处是可以统一管理颜色和尺寸，方便维护和主题切换
         */
         :root {
-            /* === 科技感主要颜色定义 === */
-            --primary-color: #00d4ff;        /* 主色调：霓虹蓝，用于标题和重要文字 */
-            --secondary-color: #ff0080;      /* 辅助色：霓虹粉，用于按钮和链接 */
-            --secondary-hover: #ff3399;      /* 辅助色悬停：亮粉色，鼠标悬停时的颜色 */
-            --accent-color: #00ff88;         /* 强调色：霓虹绿，用于成功提示和重要标记 */
-            --success-color: #00ff88;        /* 成功色：霓虹绿，用于成功提示 */
-            --warning-color: #ffaa00;        /* 警告色：霓虹橙，用于警告提示 */
-            --error-color: #ff4444;          /* 错误色：霓虹红，用于错误提示 */
+            /* === 主要颜色定义 === */
+            --primary-color: #2c3e50;        /* 主色调：深蓝灰色，用于标题和重要文字 */
+            --secondary-color: #06b6d4;      /* 辅助色：青色，用于按钮和链接 */
+            --secondary-hover: #0891b2;      /* 辅助色悬停：深青色，鼠标悬停时的颜色 */
+            --accent-color: #e74c3c;         /* 强调色：红色，用于错误提示和重要标记 */
+            --success-color: #27ae60;        /* 成功色：绿色，用于成功提示 */
+            --warning-color: #f39c12;        /* 警告色：橙色，用于警告提示 */
+            --error-color: #e74c3c;          /* 错误色：红色，用于错误提示 */
             
-            /* === 赛博朋克扩展色彩 === */
-            --cyber-purple: #8b00ff;         /* 赛博紫：紫罗兰数码紫 */
-            --cyber-cyan: #00ffff;           /* 赛博青：电光青色 */
-            --cyber-yellow: #ffff00;         /* 赛博黄：明黄色 */
-            --cyber-orange: #ff6600;         /* 赛博橙：鳖橙色 */
-            --cyber-lime: #ccff00;           /* 赛博柠檬绿 */
+            /* === 浅色主题颜色 === */
+            --light-bg: #f0f8f0;             /* 浅色背景：淡绿色背景 */
+            --light-surface: #fbfefb;        /* 浅色表面：几乎白色，用于卡片背景 */
+            --light-border: #d4e6d4;         /* 浅色边框：淡绿色边框 */
+            --light-text: #2c3e50;           /* 浅色主文字：深色文字确保可读性 */
+            --light-text-secondary: #5a6a7e; /* 浅色次要文字：灰色文字，用于说明文字 */
             
-            /* === 超强霓虹发光效果 === */
-            --neon-glow-intense: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 20px currentColor, 0 0 40px currentColor;
-            --cyber-scan-line: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.8), transparent);
-            --cyber-grid: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 255, 255, 0.1) 2px, rgba(0, 255, 255, 0.1) 4px);
-            
-            /* === 亮色模式科技感主题 === */
-            --light-bg: #f8fafc;             /* 浅灰白色背景 */
-            --light-surface: #ffffff;        /* 纯白卡片背景 */
-            --light-border: #e2e8f0;         /* 浅灰边框 */
-            --light-text: #1a202c;           /* 深色主文字 */
-            --light-text-secondary: #4a5568; /* 中等深度次要文字 */
-            
-            /* === 深色模式科技感主题 === */
-            --dark-bg: #0a0a0f;              /* 深色背景：深蓝灰 */
-            --dark-surface: #151520;         /* 深色表面：稍亮的深蓝灰，用于卡片背景 */
-            --dark-border: #2a2a40;          /* 深色边框：深蓝灰边框 */
-            --dark-text: #ffffff;            /* 白色主文字确保在深色背景下可读 */
-            --dark-text-secondary: #b0b0d0;  /* 浅紫灰色次要文字 */
+            /* === 深色主题颜色 === */
+            --dark-bg: #181818;              /* 深色背景：深灰色 */
+            --dark-surface: #242424;         /* 深色表面：稍浅的灰色，用于卡片 */
+            --dark-border: #3a3a3a;          /* 深色边框：灰色边框 */
+            --dark-text: #e1e1e1;            /* 深色主文字：浅色文字确保在深色背景下可读 */
+            --dark-text-secondary: #a0a0a0;  /* 深色次要文字：中灰色文字 */
             
             /* === 尺寸和间距定义 === */
             --padding-desktop: 25px;         /* 桌面端内边距 */
             --padding-mobile: 15px;          /* 移动端内边距，相对较小节省空间 */
             --border-radius: 12px;           /* 圆角半径，统一的圆角大小 */
             
-            /* === 科技感阴影和光效定义 === */
-            /* 霓虹阴影和发光效果，营造科技感氛围 */
-            --shadow-sm: 0 2px 8px rgba(0, 212, 255, 0.15);          /* 小蓝光阴影 */
-            --shadow-md: 0 4px 16px rgba(0, 212, 255, 0.25);         /* 中等蓝光阴影 */
-            --shadow-lg: 0 8px 32px rgba(0, 212, 255, 0.3);          /* 大蓝光阴影 */
-            --shadow-neon: 0 0 20px rgba(0, 212, 255, 0.5);          /* 霓虹发光效果 */
-            --shadow-pink: 0 0 15px rgba(255, 0, 128, 0.4);          /* 粉色发光 */
-            --shadow-green: 0 0 15px rgba(0, 255, 136, 0.4);         /* 绿色发光 */
+            /* === 阴影效果定义 === */
+            /* 阴影可以让界面元素有立体感，看起来更现代 */
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);    /* 小阴影：轻微立体感 */
+            --shadow-md: 0 4px 8px rgba(0,0,0,0.1);     /* 中等阴影：明显立体感 */
+            --shadow-lg: 0 8px 16px rgba(0,0,0,0.1);    /* 大阴影：强烈立体感 */
             
-            /* === 科技感动画过渡效果 === */
-            --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);   /* 快速科技感过渡 */
-            --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);  /* 正常科技感过渡 */
-            --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);    /* 慢速科技感过渡 */
-            
-            /* === 霓虹色彩RGB值（用于rgba函数） === */
-            --primary-rgb: 0, 212, 255;     /* 霓虹蓝RGB */
-            --secondary-rgb: 255, 0, 128;   /* 霓虹粉RGB */
-            --accent-rgb: 0, 255, 136;      /* 霓虹绿RGB */
-            --cyber-purple-rgb: 139, 0, 255; /* 赛博紫RGB */
-            --cyber-cyan-rgb: 0, 255, 255;   /* 赛博青RGB */
-            --cyber-yellow-rgb: 255, 255, 0; /* 赛博黄RGB */
+            /* === 动画过渡效果定义 === */
+            /* 过渡效果让颜色和状态变化更加平滑，提升用户体验 */
+            --transition-fast: 0.2s ease;    /* 快速过渡：0.2秒 */
+            --transition-normal: 0.3s ease;  /* 正常过渡：0.3秒 */
         }
 
         /* 
@@ -180,110 +227,14 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         定义整个网页的基本外观和布局
         */
         body {
-            /* 亮色模式：优雅科技感背景 */
-            background: 
-                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.02) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(255, 0, 128, 0.02) 0%, transparent 50%),
-                radial-gradient(circle at 40% 80%, rgba(0, 255, 136, 0.015) 0%, transparent 50%),
-                linear-gradient(135deg, var(--light-bg) 0%, #f1f5f9 50%, var(--light-bg) 100%);
-            color: var(--light-text);            
-            line-height: 1.6;                  
-            padding: min(5vw, 20px);           
-            max-width: 1200px;                 
-            margin: 0 auto;                    
-            position: relative;
-            /* 科技感过渡效果 */
-            transition: all var(--transition-normal);
-            /* 添加微妙的背景动画 */
-            animation: backgroundShift 20s ease-in-out infinite;
-        }
-        
-        /* 亮色模式背景动画 */
-        @keyframes backgroundShift {
-            0%, 100% { 
-                background: 
-                    radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.02) 0%, transparent 50%),
-                    radial-gradient(circle at 80% 20%, rgba(255, 0, 128, 0.02) 0%, transparent 50%),
-                    radial-gradient(circle at 40% 80%, rgba(0, 255, 136, 0.015) 0%, transparent 50%),
-                    linear-gradient(135deg, var(--light-bg) 0%, #f1f5f9 50%, var(--light-bg) 100%);
-            }
-            50% { 
-                background: 
-                    radial-gradient(circle at 80% 30%, rgba(0, 212, 255, 0.03) 0%, transparent 50%),
-                    radial-gradient(circle at 20% 70%, rgba(255, 0, 128, 0.03) 0%, transparent 50%),
-                    radial-gradient(circle at 60% 20%, rgba(0, 255, 136, 0.02) 0%, transparent 50%),
-                    linear-gradient(135deg, #f1f5f9 0%, var(--light-bg) 50%, #f1f5f9 100%);
-            }
-        }
-        
-        /* 极致赛博朋克背景动画 */
-        @keyframes backgroundShiftDark {
-            0% { 
-                background: 
-                    radial-gradient(ellipse at 20% 50%, rgba(0, 212, 255, 0.15) 0%, transparent 40%),
-                    radial-gradient(ellipse at 80% 20%, rgba(255, 0, 128, 0.12) 0%, transparent 45%),
-                    radial-gradient(ellipse at 40% 80%, rgba(0, 255, 136, 0.1) 0%, transparent 35%),
-                    radial-gradient(ellipse at 60% 30%, rgba(139, 0, 255, 0.08) 0%, transparent 50%),
-                    radial-gradient(ellipse at 10% 90%, rgba(0, 255, 255, 0.06) 0%, transparent 40%),
-                    linear-gradient(135deg, var(--dark-bg) 0%, #0a0a1a 25%, #1a0a1a 50%, #0a1a0a 75%, var(--dark-bg) 100%),
-                    var(--cyber-grid);
-            }
-            25% {
-                background: 
-                    radial-gradient(ellipse at 70% 60%, rgba(255, 0, 128, 0.18) 0%, transparent 45%),
-                    radial-gradient(ellipse at 30% 30%, rgba(0, 255, 136, 0.12) 0%, transparent 40%),
-                    radial-gradient(ellipse at 90% 70%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
-                    radial-gradient(ellipse at 15% 40%, rgba(0, 255, 255, 0.1) 0%, transparent 35%),
-                    radial-gradient(ellipse at 50% 10%, rgba(255, 255, 0, 0.08) 0%, transparent 45%),
-                    linear-gradient(135deg, #1a0a1a 0%, var(--dark-bg) 25%, #0a1a0a 50%, #0a0a1a 75%, var(--dark-bg) 100%),
-                    var(--cyber-grid);
-            }
-            50% { 
-                background: 
-                    radial-gradient(ellipse at 80% 30%, rgba(0, 212, 255, 0.2) 0%, transparent 50%),
-                    radial-gradient(ellipse at 20% 70%, rgba(255, 0, 128, 0.15) 0%, transparent 45%),
-                    radial-gradient(ellipse at 60% 20%, rgba(0, 255, 136, 0.12) 0%, transparent 40%),
-                    radial-gradient(ellipse at 40% 60%, rgba(139, 0, 255, 0.1) 0%, transparent 55%),
-                    radial-gradient(ellipse at 85% 85%, rgba(255, 102, 0, 0.08) 0%, transparent 35%),
-                    linear-gradient(135deg, #0a1a0a 0%, var(--dark-bg) 25%, #1a0a1a 50%, #0a0a1a 75%, var(--dark-bg) 100%),
-                    var(--cyber-grid);
-            }
-            75% {
-                background: 
-                    radial-gradient(ellipse at 30% 80%, rgba(0, 255, 255, 0.16) 0%, transparent 50%),
-                    radial-gradient(ellipse at 90% 40%, rgba(139, 0, 255, 0.14) 0%, transparent 45%),
-                    radial-gradient(ellipse at 10% 20%, rgba(255, 0, 128, 0.18) 0%, transparent 40%),
-                    radial-gradient(ellipse at 70% 90%, rgba(0, 255, 136, 0.1) 0%, transparent 55%),
-                    radial-gradient(ellipse at 50% 50%, rgba(204, 255, 0, 0.06) 0%, transparent 35%),
-                    linear-gradient(135deg, #0a0a1a 0%, #1a0a1a 25%, var(--dark-bg) 50%, #0a1a0a 75%, var(--dark-bg) 100%),
-                    var(--cyber-grid);
-            }
-            100% { 
-                background: 
-                    radial-gradient(ellipse at 20% 50%, rgba(0, 212, 255, 0.15) 0%, transparent 40%),
-                    radial-gradient(ellipse at 80% 20%, rgba(255, 0, 128, 0.12) 0%, transparent 45%),
-                    radial-gradient(ellipse at 40% 80%, rgba(0, 255, 136, 0.1) 0%, transparent 35%),
-                    radial-gradient(ellipse at 60% 30%, rgba(139, 0, 255, 0.08) 0%, transparent 50%),
-                    radial-gradient(ellipse at 10% 90%, rgba(0, 255, 255, 0.06) 0%, transparent 40%),
-                    linear-gradient(135deg, var(--dark-bg) 0%, #0a0a1a 25%, #1a0a1a 50%, #0a1a0a 75%, var(--dark-bg) 100%),
-                    var(--cyber-grid);
-            }
-        }
-        
-        /* 科技感网格背景叠加 */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: 
-                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
-            background-size: 50px 50px;
-            pointer-events: none;
-            z-index: -1;
+            background-color: var(--light-bg);  /* 使用浅色背景变量 */
+            color: var(--light-text);           /* 使用浅色文字变量 */
+            line-height: 1.6;                   /* 行间距：1.6倍字体大小，提高可读性 */
+            padding: min(5vw, 20px);            /* 内边距：在5%视窗宽度和20px之间取较小值 */
+            max-width: 1200px;                  /* 最大宽度：限制内容宽度，防止在大屏幕上过宽 */
+            margin: 0 auto;                     /* 水平居中：左右自动边距实现居中 */
+            /* 过渡效果：背景色和文字颜色变化时平滑过渡（用于主题切换） */
+            transition: background-color var(--transition-normal), color var(--transition-normal);
         }
         
         /* 
@@ -292,111 +243,21 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         这是通过JavaScript动态添加/移除dark类来实现主题切换
         */
         html.dark body {
-            /* 深色模式：极致赛博朋克背景 */
-            background: 
-                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.05) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(255, 0, 128, 0.05) 0%, transparent 50%),
-                radial-gradient(circle at 40% 80%, rgba(0, 255, 136, 0.03) 0%, transparent 50%),
-                linear-gradient(135deg, var(--dark-bg) 0%, #0a0a1a 50%, var(--dark-bg) 100%) !important;
-            color: var(--dark-text) !important;            
-            animation: backgroundShiftDark 15s ease-in-out infinite !important;
-            overflow-x: hidden;
-        }
-        
-        
-        /* 网格覆盖层 */
-        html.dark body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                repeating-linear-gradient(
-                    0deg,
-                    transparent,
-                    transparent 3px,
-                    rgba(0, 255, 255, 0.03) 3px,
-                    rgba(0, 255, 255, 0.03) 4px
-                ),
-                repeating-linear-gradient(
-                    90deg,
-                    transparent,
-                    transparent 3px,
-                    rgba(255, 0, 255, 0.025) 3px,
-                    rgba(255, 0, 255, 0.025) 4px
-                );
-            pointer-events: none;
-            z-index: 1;
-            animation: gridShimmer 6s ease-in-out infinite alternate;
-        }
-        
-        /* 网格闪烁动画 */
-        @keyframes gridShimmer {
-            0% { opacity: 0.3; }
-            100% { opacity: 0.8; }
+            background-color: var(--dark-bg);   /* 使用深色背景 */
+            color: var(--dark-text);            /* 使用深色主题文字颜色 */
         }
 
         .header {
             text-align: center;
             margin-bottom: 30px;
             padding: 35px 20px;
-            /* 亮色模式：精致科技感设计 */
-            background: 
-                linear-gradient(135deg, 
-                    rgba(0, 212, 255, 0.06) 0%, 
-                    rgba(255, 0, 128, 0.04) 50%, 
-                    rgba(0, 255, 136, 0.06) 100%
-                ),
-                linear-gradient(45deg, var(--light-surface) 0%, #ffffff 100%);
-            color: var(--light-text);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
             border-radius: var(--border-radius);
-            /* 亮色模式阴影 */
-            box-shadow: 
-                0 4px 20px rgba(0, 212, 255, 0.08),
-                0 2px 10px rgba(0, 0, 0, 0.05),
-                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            box-shadow: 0 12px 32px rgba(102, 126, 234, 0.25), 0 4px 12px rgba(0, 0, 0, 0.1);
             position: relative;
             overflow: hidden;
-            border: 1px solid var(--light-border);
-            animation: slideInUp 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55), 
-                       headerGlow 3s ease-in-out infinite alternate;
-        }
-        
-        html.dark .header {
-            /* 深色模式：酷炫科技感设计 */
-            background: 
-                linear-gradient(135deg, 
-                    rgba(0, 212, 255, 0.15) 0%, 
-                    rgba(255, 0, 128, 0.15) 50%, 
-                    rgba(0, 255, 136, 0.15) 100%
-                ),
-                linear-gradient(45deg, var(--dark-surface) 0%, #1a1a2e 100%) !important;
-            color: white !important;
-            border: 1px solid rgba(0, 212, 255, 0.3) !important;
-            /* 深色模式阴影 */
-            box-shadow: 
-                var(--shadow-neon),
-                0 0 40px rgba(0, 212, 255, 0.2),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
-        }
-        
-        /* 科技感发光动画 */
-        @keyframes headerGlow {
-            0% {
-                box-shadow: 
-                    var(--shadow-neon),
-                    0 0 40px rgba(0, 212, 255, 0.2),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-            }
-            100% {
-                box-shadow: 
-                    var(--shadow-neon),
-                    0 0 60px rgba(0, 212, 255, 0.4),
-                    0 0 30px rgba(255, 0, 128, 0.2),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-            }
+            animation: slideInUp 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
         }
         
         .header::before {
@@ -406,22 +267,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             left: -50%;
             width: 200%;
             height: 200%;
-            background: 
-                conic-gradient(from 0deg, 
-                    transparent, 
-                    rgba(0, 212, 255, 0.1), 
-                    transparent, 
-                    rgba(255, 0, 128, 0.1), 
-                    transparent
-                );
-            transform: rotate(0deg);
-            animation: headerRotate 10s linear infinite;
-            opacity: 0.7;
-        }
-        
-        @keyframes headerRotate {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+            transform: rotate(30deg);
+            opacity: 0.5;
         }
 
         .header h1 {
@@ -429,116 +277,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             margin-bottom: 10px;
             font-weight: 700;
             letter-spacing: -0.5px;
-            /* 亮色模式：清晰科技感文字 */
-            text-shadow: 
-                0 1px 3px rgba(0, 212, 255, 0.3),
-                0 0 15px rgba(0, 212, 255, 0.15);
-            padding: 0 40px; 
-            /* 亮色模式文字渐变 */
-            background: linear-gradient(45deg, #0073e6, #1a202c, #e91e63);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: titleGlow 2s ease-in-out infinite alternate;
-            position: relative;
-            z-index: 1;
-        }
-        
-        html.dark .header h1 {
-            /* 深色模式：极致赛博朋克霓虹文字 */
-            text-shadow: 
-                0 0 5px currentColor,
-                0 0 10px currentColor,
-                0 0 20px currentColor,
-                0 0 40px currentColor,
-                0 0 80px rgba(0, 212, 255, 0.5),
-                0 0 120px rgba(255, 0, 128, 0.3),
-                0 2px 8px rgba(0,0,0,0.8) !important;
-            /* 极致赛博朋克文字渐变 */
-            background: 
-                linear-gradient(45deg, 
-                    #00ffff 0%, 
-                    #00d4ff 15%, 
-                    #ffffff 30%, 
-                    #ff0080 50%, 
-                    #8b00ff 70%, 
-                    #00ff88 85%, 
-                    #00ffff 100%
-                ) !important;
-            background-size: 400% 400% !important;
-            -webkit-background-clip: text !important;
-            -webkit-text-fill-color: transparent !important;
-            background-clip: text !important;
-            animation: titleGlowCyber 3s ease-in-out infinite alternate, 
-                       titleRainbow 6s ease-in-out infinite !important;
-            position: relative;
-            z-index: 10;
-        }
-        
-        /* 极致赛博朋克标题动画 */
-        @keyframes titleGlowCyber {
-            0% {
-                text-shadow: 
-                    0 0 5px rgba(0, 255, 255, 1),
-                    0 0 10px rgba(0, 255, 255, 0.8),
-                    0 0 20px rgba(0, 255, 255, 0.6),
-                    0 0 40px rgba(0, 212, 255, 0.4),
-                    0 0 80px rgba(0, 212, 255, 0.3),
-                    0 0 120px rgba(255, 0, 128, 0.2);
-                filter: brightness(1.2) saturate(1.5);
-            }
-            33% {
-                text-shadow: 
-                    0 0 5px rgba(255, 0, 255, 1),
-                    0 0 10px rgba(255, 0, 255, 0.8),
-                    0 0 20px rgba(255, 0, 128, 0.6),
-                    0 0 40px rgba(139, 0, 255, 0.4),
-                    0 0 80px rgba(255, 0, 128, 0.3),
-                    0 0 120px rgba(0, 255, 255, 0.2);
-                filter: brightness(1.5) saturate(2);
-            }
-            66% {
-                text-shadow: 
-                    0 0 5px rgba(0, 255, 136, 1),
-                    0 0 10px rgba(0, 255, 136, 0.8),
-                    0 0 20px rgba(0, 255, 136, 0.6),
-                    0 0 40px rgba(0, 255, 88, 0.4),
-                    0 0 80px rgba(204, 255, 0, 0.3),
-                    0 0 120px rgba(0, 255, 255, 0.2);
-                filter: brightness(1.3) saturate(1.8);
-            }
-            100% {
-                text-shadow: 
-                    0 0 5px rgba(0, 255, 255, 1),
-                    0 0 10px rgba(0, 255, 255, 0.8),
-                    0 0 20px rgba(0, 255, 255, 0.6),
-                    0 0 40px rgba(0, 212, 255, 0.4),
-                    0 0 80px rgba(0, 212, 255, 0.3),
-                    0 0 120px rgba(255, 0, 128, 0.2);
-                filter: brightness(1.2) saturate(1.5);
-            }
-        }
-        
-        /* 彩虹渐变动画 */
-        @keyframes titleRainbow {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        
-        @keyframes titleGlow {
-            0% {
-                text-shadow: 
-                    0 0 10px rgba(0, 212, 255, 0.8),
-                    0 0 20px rgba(0, 212, 255, 0.5),
-                    0 0 40px rgba(0, 212, 255, 0.3);
-            }
-            100% {
-                text-shadow: 
-                    0 0 15px rgba(0, 212, 255, 1),
-                    0 0 30px rgba(0, 212, 255, 0.8),
-                    0 0 60px rgba(0, 212, 255, 0.5);
-            }
+            text-shadow: 0 2px 5px rgba(0,0,0,0.25);
+            padding: 0 40px; /* Add padding to avoid overlap with button */
         }
 
         .header p {
@@ -547,52 +287,6 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             max-width: 600px;
             margin: 0 auto;
             text-shadow: 0 1px 3px rgba(0,0,0,0.2);
-        }
-        
-        /* 科技感脉冲加载动画 */
-        @keyframes techPulse {
-            0%, 100% {
-                box-shadow: 
-                    0 0 20px rgba(0, 212, 255, 0.3),
-                    0 0 40px rgba(0, 212, 255, 0.1);
-            }
-            50% {
-                box-shadow: 
-                    0 0 30px rgba(0, 212, 255, 0.5),
-                    0 0 60px rgba(0, 212, 255, 0.2);
-            }
-        }
-        
-        /* 科技感扫描线动画 */
-        @keyframes scanLine {
-            0% {
-                transform: translateX(-100%);
-                opacity: 0;
-            }
-            50% {
-                opacity: 1;
-            }
-            100% {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-        }
-        
-        /* 添加扫描线效果到卡片 */
-        .calculator::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 2px;
-            height: 100%;
-            background: linear-gradient(to bottom,
-                transparent 0%,
-                rgba(0, 212, 255, 0.8) 50%,
-                transparent 100%
-            );
-            animation: scanLine 3s ease-in-out infinite;
-            pointer-events: none;
         }
         
         /* GitHub链接样式 */
@@ -693,97 +387,20 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         .calculator {
-            /* 亮色模式：清爽玻璃态卡片 */
-            background: 
-                linear-gradient(145deg, 
-                    rgba(0, 212, 255, 0.02) 0%, 
-                    rgba(255, 0, 128, 0.015) 50%,
-                    rgba(0, 255, 136, 0.02) 100%
-                ),
-                rgba(255, 255, 255, 0.9);
-            border-radius: 16px;
-            /* 亮色模式阴影 */
-            box-shadow: 
-                0 4px 20px rgba(0, 212, 255, 0.08),
-                0 8px 32px rgba(0, 0, 0, 0.05),
-                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            background-color: var(--light-surface);
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
             padding: var(--padding-desktop);
             transition: all var(--transition-normal);
             border: 1px solid var(--light-border);
-            /* 玻璃态模糊效果 */
-            backdrop-filter: blur(20px);
-            position: relative;
+            backdrop-filter: blur(10px);
+            background: linear-gradient(145deg, var(--light-surface) 0%, rgba(255, 255, 255, 0.9) 100%);
             animation: slideInUp 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.2s both;
         }
         
         html.dark .calculator {
-            /* 深色模式：酷炫玻璃态卡片 */
-            background: 
-                linear-gradient(145deg, 
-                    rgba(0, 212, 255, 0.05) 0%, 
-                    rgba(255, 0, 128, 0.03) 50%,
-                    rgba(0, 255, 136, 0.05) 100%
-                ),
-                rgba(17, 17, 34, 0.8) !important;
-            /* 深色模式阴影 */
-            box-shadow: 
-                0 0 30px rgba(0, 212, 255, 0.15),
-                0 8px 32px rgba(0, 0, 0, 0.3),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
-            border: 1px solid rgba(0, 212, 255, 0.2) !important;
-        }
-        
-        /* 科技感卡片边缘光效 */
-        .calculator::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            border-radius: 16px;
-            padding: 1px;
-            background: linear-gradient(45deg, 
-                rgba(0, 212, 255, 0.4) 0%,
-                transparent 25%,
-                rgba(255, 0, 128, 0.4) 50%,
-                transparent 75%,
-                rgba(0, 255, 136, 0.4) 100%
-            );
-            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            mask-composite: exclude;
-            pointer-events: none;
-            animation: borderRotate 6s linear infinite;
-        }
-        
-        @keyframes borderRotate {
-            0% {
-                background: linear-gradient(45deg, 
-                    rgba(0, 212, 255, 0.4) 0%,
-                    transparent 25%,
-                    rgba(255, 0, 128, 0.4) 50%,
-                    transparent 75%,
-                    rgba(0, 255, 136, 0.4) 100%
-                );
-            }
-            33% {
-                background: linear-gradient(45deg, 
-                    rgba(0, 255, 136, 0.4) 0%,
-                    transparent 25%,
-                    rgba(0, 212, 255, 0.4) 50%,
-                    transparent 75%,
-                    rgba(255, 0, 128, 0.4) 100%
-                );
-            }
-            66% {
-                background: linear-gradient(45deg, 
-                    rgba(255, 0, 128, 0.4) 0%,
-                    transparent 25%,
-                    rgba(0, 255, 136, 0.4) 50%,
-                    transparent 75%,
-                    rgba(0, 212, 255, 0.4) 100%
-                );
-            }
+            background: linear-gradient(145deg, var(--dark-surface) 0%, rgba(40, 44, 52, 0.9) 100%);
+            border-color: var(--dark-border);
         }
 
         .input-group {
@@ -811,25 +428,13 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         input[type="number"], input[type="text"], select {
             width: 100%;
             padding: 14px 18px;
-            /* 科技感边框 */
-            border: 1px solid rgba(0, 212, 255, 0.3);
-            border-radius: 12px;
+            border: 2px solid var(--light-border);
+            border-radius: 10px;
             font-size: 16px;
             transition: all var(--transition-normal);
-            /* 科技感背景 */
-            background: 
-                linear-gradient(145deg, 
-                    rgba(0, 212, 255, 0.02) 0%, 
-                    rgba(255, 0, 128, 0.01) 50%,
-                    rgba(0, 255, 136, 0.02) 100%
-                ),
-                var(--dark-surface);
-            color: var(--dark-text);
+            background-color: var(--light-bg);
+            color: var(--light-text);
             appearance: none;
-            /* 科技感阴影 */
-            box-shadow: 
-                0 0 10px rgba(0, 212, 255, 0.1),
-                inset 0 1px 0 rgba(255, 255, 255, 0.05);
             box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
             position: relative;
         }
@@ -848,21 +453,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         input:focus, select:focus {
-            border-color: rgba(0, 212, 255, 0.8);
+            border-color: var(--secondary-color);
             outline: none;
-            /* 科技感焦点发光效果 */
-            box-shadow: 
-                0 0 20px rgba(0, 212, 255, 0.4),
-                0 0 0 3px rgba(0, 212, 255, 0.2),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
-            transform: translateY(-2px) scale(1.02);
-        }
-        
-        input:hover, select:hover {
-            border-color: rgba(0, 212, 255, 0.5);
-            box-shadow: 
-                0 0 15px rgba(0, 212, 255, 0.2),
-                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 4px rgba(93, 92, 222, 0.15), inset 0 2px 4px rgba(0, 0, 0, 0.02);
             transform: translateY(-1px);
         }
         
@@ -876,19 +469,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         button {
-            /* 亮色模式：清爽科技感按钮 */
-            background: 
-                linear-gradient(135deg, 
-                    rgba(0, 212, 255, 0.08) 0%, 
-                    rgba(255, 0, 128, 0.06) 50%, 
-                    rgba(0, 255, 136, 0.08) 100%
-                ),
-                linear-gradient(45deg, var(--light-surface) 0%, #ffffff 100%);
-            color: var(--light-text);
-            border: 1px solid rgba(0, 212, 255, 0.2);
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+            color: white;
+            border: none;
             padding: clamp(14px, 2.5vw, 18px) clamp(24px, 4vw, 36px);
             font-size: clamp(1rem, 1.8vw, 1.1rem);
-            border-radius: 12px;
+            border-radius: 10px;
             cursor: pointer;
             width: 100%;
             transition: all var(--transition-fast);
@@ -899,96 +485,15 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             gap: 10px;
             position: relative;
             overflow: hidden;
-            /* 亮色模式阴影 */
-            box-shadow: 
-                0 4px 15px rgba(0, 212, 255, 0.15),
-                0 2px 8px rgba(0, 0, 0, 0.08),
-                inset 0 1px 0 rgba(255, 255, 255, 0.5);
-            /* 亮色模式文字阴影 */
-            text-shadow: 
-                0 0 10px rgba(0, 212, 255, 0.5),
-                0 1px 3px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 4px 12px rgba(31, 41, 55, 0.3);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            border: 2px solid transparent;
         }
         
         html.dark button {
-            /* 深色模式：极致赛博朋克按钮 */
-            background: 
-                linear-gradient(135deg, 
-                    rgba(0, 255, 255, 0.25) 0%, 
-                    rgba(255, 0, 128, 0.2) 25%, 
-                    rgba(139, 0, 255, 0.2) 50%, 
-                    rgba(0, 255, 136, 0.25) 75%,
-                    rgba(0, 212, 255, 0.3) 100%
-                ),
-                linear-gradient(45deg, var(--dark-surface) 0%, #1a1a2e 50%, #2e1a2e 100%) !important;
-            color: white !important;
-            border: 2px solid transparent !important;
-            background-clip: padding-box !important;
-            position: relative !important;
-            /* 极致赛博朋克阴影 */
-            box-shadow: 
-                0 0 30px rgba(0, 255, 255, 0.4),
-                0 0 60px rgba(255, 0, 255, 0.2),
-                0 8px 25px rgba(0, 0, 0, 0.5),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2),
-                inset 0 -1px 0 rgba(0, 255, 255, 0.3) !important;
-            /* 极致霓虹文字发光 */
-            text-shadow: 
-                0 0 5px currentColor,
-                0 0 10px rgba(0, 255, 255, 0.8),
-                0 0 20px rgba(255, 0, 255, 0.5),
-                0 2px 5px rgba(0, 0, 0, 0.8) !important;
-            animation: cyberButtonPulse 2s ease-in-out infinite alternate !important;
-            overflow: hidden !important;
-        }
-        
-        /* 极致赛博朋克按钮边框 */
-        html.dark button::before {
-            content: '' !important;
-            position: absolute !important;
-            top: -2px !important;
-            left: -2px !important;
-            right: -2px !important;
-            bottom: -2px !important;
-            background: linear-gradient(45deg, 
-                #00ffff 0%, 
-                #ff0080 25%, 
-                #8b00ff 50%, 
-                #00ff88 75%, 
-                #00ffff 100%
-            ) !important;
-            border-radius: inherit !important;
-            z-index: -1 !important;
-            animation: cyberBorderRotate 3s linear infinite !important;
-        }
-        
-        /* 按钮脉冲动画 */
-        @keyframes cyberButtonPulse {
-            0% {
-                box-shadow: 
-                    0 0 30px rgba(0, 255, 255, 0.4),
-                    0 0 60px rgba(255, 0, 255, 0.2),
-                    0 8px 25px rgba(0, 0, 0, 0.5),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-                    inset 0 -1px 0 rgba(0, 255, 255, 0.3);
-                filter: brightness(1) saturate(1.2);
-            }
-            100% {
-                box-shadow: 
-                    0 0 40px rgba(0, 255, 255, 0.6),
-                    0 0 80px rgba(255, 0, 255, 0.4),
-                    0 0 120px rgba(139, 0, 255, 0.3),
-                    0 8px 25px rgba(0, 0, 0, 0.5),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-                    inset 0 -1px 0 rgba(0, 255, 255, 0.5);
-                filter: brightness(1.3) saturate(1.8);
-            }
-        }
-        
-        /* 边框旋转动画 */
-        @keyframes cyberBorderRotate {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+            box-shadow: 0 4px 12px rgba(55, 65, 81, 0.3);
+            border: 2px solid rgba(20, 184, 166, 0.3);
         }
         
         button::before {
@@ -998,15 +503,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             left: -100%;
             width: 100%;
             height: 100%;
-            /* 科技感扫光效果 */
-            background: linear-gradient(90deg, 
-                transparent, 
-                rgba(0, 212, 255, 0.6), 
-                rgba(255, 255, 255, 0.3), 
-                rgba(255, 0, 128, 0.6), 
-                transparent
-            );
-            transition: left 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
         }
         
         button:hover::before {
@@ -1014,112 +512,16 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         button:hover {
-            transform: translateY(-3px) scale(1.02);
-            /* 亮色模式悬停效果 */
-            box-shadow: 
-                0 6px 25px rgba(0, 212, 255, 0.2),
-                0 4px 15px rgba(0, 0, 0, 0.12),
-                inset 0 1px 0 rgba(255, 255, 255, 0.7);
-            background: 
-                linear-gradient(135deg, 
-                    rgba(0, 212, 255, 0.12) 0%, 
-                    rgba(255, 0, 128, 0.1) 50%, 
-                    rgba(0, 255, 136, 0.12) 100%
-                ),
-                linear-gradient(45deg, var(--light-surface) 0%, #ffffff 100%);
-            border-color: rgba(0, 212, 255, 0.4);
-            text-shadow: 
-                0 0 15px rgba(0, 212, 255, 0.6),
-                0 1px 3px rgba(0, 0, 0, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(31, 41, 55, 0.4);
+            background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+            border-color: var(--secondary-color);
         }
 
         html.dark button:hover {
-            /* 极致赛博朋克悬停效果 */
-            background: 
-                linear-gradient(135deg, 
-                    rgba(0, 255, 255, 0.4) 0%, 
-                    rgba(255, 0, 128, 0.35) 20%, 
-                    rgba(139, 0, 255, 0.35) 40%, 
-                    rgba(0, 255, 136, 0.4) 60%,
-                    rgba(255, 255, 0, 0.3) 80%,
-                    rgba(0, 212, 255, 0.45) 100%
-                ),
-                linear-gradient(45deg, #2a2a4a 0%, #1a1a3e 50%, #3e1a3e 100%) !important;
-            box-shadow: 
-                0 0 50px rgba(0, 255, 255, 0.8),
-                0 0 100px rgba(255, 0, 255, 0.6),
-                0 0 150px rgba(139, 0, 255, 0.4),
-                0 0 200px rgba(0, 255, 136, 0.3),
-                0 12px 35px rgba(0, 0, 0, 0.6),
-                inset 0 2px 0 rgba(255, 255, 255, 0.3),
-                inset 0 -2px 0 rgba(0, 255, 255, 0.6) !important;
-            text-shadow: 
-                0 0 5px #ffffff,
-                0 0 10px rgba(0, 255, 255, 1),
-                0 0 20px rgba(255, 0, 255, 0.8),
-                0 0 40px rgba(139, 0, 255, 0.6),
-                0 3px 8px rgba(0, 0, 0, 0.8) !important;
-            filter: brightness(1.5) saturate(2) contrast(1.2) !important;
-            animation: cyberButtonHoverPulse 0.8s ease-in-out infinite alternate !important;
-        }
-        
-        /* 悬停时的强化脉冲动画 */
-        @keyframes cyberButtonHoverPulse {
-            0% {
-                transform: translateY(-3px) scale(1.02);
-                box-shadow: 
-                    0 0 50px rgba(0, 255, 255, 0.8),
-                    0 0 100px rgba(255, 0, 255, 0.6),
-                    0 0 150px rgba(139, 0, 255, 0.4),
-                    0 12px 35px rgba(0, 0, 0, 0.6),
-                    inset 0 2px 0 rgba(255, 255, 255, 0.3);
-                filter: brightness(1.5) saturate(2) hue-rotate(0deg);
-            }
-            100% {
-                transform: translateY(-3px) scale(1.02);
-                box-shadow: 
-                    0 0 60px rgba(0, 255, 255, 1),
-                    0 0 120px rgba(255, 0, 255, 0.8),
-                    0 0 180px rgba(139, 0, 255, 0.6),
-                    0 0 240px rgba(0, 255, 136, 0.4),
-                    0 12px 35px rgba(0, 0, 0, 0.6),
-                    inset 0 2px 0 rgba(255, 255, 255, 0.4);
-                filter: brightness(1.8) saturate(2.5) hue-rotate(15deg);
-            }
-        }
-        
-        /* 按钮悬停时边框增强 */
-        html.dark button:hover::before {
-            animation: cyberBorderRotate 1.5s linear infinite, 
-                       cyberBorderIntensify 0.8s ease-in-out infinite alternate !important;
-        }
-        
-        /* 边框增强动画 */
-        @keyframes cyberBorderIntensify {
-            0% {
-                background: linear-gradient(45deg, 
-                    #00ffff 0%, 
-                    #ff0080 25%, 
-                    #8b00ff 50%, 
-                    #00ff88 75%, 
-                    #00ffff 100%
-                );
-                filter: brightness(1.2);
-            }
-            100% {
-                background: linear-gradient(45deg, 
-                    #ffffff 0%,
-                    #00ffff 12.5%, 
-                    #ff0080 25%, 
-                    #ffff00 37.5%,
-                    #8b00ff 50%, 
-                    #ff6600 62.5%,
-                    #00ff88 75%, 
-                    #ff0080 87.5%,
-                    #00ffff 100%
-                );
-                filter: brightness(2) saturate(2);
-            }
+            box-shadow: 0 8px 20px rgba(55, 65, 81, 0.4);
+            background: linear-gradient(135deg, #4b5563 0%, #6b7280 100%);
+            border-color: #14b8a6;
         }
 
         button:active {
@@ -1216,13 +618,43 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         
         @media (max-width: 768px) {
             .result-table-container::after { 
-                display: none; 
+                display: block;
+                content: "← 左右滑动查看完整结果 →";
+                font-size: 0.75rem;
+                padding: 8px;
+                background: rgba(59, 130, 246, 0.1);
+                border-radius: 6px;
+                margin: 10px 0 0 0;
             }
             
             /* 散热器表格不需要滚动提示 */
             .radiator-types .batch-table-container::after,
             .radiator-groups .batch-table-container::after {
                 display: none !important;
+            }
+            
+            /* 热力外线计算结果表格移动端优化 */
+            #pipeline-result-table {
+                min-width: 700px; /* 确保表格内容完整显示 */
+                font-size: 0.85rem; /* 稍微缩小字体 */
+            }
+            
+            #pipeline-result-table th,
+            #pipeline-result-table td {
+                padding: 8px 6px;
+                white-space: nowrap;
+            }
+            
+            /* 热负荷详情在移动端稍小一些 */
+            #pipeline-result-table .heat-load-detail {
+                font-size: 0.7rem;
+                margin-top: 1px;
+            }
+            
+            /* 管径分组信息在移动端优化 */
+            #pipeline-result-table .pipe-size-detail {
+                font-size: 0.7rem;
+                margin-top: 1px;
             }
         }
         
@@ -1233,6 +665,13 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         
         html.dark .result-table-container::after {
             color: var(--dark-text-secondary);
+        }
+        
+        @media (max-width: 768px) {
+            html.dark .result-table-container::after {
+                background: rgba(59, 130, 246, 0.2);
+                color: var(--dark-text-secondary);
+            }
         }
 
         .result-table {
@@ -1434,19 +873,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             .theme-toggle, .update-btn { 
                 top: 10px; 
                 font-size: 1.2rem;
-                width: 40px;
-                height: 40px;
-                border-radius: 10px;
-                position: absolute;
-                z-index: 1000;
-            }
-            
-            .theme-toggle {
-                right: 10px;
-            }
-            
-            .update-btn {
-                left: 10px;
+                padding: 6px;
             }
             
             .formula {
@@ -1621,206 +1048,46 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             /* 隐藏移动端的表格，使用卡片布局 */
             .radiator-types .batch-table-container,
             .radiator-groups .batch-table-container,
-            #batch-mode-container .batch-table-container {
+            #batch-mode-container .batch-table-container,
+            #pipeline-mode-container .batch-table-container {
                 display: none !important;
             }
             
             /* 显示移动端卡片容器 */
             .mobile-radiator-types,
             .mobile-radiator-groups,
-            .mobile-batch-inputs {
+            .mobile-batch-inputs,
+            .mobile-pipeline-inputs {
                 display: block !important;
             }
             
-            /* 移动端科技感卡片 - 亮色模式 */
+            /* 移动端新增元素优化 */
+            .help-text {
+                padding: 10px !important;
+                font-size: 0.8rem !important;
+                margin-bottom: 15px !important;
+            }
+            
+            .step-description {
+                padding: 8px !important;
+                font-size: 0.8rem !important;
+                margin-bottom: 12px !important;
+            }
+            
+            .example-hint {
+                padding: 6px 8px !important;
+                font-size: 0.75rem !important;
+                margin-top: 8px !important;
+            }
+            
+            /* 移动端卡片式管理 */
             .radiator-type-card, .radiator-group-card, .batch-input-card {
-                /* 亮色模式卡片背景 */
-                background: 
-                    linear-gradient(145deg, 
-                        rgba(0, 212, 255, 0.04) 0%, 
-                        rgba(255, 0, 128, 0.025) 50%,
-                        rgba(0, 255, 136, 0.04) 100%
-                    ),
-                    rgba(255, 255, 255, 0.95);
-                border: 1px solid var(--light-border);
-                border-radius: 12px;
-                padding: 15px;
-                margin-bottom: 15px;
-                /* 亮色模式阴影 */
-                box-shadow: 
-                    0 4px 15px rgba(0, 212, 255, 0.1),
-                    0 2px 8px rgba(0, 0, 0, 0.08),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.6);
-                backdrop-filter: blur(10px);
-                position: relative;
-                transition: all var(--transition-fast);
-            }
-            
-            /* 移动端极致赛博朋克卡片 - 深色模式 */
-            html.dark .radiator-type-card, 
-            html.dark .radiator-group-card, 
-            html.dark .batch-input-card {
-                /* 极致赛博朋克卡片背景 */
-                background: 
-                    linear-gradient(145deg, 
-                        rgba(0, 255, 255, 0.12) 0%, 
-                        rgba(255, 0, 128, 0.1) 25%,
-                        rgba(139, 0, 255, 0.08) 50%,
-                        rgba(0, 255, 136, 0.1) 75%,
-                        rgba(0, 212, 255, 0.12) 100%
-                    ),
-                    rgba(17, 17, 34, 0.95) !important;
-                border: 2px solid transparent !important;
-                position: relative !important;
-                /* 极致赛博朋克阴影 */
-                box-shadow: 
-                    0 0 25px rgba(0, 255, 255, 0.3),
-                    0 0 50px rgba(255, 0, 255, 0.15),
-                    0 8px 20px rgba(0, 0, 0, 0.5),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.15),
-                    inset 0 -1px 0 rgba(0, 255, 255, 0.2) !important;
-                animation: cyberCardPulse 3s ease-in-out infinite alternate !important;
-                overflow: hidden !important;
-            }
-            
-            /* 移动端卡片霓虹边框 */
-            html.dark .radiator-type-card::before,
-            html.dark .radiator-group-card::before,
-            html.dark .batch-input-card::before {
-                content: '' !important;
-                position: absolute !important;
-                top: -2px !important;
-                left: -2px !important;
-                right: -2px !important;
-                bottom: -2px !important;
-                background: linear-gradient(45deg,
-                    #00ffff 0%,
-                    #ff0080 33%,
-                    #8b00ff 66%,
-                    #00ffff 100%
-                ) !important;
-                border-radius: inherit !important;
-                z-index: -1 !important;
-                animation: cyberCardBorderFlow 4s linear infinite !important;
-            }
-            
-            /* 卡片脉冲动画 */
-            @keyframes cyberCardPulse {
-                0% {
-                    box-shadow: 
-                        0 0 25px rgba(0, 255, 255, 0.3),
-                        0 0 50px rgba(255, 0, 255, 0.15),
-                        0 8px 20px rgba(0, 0, 0, 0.5),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.15);
-                    filter: brightness(1) saturate(1.3);
-                }
-                100% {
-                    box-shadow: 
-                        0 0 30px rgba(0, 255, 255, 0.5),
-                        0 0 60px rgba(255, 0, 255, 0.25),
-                        0 0 90px rgba(139, 0, 255, 0.15),
-                        0 8px 20px rgba(0, 0, 0, 0.5),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
-                    filter: brightness(1.2) saturate(1.6);
-                }
-            }
-            
-            /* 卡片边框流光动画 */
-            @keyframes cyberCardBorderFlow {
-                0% { transform: rotate(0deg) scale(1); }
-                50% { transform: rotate(180deg) scale(1.02); }
-                100% { transform: rotate(360deg) scale(1); }
-            }
-            
-            /* 移动端卡片悬停效果 - 亮色模式 */
-            .radiator-type-card:hover, 
-            .radiator-group-card:hover, 
-            .batch-input-card:hover {
-                transform: translateY(-2px) scale(1.02);
-                box-shadow: 
-                    0 6px 20px rgba(0, 212, 255, 0.15),
-                    0 4px 12px rgba(0, 0, 0, 0.12),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.7);
-                border-color: rgba(0, 212, 255, 0.3);
-            }
-            
-            /* 移动端卡片极致悬停效果 - 深色模式 */
-            html.dark .radiator-type-card:hover, 
-            html.dark .radiator-group-card:hover, 
-            html.dark .batch-input-card:hover {
-                background: 
-                    linear-gradient(145deg, 
-                        rgba(0, 255, 255, 0.18) 0%, 
-                        rgba(255, 0, 128, 0.15) 20%,
-                        rgba(139, 0, 255, 0.12) 40%,
-                        rgba(0, 255, 136, 0.15) 60%,
-                        rgba(255, 255, 0, 0.1) 80%,
-                        rgba(0, 212, 255, 0.18) 100%
-                    ),
-                    rgba(25, 25, 45, 0.98) !important;
-                box-shadow: 
-                    0 0 40px rgba(0, 255, 255, 0.5),
-                    0 0 80px rgba(255, 0, 255, 0.3),
-                    0 0 120px rgba(139, 0, 255, 0.2),
-                    0 12px 30px rgba(0, 0, 0, 0.6),
-                    inset 0 2px 0 rgba(255, 255, 255, 0.2),
-                    inset 0 -2px 0 rgba(0, 255, 255, 0.3) !important;
-                transform: translateY(-3px) scale(1.03) !important;
-                filter: brightness(1.4) saturate(1.8) !important;
-                animation: cyberCardHoverPulse 1s ease-in-out infinite alternate !important;
-            }
-            
-            /* 悬停时的强化脉冲动画 */
-            @keyframes cyberCardHoverPulse {
-                0% {
-                    box-shadow: 
-                        0 0 40px rgba(0, 255, 255, 0.5),
-                        0 0 80px rgba(255, 0, 255, 0.3),
-                        0 0 120px rgba(139, 0, 255, 0.2),
-                        0 12px 30px rgba(0, 0, 0, 0.6),
-                        inset 0 2px 0 rgba(255, 255, 255, 0.2);
-                    filter: brightness(1.4) saturate(1.8) hue-rotate(0deg);
-                }
-                100% {
-                    box-shadow: 
-                        0 0 50px rgba(0, 255, 255, 0.7),
-                        0 0 100px rgba(255, 0, 255, 0.5),
-                        0 0 150px rgba(139, 0, 255, 0.3),
-                        0 0 200px rgba(0, 255, 136, 0.2),
-                        0 12px 30px rgba(0, 0, 0, 0.6),
-                        inset 0 2px 0 rgba(255, 255, 255, 0.3);
-                    filter: brightness(1.7) saturate(2.2) hue-rotate(10deg);
-                }
-            }
-            
-            /* 悬停时边框增强效果 */
-            html.dark .radiator-type-card:hover::before,
-            html.dark .radiator-group-card:hover::before,
-            html.dark .batch-input-card:hover::before {
-                background: linear-gradient(45deg,
-                    #ffffff 0%,
-                    #00ffff 14%,
-                    #ff0080 28%,
-                    #ffff00 42%,
-                    #8b00ff 56%,
-                    #ff6600 70%,
-                    #00ff88 84%,
-                    #ffffff 100%
-                ) !important;
-                animation: cyberCardBorderFlow 2s linear infinite,
-                           cyberCardBorderIntensify 1s ease-in-out infinite alternate !important;
-            }
-            
-            /* 边框强化动画 */
-            @keyframes cyberCardBorderIntensify {
-                0% { 
-                    filter: brightness(1.5) saturate(1.5);
-                    transform: rotate(0deg) scale(1.02);
-                }
-                100% { 
-                    filter: brightness(2.5) saturate(2.5);
-                    transform: rotate(180deg) scale(1.05);
-                }
+                background: var(--bg-color);
+                border: 1px solid var(--border-color);
+                border-radius: 8px;
+                padding: 12px;
+                margin-bottom: 10px;
+                box-shadow: 0 1px 3px rgba(0,0,0,0.1);
             }
             
             .card-row {
@@ -1846,153 +1113,18 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 font-size: 16px !important; /* 防止iOS缩放 */
                 padding: 12px 10px !important;
                 min-height: 44px !important; /* Apple推荐触控目标 */
-                /* 亮色模式移动端输入框 */
-                border: 1px solid rgba(0, 212, 255, 0.2);
-                border-radius: 8px;
-                background: 
-                    linear-gradient(145deg, 
-                        rgba(0, 212, 255, 0.02) 0%, 
-                        rgba(255, 0, 128, 0.015) 100%
-                    ),
-                    rgba(255, 255, 255, 0.9);
-                color: var(--light-text);
+                border: 1px solid var(--border-color);
+                border-radius: 6px;
+                background: var(--input-bg);
+                color: var(--text-color);
                 box-sizing: border-box;
                 -webkit-appearance: none;
-                box-shadow: 
-                    0 2px 8px rgba(0, 212, 255, 0.08),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.5);
-                transition: all var(--transition-fast);
-            }
-            
-            /* 极致赛博朋克移动端输入框 - 深色模式 */
-            html.dark .card-input {
-                border: 2px solid transparent !important;
-                background: 
-                    linear-gradient(145deg, 
-                        rgba(0, 255, 255, 0.08) 0%, 
-                        rgba(255, 0, 128, 0.06) 50%,
-                        rgba(139, 0, 255, 0.05) 100%
-                    ),
-                    rgba(17, 17, 34, 0.9) !important;
-                background-clip: padding-box !important;
-                color: white !important;
-                position: relative !important;
-                box-shadow: 
-                    0 0 15px rgba(0, 255, 255, 0.2),
-                    0 0 30px rgba(255, 0, 255, 0.1),
-                    0 4px 12px rgba(0, 0, 0, 0.4),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-                    inset 0 -1px 0 rgba(0, 255, 255, 0.15) !important;
-                text-shadow: 0 0 8px rgba(0, 255, 255, 0.5) !important;
-                animation: cyberInputPulse 2s ease-in-out infinite alternate !important;
-            }
-            
-            /* 输入框霓虹边框 */
-            html.dark .card-input::before {
-                content: '' !important;
-                position: absolute !important;
-                top: -2px !important;
-                left: -2px !important;
-                right: -2px !important;
-                bottom: -2px !important;
-                background: linear-gradient(90deg,
-                    #00ffff 0%,
-                    #ff0080 50%,
-                    #00ffff 100%
-                ) !important;
-                border-radius: inherit !important;
-                z-index: -1 !important;
-                animation: cyberInputBorderFlow 3s linear infinite !important;
-            }
-            
-            /* 输入框脉冲动画 */
-            @keyframes cyberInputPulse {
-                0% {
-                    box-shadow: 
-                        0 0 15px rgba(0, 255, 255, 0.2),
-                        0 0 30px rgba(255, 0, 255, 0.1),
-                        0 4px 12px rgba(0, 0, 0, 0.4),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
-                    filter: brightness(1) saturate(1.2);
-                }
-                100% {
-                    box-shadow: 
-                        0 0 20px rgba(0, 255, 255, 0.4),
-                        0 0 40px rgba(255, 0, 255, 0.2),
-                        0 0 60px rgba(139, 0, 255, 0.1),
-                        0 4px 12px rgba(0, 0, 0, 0.4),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.15);
-                    filter: brightness(1.2) saturate(1.5);
-                }
-            }
-            
-            /* 输入框边框流动动画 */
-            @keyframes cyberInputBorderFlow {
-                0% { background-position: 0% 50%; }
-                50% { background-position: 100% 50%; }
-                100% { background-position: 0% 50%; }
-            }
-            
-            /* 输入框焦点极致效果 - 深色模式 */
-            html.dark .card-input:focus {
-                outline: none !important;
-                background: 
-                    linear-gradient(145deg, 
-                        rgba(0, 255, 255, 0.15) 0%, 
-                        rgba(255, 0, 128, 0.12) 30%,
-                        rgba(139, 0, 255, 0.1) 60%,
-                        rgba(0, 255, 136, 0.12) 100%
-                    ),
-                    rgba(25, 25, 50, 0.95) !important;
-                box-shadow: 
-                    0 0 30px rgba(0, 255, 255, 0.6),
-                    0 0 60px rgba(255, 0, 255, 0.4),
-                    0 0 90px rgba(139, 0, 255, 0.3),
-                    0 0 2px rgba(0, 255, 255, 1),
-                    0 6px 15px rgba(0, 0, 0, 0.5),
-                    inset 0 2px 0 rgba(255, 255, 255, 0.2) !important;
-                transform: scale(1.05) !important;
-                text-shadow: 
-                    0 0 5px #ffffff,
-                    0 0 10px rgba(0, 255, 255, 1),
-                    0 0 20px rgba(255, 0, 255, 0.7) !important;
-                animation: cyberInputFocusPulse 1s ease-in-out infinite alternate !important;
-            }
-            
-            /* 焦点时的强化脉冲动画 */
-            @keyframes cyberInputFocusPulse {
-                0% {
-                    box-shadow: 
-                        0 0 30px rgba(0, 255, 255, 0.6),
-                        0 0 60px rgba(255, 0, 255, 0.4),
-                        0 0 90px rgba(139, 0, 255, 0.3),
-                        0 0 2px rgba(0, 255, 255, 1),
-                        0 6px 15px rgba(0, 0, 0, 0.5),
-                        inset 0 2px 0 rgba(255, 255, 255, 0.2);
-                    filter: brightness(1.3) saturate(1.8);
-                }
-                100% {
-                    box-shadow: 
-                        0 0 40px rgba(0, 255, 255, 0.8),
-                        0 0 80px rgba(255, 0, 255, 0.6),
-                        0 0 120px rgba(139, 0, 255, 0.5),
-                        0 0 160px rgba(0, 255, 136, 0.3),
-                        0 0 3px rgba(0, 255, 255, 1),
-                        0 6px 15px rgba(0, 0, 0, 0.5),
-                        inset 0 2px 0 rgba(255, 255, 255, 0.3);
-                    filter: brightness(1.6) saturate(2.2);
-                }
             }
             
             .card-input:focus {
                 outline: none;
-                border-color: rgba(0, 212, 255, 0.8);
-                /* 科技感焦点发光 */
-                box-shadow: 
-                    0 0 15px rgba(0, 212, 255, 0.4),
-                    0 0 0 2px rgba(0, 212, 255, 0.3),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-                transform: scale(1.05);
+                border-color: #4A90E2;
+                box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
             }
             
             .card-input[type="text"] {
@@ -2008,63 +1140,28 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             
             .card-delete-btn, .card-insert-btn {
                 color: white;
-                border: 1px solid rgba(255, 255, 255, 0.2);
-                border-radius: 8px;
-                padding: 8px 14px;
+                border: none;
+                border-radius: 4px;
+                padding: 6px 12px;
                 font-size: 0.8rem;
                 cursor: pointer;
-                min-height: 36px;
-                transition: all var(--transition-fast);
-                box-shadow: 
-                    0 0 8px rgba(0, 0, 0, 0.3),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-                backdrop-filter: blur(5px);
-                position: relative;
-                overflow: hidden;
+                min-height: 32px;
             }
             
             .card-delete-btn {
-                background: 
-                    linear-gradient(135deg, 
-                        rgba(255, 68, 68, 0.8) 0%, 
-                        rgba(220, 38, 38, 0.8) 100%
-                    );
-                border-color: rgba(255, 68, 68, 0.5);
+                background: #ff4757;
             }
             
             .card-insert-btn {
-                background: 
-                    linear-gradient(135deg, 
-                        rgba(0, 255, 136, 0.8) 0%, 
-                        rgba(16, 185, 129, 0.8) 100%
-                    );
-                border-color: rgba(0, 255, 136, 0.5);
+                background: #28a745;
             }
             
             .card-delete-btn:hover {
-                background: 
-                    linear-gradient(135deg, 
-                        rgba(255, 68, 68, 1) 0%, 
-                        rgba(220, 38, 38, 1) 100%
-                    );
-                box-shadow: 
-                    0 0 15px rgba(255, 68, 68, 0.5),
-                    0 4px 15px rgba(0, 0, 0, 0.4),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.15);
-                transform: translateY(-2px) scale(1.05);
+                background: #ff3838;
             }
             
             .card-insert-btn:hover {
-                background: 
-                    linear-gradient(135deg, 
-                        rgba(0, 255, 136, 1) 0%, 
-                        rgba(16, 185, 129, 1) 100%
-                    );
-                box-shadow: 
-                    0 0 15px rgba(0, 255, 136, 0.5),
-                    0 4px 15px rgba(0, 0, 0, 0.4),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.15);
-                transform: translateY(-2px) scale(1.05);
+                background: #218838;
             }
             
             /* 桌面端操作按钮样式优化 */
@@ -2114,6 +1211,133 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             /* 批量计算卡片特殊布局 */
             .batch-input-card .card-row {
                 justify-content: space-between;
+            }
+            
+            /* 热力外线计算移动端卡片特殊优化 */
+            .mobile-pipeline-inputs .batch-input-card {
+                border-left: 3px solid #0ea5e9;
+                background: linear-gradient(145deg, var(--light-surface) 0%, rgba(255, 255, 255, 0.95) 100%);
+            }
+            
+            .mobile-pipeline-inputs .card-title {
+                color: #0ea5e9;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+            
+            .mobile-pipeline-inputs .card-title::before {
+                content: "🗺️";
+                font-size: 0.9em;
+            }
+            
+            .mobile-pipeline-inputs .card-row label {
+                color: #374151;
+                font-weight: 500;
+                min-width: 70px;
+            }
+            
+            .mobile-pipeline-inputs .pipeline-heat-load-input,
+            .mobile-pipeline-inputs .pipeline-description-input {
+                font-size: 16px !important;
+                padding: 12px 10px !important;
+                min-height: 44px !important;
+                border: 1px solid var(--border-color);
+                border-radius: 6px;
+                background: var(--input-bg);
+                color: var(--text-color);
+                box-sizing: border-box;
+                -webkit-appearance: none;
+            }
+            
+            .mobile-pipeline-inputs .pipeline-heat-load-input:focus,
+            .mobile-pipeline-inputs .pipeline-description-input:focus {
+                outline: none;
+                border-color: #0ea5e9;
+                box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.2);
+            }
+            
+            .mobile-pipeline-inputs .unit-label {
+                color: #6b7280;
+                font-size: 0.9rem;
+                font-weight: 500;
+                min-width: 30px;
+            }
+            
+            /* 暗色模式下的热力外线计算卡片 */
+            html.dark .mobile-pipeline-inputs .batch-input-card {
+                background: linear-gradient(145deg, var(--dark-surface) 0%, rgba(36, 36, 36, 0.95) 100%);
+                border-left-color: #38bdf8;
+            }
+            
+            html.dark .mobile-pipeline-inputs .card-title {
+                color: #38bdf8;
+            }
+            
+            html.dark .mobile-pipeline-inputs .card-row label {
+                color: var(--dark-text);
+            }
+            
+            html.dark .mobile-pipeline-inputs .unit-label {
+                color: var(--dark-text-secondary);
+            }
+            
+            /* 热力外线计算按钮移动端优化 */
+            #pipeline-mode-container .batch-actions {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+            }
+            
+            #pipeline-mode-container .add-rows-control {
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+            }
+            
+            #pipeline-mode-container .add-rows-control input {
+                width: 100%;
+                max-width: 120px;
+                align-self: center;
+            }
+            
+            #pipeline-mode-container .add-rows-control button {
+                width: 100%;
+                padding: 12px 8px;
+                font-size: 0.9rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            
+            #pipeline-calculate-btn {
+                width: 100%;
+                padding: 14px;
+                font-size: 1rem;
+                font-weight: 600;
+            }
+            
+            /* 移动端按钮文字优化 */
+            #add-pipeline-rows-btn .ri-add-line::after {
+                content: " 添加";
+                margin-left: 4px;
+            }
+            
+            #clear-pipeline-btn .ri-delete-bin-line::after {
+                content: " 清空";
+                margin-left: 4px;
+            }
+            
+            /* 隐藏移动端按钮原文字，使用简化版本 */
+            #pipeline-mode-container #add-pipeline-rows-btn,
+            #pipeline-mode-container #clear-pipeline-btn {
+                font-size: 0; /* 隐藏原文字 */
+            }
+            
+            #pipeline-mode-container #add-pipeline-rows-btn i,
+            #pipeline-mode-container #clear-pipeline-btn i {
+                font-size: 1rem; /* 恢复图标大小 */
             }
             
             .batch-heat-load-input {
@@ -2882,6 +2106,17 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         html.dark .pipe-size-detail {
             color: var(--dark-text-secondary);
         }
+        
+        .heat-load-detail {
+            font-size: 0.8em;
+            color: var(--light-text-secondary);
+            font-style: italic;
+            display: block;
+            margin-top: 2px;
+        }
+        html.dark .heat-load-detail {
+            color: var(--dark-text-secondary);
+        }
 
         .calculation-principle { 
             margin-top: 25px; 
@@ -3038,22 +2273,19 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         .theme-toggle, .update-btn { 
             position: absolute; 
             top: 15px; 
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: none; 
+            border: none; 
             color: white; 
             font-size: 1.5rem; 
             cursor: pointer; 
-            width: 48px;
-            height: 48px;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0.9; 
+            width: auto; 
+            padding: 8px; 
+            opacity: 0.8; 
             transition: all var(--transition-fast); 
-            z-index: 1000;
-            border-radius: 12px;
-            backdrop-filter: blur(15px);
+            z-index: 5;
+            border-radius: 50%;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
         }
         
         .theme-toggle {
@@ -3066,43 +2298,13 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         
         .theme-toggle:hover, .update-btn:hover { 
             opacity: 1; 
-            transform: translateY(-2px) scale(1.05); 
+            transform: scale(1.1); 
             background: rgba(255, 255, 255, 0.2);
-            border-color: rgba(0, 212, 255, 0.6);
-            box-shadow: 
-                0 8px 20px rgba(0, 0, 0, 0.3),
-                0 0 20px rgba(0, 212, 255, 0.3);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
         }
         
         .update-btn:hover {
-            transform: translateY(-2px) scale(1.05) rotate(180deg);
-        }
-        
-        /* 深色模式下的按钮增强效果 */
-        html.dark .theme-toggle, 
-        html.dark .update-btn {
-            background: rgba(17, 17, 34, 0.9) !important;
-            border: 2px solid rgba(0, 255, 255, 0.3) !important;
-            box-shadow: 
-                0 4px 15px rgba(0, 0, 0, 0.4),
-                0 0 20px rgba(0, 255, 255, 0.2),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
-            text-shadow: 0 0 10px rgba(0, 255, 255, 0.6) !important;
-        }
-        
-        html.dark .theme-toggle:hover, 
-        html.dark .update-btn:hover {
-            background: rgba(25, 25, 50, 0.95) !important;
-            border-color: rgba(0, 255, 255, 0.8) !important;
-            box-shadow: 
-                0 8px 25px rgba(0, 0, 0, 0.5),
-                0 0 30px rgba(0, 255, 255, 0.5),
-                0 0 60px rgba(255, 0, 255, 0.3),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
-            text-shadow: 
-                0 0 15px rgba(0, 255, 255, 1),
-                0 0 30px rgba(255, 0, 255, 0.5) !important;
-            filter: brightness(1.3) saturate(1.5) !important;
+            transform: scale(1.1) rotate(180deg);
         }
         
         .update-btn.updating {
@@ -3112,6 +2314,54 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         @keyframes spin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
+        }
+        
+        /* 按钮图标特殊优化 */
+        .theme-toggle i, .update-btn i {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+        
+        .theme-toggle .ri-sun-line::before,
+        .theme-toggle .ri-moon-line::before {
+            font-size: 1.3em;
+            display: block;
+            text-align: center;
+        }
+        
+        .update-btn .ri-refresh-line::before {
+            font-size: 1.3em;
+            display: block;
+            text-align: center;
+        }
+        
+        /* 暗色模式下的图标优化 */
+        html.dark .theme-toggle .ri-sun-line::before {
+            color: #fbbf24; /* 金黄色太阳 */
+        }
+        
+        html.dark .theme-toggle .ri-moon-line::before {
+            color: #e5e7eb; /* 浅色月亮 */
+        }
+        
+        html.dark .update-btn .ri-refresh-line::before {
+            color: #60a5fa; /* 蓝色刷新图标 */
+        }
+        
+        /* 亮色模式下的图标优化 */
+        .theme-toggle .ri-sun-line::before {
+            color: #f59e0b; /* 橙黄色太阳 */
+        }
+        
+        .theme-toggle .ri-moon-line::before {
+            color: #374151; /* 深色月亮 */
+        }
+        
+        .update-btn .ri-refresh-line::before {
+            color: #3b82f6; /* 蓝色刷新图标 */
         }
 
         .parameter-section {
@@ -3555,6 +2805,30 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         .water-properties-display p { margin: 5px 0; }
         .water-properties-display strong { color: var(--light-text); font-weight: 600; }
         html.dark .water-properties-display strong { color: var(--dark-text); }
+        
+        /* 暗黑模式下的帮助文本和提示样式 */
+        html.dark .help-text { 
+            background: rgba(14, 165, 233, 0.1) !important; 
+            border-left-color: #0ea5e9 !important; 
+        }
+        html.dark .help-text p { color: var(--dark-text) !important; }
+        html.dark .help-text p:first-child { color: #60a5fa !important; }
+        
+        html.dark .step-description { 
+            color: var(--dark-text-secondary) !important; 
+            background: rgba(245, 158, 11, 0.1) !important; 
+            border-left-color: #f59e0b !important; 
+        }
+        
+        html.dark .example-hint { 
+            background: var(--dark-surface) !important; 
+            border-color: var(--dark-border) !important; 
+            color: var(--dark-text-secondary) !important; 
+        }
+        
+        html.dark .result-description { 
+            color: var(--dark-text-secondary) !important; 
+        }
         
         .control-method-toggle { display: flex; gap: 10px; margin-bottom: 15px; }
         .control-method-toggle label { flex: 1; }
@@ -4134,7 +3408,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
 </head>
 <body>
     <div class="header">
-        <h1>热水供暖管径计算器v0.1.9</h1>
+        <h1>热水供暖管径计算器v0.2.3</h1>
         <p class="github-link">
             <a href="https://github.com/sdzjoy/heating-pipe-calculator" target="_blank" rel="noopener noreferrer" title="访问GitHub仓库">
                 <i class="ri-github-fill"></i>
@@ -4155,6 +3429,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             <div class="mode-switcher">
                 <button class="mode-btn active" id="single-mode-btn"><i class="ri-ruler-2-line"></i> 单管段</button>
                 <button class="mode-btn" id="batch-mode-btn"><i class="ri-file-list-3-line"></i> 批量计算</button>
+                <button class="mode-btn" id="pipeline-mode-btn"><i class="ri-route-line"></i> 热力外线</button>
                 <button class="mode-btn" id="loop-mode-btn"><i class="ri-refresh-line"></i> 环路计算</button>
             </div>
             
@@ -4311,8 +3586,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             <!-- 计算输入区域 -->
             <div class="calculation-input-section">
                 <div class="section-header">
-                    <h3><i class="ri-calculator-line"></i> 开始计算</h3>
-                    <p class="section-description">输入热负荷值，系统将为您推荐最适合的管径规格</p>
+                    <h3><i class="ri-calculator-line"></i> 参数输入</h3>
+                    <p class="section-description" id="section-description-text">输入热负荷值，系统将为您推荐最适合的管径规格</p>
                 </div>
             </div>
 
@@ -4366,18 +3641,67 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 </div>
             </div>
 
+            <div id="pipeline-mode-container" class="mode-container">
+                <div class="input-card">
+                    <h4><i class="ri-route-line"></i> 热力外线计算</h4>
+                    <div class="help-text" style="background: #f0f9ff; border-left: 4px solid #0ea5e9; padding: 12px; margin-bottom: 20px; border-radius: 6px; font-size: 0.9rem;">
+                        <p style="margin: 0 0 8px 0; font-weight: 600; color: #0369a1;"><i class="ri-lightbulb-line"></i> 热力外线设计指南</p>
+                        <p style="margin: 0 0 6px 0;">🔥 <strong>应用场景</strong>：供热外网、区域供热主干管道、多建筑物连接管路</p>
+                        <p style="margin: 0 0 6px 0;">📍 <strong>计算原理</strong>：从最远端开始，逐段累加热负荷，确保每段管道能承载该位置的总流量</p>
+                        <p style="margin: 0 0 6px 0;">⚡ <strong>输入要求</strong>：<span style="color: #dc2626; font-weight: 600;">节点1为最远端</span>，按距离热源由远到近的顺序输入各接入点热负荷</p>
+                        <p style="margin: 0 0 6px 0;">🏗️ <strong>输入示例</strong>：节点1(末端A栋楼) → 节点2(中间B栋楼) → 节点3(靠近热源C栋楼)</p>
+                        <p style="margin: 0;">💡 <strong>结果解读</strong>：系统将显示每段的单独管径需求和累加管径需求，帮助优化管网设计</p>
+                    </div>
+                    <div class="batch-table-container">
+                        <table class="batch-table" id="pipeline-input-table">
+                            <thead>
+                                <tr>
+                                    <th>节点序号<br><small style="color: #6b7280;">(1=最远端)</small></th>
+                                    <th>接入点热负荷 (<span id="pipeline-heat-load-unit-display">kW</span>)</th>
+                                    <th>节点描述<br><small style="color: #6b7280;">(建筑物名称等)</small></th>
+                                    <th class="action-cell">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <!-- 移动端卡片式布局 -->
+                    <div class="mobile-pipeline-inputs" style="display: none;">
+                        <div id="mobile-pipeline-inputs-container"></div>
+                    </div>
+                    <div class="batch-actions">
+                        <div class="add-rows-control">
+                            <input type="number" id="pipeline-num-to-add" value="1" min="1" title="要添加的节点数量">
+                            <button id="add-pipeline-rows-btn" class="secondary"><i class="ri-add-line"></i> 添加节点</button>
+                            <button id="clear-pipeline-btn" class="secondary danger-btn"><i class="ri-delete-bin-line"></i> 全部清空</button>
+                        </div>
+                        <button id="pipeline-calculate-btn"><i class="ri-calculator-line"></i> 开始热力外线计算</button>
+                    </div>
+                </div>
+            </div>
+
             <div id="loop-mode-container" class="mode-container">
                 <div class="input-card">
                     <h4><i class="ri-refresh-line"></i> 散热器环路计算</h4>
+                    <div class="help-text" style="background: #f0f9ff; border-left: 4px solid #0ea5e9; padding: 12px; margin-bottom: 20px; border-radius: 6px; font-size: 0.9rem;">
+                        <p style="margin: 0 0 8px 0; font-weight: 600; color: #0369a1;"><i class="ri-lightbulb-line"></i> 快速上手指南</p>
+                        <p style="margin: 0 0 6px 0;">1️⃣ <strong>定义散热器型号</strong>：设置不同规格散热器的单片散热量（如A型180W/片，B型220W/片）</p>
+                        <p style="margin: 0 0 6px 0;">2️⃣ <strong>布置散热器组</strong>：按实际布局，从最末端开始依次输入各组散热器</p>
+                        <p style="margin: 0;">💡 <strong>小贴士</strong>：系统将自动计算每段管道的最优直径，确保水力平衡</p>
+                    </div>
                 <div class="loop-calculator-section">
                     <div class="radiator-types">
-                        <h4><i class="ri-settings-3-line"></i> 1. 定义散热器类型</h4>
+                        <h4><i class="ri-settings-3-line"></i> 步骤一：定义散热器规格型号</h4>
+                        <p class="step-description" style="margin: 0 0 15px 0; color: #64748b; font-size: 0.9rem;">
+                            <i class="ri-information-line"></i> 
+                            先设置项目中使用的散热器型号及其单片散热量。常见散热器：钢制板式150-200W/片，铸铁柱式80-120W/片
+                        </p>
                         <div class="batch-table-container" style="margin-top:0;">
                             <table class="batch-table" id="radiator-types-table">
                                 <thead>
                                     <tr>
-                                        <th>类型</th>
-                                        <th>散热量 (W/片)</th>
+                                        <th>型号代码</th>
+                                        <th>单片散热量 (W)</th>
                                         <th class="action-cell">操作</th>
                                     </tr>
                                 </thead>
@@ -4388,18 +3712,24 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                         <div class="mobile-radiator-types" style="display: none;">
                             <div id="mobile-radiator-types-container"></div>
                         </div>
-                        <button id="add-radiator-type-btn" class="secondary" style="width:auto; padding: 8px 15px; font-size: 0.9rem;"><i class="ri-add-line"></i> 添加类型</button>
+                        <button id="add-radiator-type-btn" class="secondary" style="width:auto; padding: 8px 15px; font-size: 0.9rem;"><i class="ri-add-line"></i> 添加散热器型号</button>
+                        <div class="example-hint" style="margin-top: 10px; padding: 8px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.85rem; color: #475569;">
+                            <i class="ri-lightbulb-flash-line"></i> <strong>示例：</strong>A型 → 180W/片，B型 → 220W/片，C型 → 150W/片
+                        </div>
                     </div>
                     <div class="radiator-groups">
-                        <h4><i class="ri-list-ordered"></i> 2. 输入散热器组 (沿供水管，从最末端开始)</h4>
-                        <p class="note" style="margin-top:0; margin-bottom:15px;"><i class="ri-keyboard-box-line"></i> 提示：可从Excel复制类型(A,B,C...)或片数，在下方表格中粘贴。</p>
+                        <h4><i class="ri-list-ordered"></i> 步骤二：配置散热器组（重要：从最末端开始）</h4>
+                        <div class="step-description" style="margin: 0 0 15px 0; color: #64748b; font-size: 0.9rem; background: #fef3c7; padding: 10px; border-radius: 6px; border-left: 4px solid #f59e0b;">
+                            <p style="margin: 0 0 6px 0;"><i class="ri-route-line"></i> <strong>输入顺序说明：</strong>按水流方向，从离锅炉最远的散热器组开始依次输入</p>
+                            <p style="margin: 0;"><i class="ri-keyboard-box-line"></i> <strong>快捷操作：</strong>可从Excel复制散热器型号(A,B,C...)或片数，直接粘贴到表格中</p>
+                        </div>
                         <div class="batch-table-container" style="margin-top:0;">
                             <table class="batch-table" id="radiator-groups-table">
                                 <thead>
                                     <tr>
                                         <th>序号</th>
-                                        <th>散热器类型</th>
-                                        <th>数量 (片)</th>
+                                        <th>散热器型号</th>
+                                        <th>安装片数</th>
                                         <th class="action-cell">操作</th>
                                     </tr>
                                 </thead>
@@ -4414,10 +3744,13 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                             <button id="add-radiator-group-btn" class="secondary" style="width:auto; padding: 8px 15px; font-size: 0.9rem;"><i class="ri-add-line"></i> 添加散热器组</button>
                             <button id="clear-radiator-groups-btn" class="secondary" style="width:auto; padding: 8px 15px; font-size: 0.9rem; background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); color: white; border-color: #dc2626;"><i class="ri-delete-bin-line"></i> 一键清空</button>
                         </div>
+                        <div class="example-hint" style="margin-top: 10px; padding: 8px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.85rem; color: #475569;">
+                            <i class="ri-lightbulb-flash-line"></i> <strong>布置示例：</strong>末端卧室(A型×12片) → 客厅(B型×8片) → 厨房(A型×6片) → 锅炉房
+                        </div>
                     </div>
                 </div>
                 <div class="loop-actions">
-                    <button id="loop-calculate-btn"><i class="ri-calculator-line"></i> 生成并计算环路管径</button>
+                    <button id="loop-calculate-btn"><i class="ri-calculator-line"></i> 开始计算环路管径</button>
                 </div>
                 </div>
             </div>
@@ -4485,7 +3818,30 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                     <tbody></tbody>
                 </table>
             </div>
-            <div class="action-buttons"><button id="export-batch-csv-btn" class="secondary"><i class="ri-file-excel-2-line"></i> 导出为CSV (Excel)</button></div>
+            <div class="action-buttons"><button id="export-batch-csv-btn" class="secondary"><i class="ri-file-excel-2-line"></i> 导出Excel</button></div>
+        </div>
+
+        <!-- 热力外线计算结果 -->
+        <div class="results" id="pipeline-results-section">
+            <h2>热力外线计算结果</h2>
+            <div class="result-table-container">
+                <table class="result-table" id="pipeline-result-table">
+                    <thead>
+                        <tr>
+                            <th>节点<br><small style="color: #6b7280; font-weight: normal;">(1=最远端)</small></th>
+                            <th id="pipeline-result-load-header">累加热负荷 (kW)<br><small style="color: #6b7280; font-weight: normal;">(从末端累计)</small></th>
+                            <th>当前节点管径<br><small style="color: #6b7280; font-weight: normal;">(单节点需求)</small></th>
+                            <th>水流量 (m³/h)<br><small style="color: #6b7280; font-weight: normal;">(累计流量)</small></th>
+                            <th>累加管径<br><small style="color: #6b7280; font-weight: normal;">(工程选用)</small></th>
+                            <th>流速 (m/s)</th>
+                            <th>比摩阻 (Pa/m)</th>
+                            <th>节点描述</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div class="action-buttons"><button id="export-pipeline-csv-btn" class="secondary"><i class="ri-file-excel-2-line"></i> 导出Excel</button></div>
         </div>
 
         <!-- 环路计算结果 -->
@@ -4494,7 +3850,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             <div id="loop-results-container">
                 <!-- JS will populate this area with two tables -->
             </div>
-            <div class="action-buttons"><button id="export-loop-csv-btn" class="secondary"><i class="ri-file-excel-2-line"></i> 导出为CSV (Excel)</button></div>
+            <div class="action-buttons"><button id="export-loop-csv-btn" class="secondary"><i class="ri-file-excel-2-line"></i> 导出Excel</button></div>
         </div>
 
     </div>
@@ -4573,21 +3929,24 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         */
         const dom = {
             // === 模式切换按钮 ===
-            // 这三个按钮用于在不同计算模式间切换
+            // 这四个按钮用于在不同计算模式间切换
             singleModeBtn: document.getElementById('single-mode-btn'),         // "单根管道计算" 按钮
             batchModeBtn: document.getElementById('batch-mode-btn'),           // "批量计算" 按钮  
+            pipelineModeBtn: document.getElementById('pipeline-mode-btn'),     // "热力外线计算" 按钮
             loopModeBtn: document.getElementById('loop-mode-btn'),             // "环路计算" 按钮
             
             // === 模式对应的内容区域 ===
             // 每个模式都有对应的内容区域，通过显示/隐藏来切换界面
             singleModeContainer: document.getElementById('single-mode-container'),  // 单根管道计算界面
             batchModeContainer: document.getElementById('batch-mode-container'),    // 批量计算界面
+            pipelineModeContainer: document.getElementById('pipeline-mode-container'), // 热力外线计算界面
             loopModeContainer: document.getElementById('loop-mode-container'),      // 环路计算界面
             
             // === 计算按钮 ===
             // 每个模式都有自己的计算按钮，点击后开始相应的计算
             calculateBtn: document.getElementById('calculate-btn'),             // 单根管道计算按钮
             batchCalculateBtn: document.getElementById('batch-calculate-btn'),  // 批量计算按钮
+            pipelineCalculateBtn: document.getElementById('pipeline-calculate-btn'), // 热力外线计算按钮
             loopCalculateBtn: document.getElementById('loop-calculate-btn'),    // 环路计算按钮
             
             // === 批量计算模式专用元素 ===
@@ -4599,6 +3958,17 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             clearBatchBtn: document.getElementById('clear-batch-btn'),          // "清空表格"按钮
             numToAddInput: document.getElementById('num-to-add'),               // 输入要添加的行数
             batchInputTableBody: document.querySelector('#batch-input-table tbody'), // 批量输入表格的主体部分
+
+            // === 热力外线计算模式专用元素 ===
+            /*
+            热力外线计算用于供热管网系统，从末端开始累加热负荷
+            需要表格来输入多个接入点的数据和描述
+            */
+            addPipelineRowsBtn: document.getElementById('add-pipeline-rows-btn'),      // "添加节点"按钮
+            clearPipelineBtn: document.getElementById('clear-pipeline-btn'),          // "清空表格"按钮
+            pipelineNumToAddInput: document.getElementById('pipeline-num-to-add'),     // 输入要添加的节点数量
+            pipelineInputTableBody: document.querySelector('#pipeline-input-table tbody'), // 热力外线输入表格的主体部分
+            mobilePipelineInputsContainer: document.getElementById('mobile-pipeline-inputs-container'), // 移动端卡片容器
 
             // === 环路计算模式专用元素 ===
             /*
@@ -4622,14 +3992,16 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             */
             singleResultsSection: document.getElementById('single-results-section'),   // 单根管道计算结果区
             batchResultsSection: document.getElementById('batch-results-section'),     // 批量计算结果区
+            pipelineResultsSection: document.getElementById('pipeline-results-section'), // 热力外线计算结果区
             loopResultsSection: document.getElementById('loop-results-section'),       // 环路计算结果区
             
             // === 数据导出按钮 ===
             /*
-            批量计算和环路计算的结果可以导出为CSV文件（类似Excel文件）
+            批量计算、热力外线和环路计算的结果可以导出为CSV文件（类似Excel文件）
             方便工程师保存和进一步处理数据
             */
             exportBatchCsvBtn: document.getElementById('export-batch-csv-btn'),        // 导出批量计算结果
+            exportPipelineCsvBtn: document.getElementById('export-pipeline-csv-btn'),  // 导出热力外线计算结果
             exportLoopCsvBtn: document.getElementById('export-loop-csv-btn'),          // 导出环路计算结果
             
             // === 界面状态控制元素 ===
@@ -5031,6 +4403,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         // 模式切换事件
         dom.singleModeBtn.addEventListener('click', () => switchMode('single'));
         dom.batchModeBtn.addEventListener('click', () => switchMode('batch'));
+        dom.pipelineModeBtn.addEventListener('click', () => switchMode('pipeline'));
         dom.loopModeBtn.addEventListener('click', () => switchMode('loop'));
         
         // 热负荷单位和流量单位事件监听
@@ -5049,6 +4422,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         
         dom.calculateBtn.addEventListener('click', handleSingleCalculation);
         dom.batchCalculateBtn.addEventListener('click', handleBatchCalculation);
+        dom.pipelineCalculateBtn.addEventListener('click', handlePipelineCalculation);
         dom.loopCalculateBtn.addEventListener('click', handleLoopCalculation);
 
         // Batch Mode Listeners
@@ -5067,6 +4441,26 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         // 为批量计算表格添加实时预览监听
         dom.batchInputTableBody.addEventListener('input', (e) => {
             if (e.target.classList.contains('batch-load')) {
+                debouncedRealTimePreview();
+            }
+        });
+
+        // Pipeline Mode Listeners
+        dom.addPipelineRowsBtn.addEventListener('click', () => {
+            const numToAdd = parseInt(dom.pipelineNumToAddInput.value, 10) || 1;
+            for (let i = 0; i < numToAdd; i++) addPipelineRow();
+        });
+        dom.clearPipelineBtn.addEventListener('click', () => {
+             dom.pipelineInputTableBody.innerHTML = '';
+             updatePipelineRowNumbers();
+             updateMobilePipelineInputs();
+             dom.pipelineResultsSection.style.display = 'none';
+        });
+        dom.pipelineInputTableBody.addEventListener('paste', (e) => handlePaste(e));
+        
+        // 为热力外线计算表格添加实时预览监听
+        dom.pipelineInputTableBody.addEventListener('input', (e) => {
+            if (e.target.classList.contains('pipeline-load')) {
                 debouncedRealTimePreview();
             }
         });
@@ -5093,12 +4487,14 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }
         });
         dom.exportBatchCsvBtn.addEventListener('click', exportBatchResultsToCSV);
+        dom.exportPipelineCsvBtn.addEventListener('click', exportPipelineResultsToCSV);
         dom.exportLoopCsvBtn.addEventListener('click', exportLoopResultsToCSV);
         
         // 初始化移动端卡片事件监听器
         initMobileRadiatorTypesEvents();
         initMobileRadiatorGroupsEvents();
         initMobileBatchInputsEvents();
+        initMobilePipelineInputsEvents();
         
         // Database functionality
         dom.databaseCategory.addEventListener('change', handleDatabaseCategoryChange);
@@ -5485,17 +4881,22 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         function switchMode(mode) {
             dom.singleResultsSection.style.display = 'none';
             dom.batchResultsSection.style.display = 'none';
+            dom.pipelineResultsSection.style.display = 'none';
             dom.loopResultsSection.style.display = 'none';
 
             // 先隐藏所有预览
             hideSinglePreview();
             hideBatchPreview();
+            hidePipelinePreview(); // 新增热力外线预览隐藏
             hideLoopPreview();
 
-            ['single', 'batch', 'loop'].forEach(m => {
+            ['single', 'batch', 'pipeline', 'loop'].forEach(m => {
                 dom[`${m}ModeBtn`].classList.toggle('active', m === mode);
                 dom[`${m}ModeContainer`].classList.toggle('active', m === mode);
             });
+            
+            // 更新描述文字
+            updateSectionDescription(mode);
             
             if (mode === 'loop') {
                 if (dom.radiatorTypesTableBody.rows.length === 0) {
@@ -5515,11 +4916,33 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                     updateMobileBatchInputs();
                 }
             }
+            if (mode === 'pipeline') {
+                if (dom.pipelineInputTableBody.rows.length === 0) {
+                    addPipelineRow();
+                } else {
+                    // 更新移动端卡片
+                    updateMobilePipelineInputs();
+                }
+            }
             
             // 延迟触发实时预览，确保界面切换完成
             setTimeout(() => {
                 debouncedRealTimePreview();
             }, 100);
+        }
+
+        function updateSectionDescription(mode) {
+            const descriptions = {
+                'single': '输入热负荷值，系统将为您推荐最适合的管径规格',
+                'batch': '批量输入多个管段的热负荷，一次性计算所有管径',
+                'pipeline': '输入各节点接入热负荷，计算热力外线分布管网的管径',
+                'loop': '设置散热器规格和系统布局，计算环路供回水管径'
+            };
+            
+            const descriptionElement = document.getElementById('section-description-text');
+            if (descriptionElement && descriptions[mode]) {
+                descriptionElement.textContent = descriptions[mode];
+            }
         }
 
         function showToast(message, type = 'success') {
@@ -5627,6 +5050,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 try {
                     const commonParams = getCommonParams();
                     const batchResults = [];
+                    
+                    // 批量模式：每个管段独立计算
                     rows.forEach((row, index) => {
                         const name = `管段 ${index + 1}`;
                         const heatLoadRaw = parseFloat(row.querySelector('.batch-load').value);
@@ -5642,6 +5067,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                             }
                         }
                     });
+                    
                     displayBatchResults(batchResults);
                 } catch (error) {
                     console.error('批量计算错误:', error);
@@ -5655,6 +5081,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         function displayBatchResults(batchResults) {
             const tableBody = document.querySelector('#batch-result-table tbody');
             tableBody.innerHTML = '';
+            
             if (batchResults.length === 0) {
                 tableBody.innerHTML = '<tr><td colspan="6">没有有效的计算数据。</td></tr>';
                 dom.batchResultsSection.style.display = 'block';
@@ -5712,6 +5139,432 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             dom.batchResultsSection.style.display = 'block';
             dom.batchResultsSection.classList.add('fade-in');
             dom.batchResultsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // --- Pipeline Calculation Logic ---
+        
+        function addPipelineRow(heatLoad = '', description = '') {
+            const newRow = dom.pipelineInputTableBody.insertRow();
+            const rowIndex = dom.pipelineInputTableBody.rows.length;
+            newRow.innerHTML = `
+                <td class="row-number">${rowIndex}</td>
+                <td><input type="number" class="pipeline-load" placeholder="输入热负荷" value="${heatLoad}" min="0" step="0.1"></td>
+                <td><input type="text" class="pipeline-description" placeholder="如：A栋楼、换热站1号" value="${description}"></td>
+                <td class="action-cell">
+                    <button class="action-btn insert-row-btn" title="在此处插入行" data-row="${rowIndex}"><i class="ri-add-line"></i></button>
+                    <button class="action-btn delete-row-btn" title="删除此行"><i class="ri-delete-bin-line"></i></button>
+                </td>
+            `;
+            
+            // 添加事件监听器
+            newRow.querySelector('.delete-row-btn').addEventListener('click', () => { 
+                newRow.remove(); 
+                updatePipelineRowNumbers(); 
+                updateMobilePipelineInputs();
+            });
+            newRow.querySelector('.insert-row-btn').addEventListener('click', () => {
+                const newInsertedRow = addPipelineRow('', '');
+                const nextRow = newRow.nextElementSibling;
+                if (nextRow) {
+                    dom.pipelineInputTableBody.insertBefore(newInsertedRow, nextRow);
+                }
+                updatePipelineRowNumbers();
+                updateMobilePipelineInputs();
+            });
+            updatePipelineRowNumbers();
+            updateMobilePipelineInputs();
+            return newRow;
+        }
+        
+        function updatePipelineRowNumbers() {
+            const rows = dom.pipelineInputTableBody.querySelectorAll('tr');
+            rows.forEach((row, index) => {
+                row.cells[0].textContent = `节点 ${index + 1}`;
+                row.querySelector('.insert-row-btn').dataset.row = index + 1;
+            });
+        }
+        
+        function handlePipelineCalculation() {
+            if (!validateCommonInputs()) return;
+            const rows = dom.pipelineInputTableBody.querySelectorAll('tr');
+            if (rows.length === 0) { 
+                showToast('请至少添加一个节点进行计算。', 'error'); 
+                return; 
+            }
+
+            const unit = document.getElementById('heat-load-unit-global').value;
+            document.getElementById('pipeline-result-load-header').textContent = `累加热负荷 (${unit})`;
+
+            dom.loadingDiv.style.display = 'block';
+            dom.pipelineResultsSection.style.display = 'none';
+
+            setTimeout(() => {
+                try {
+                    const commonParams = getCommonParams();
+                    const pipelineResults = [];
+                    
+                    // 热力外线计算：先计算每个节点从该点到末端的累加负荷
+                    const nodeLoads = [];
+                    for (let i = 0; i < rows.length; i++) {
+                        const row = rows[i];
+                        const heatLoadRaw = parseFloat(row.querySelector('.pipeline-load').value);
+                        const description = row.querySelector('.pipeline-description').value || '';
+                        if (!isNaN(heatLoadRaw) && heatLoadRaw > 0) {
+                            nodeLoads.push({ heatLoadRaw, description, index: i });
+                        }
+                    }
+                    
+                    // 计算每个节点的累加负荷（从该节点到末端的总负荷）
+                    for (let i = 0; i < nodeLoads.length; i++) {
+                        const currentNode = nodeLoads[i];
+                        const name = `节点 ${currentNode.index + 1}`;
+                        
+                        // 累加负荷 = 从第一个节点到当前节点的所有负荷之和（正确的热力外线逻辑）
+                        let cumulativeLoad = 0;
+                        for (let j = 0; j <= i; j++) {
+                            cumulativeLoad += nodeLoads[j].heatLoadRaw;
+                        }
+                        
+                        try {
+                            // 计算累加热负荷的管径
+                            const cumulativeHeatLoadKW = unit === 'W' ? cumulativeLoad / 1000 : cumulativeLoad;
+                            const cumulativeCalculation = calculateForOneLoad(cumulativeHeatLoadKW, commonParams);
+                            const cumulativeOptimalResult = findOptimalDiameter(cumulativeCalculation.results, commonParams);
+                            
+                            // 计算当前节点自身热负荷的管径
+                            const singleHeatLoadKW = unit === 'W' ? currentNode.heatLoadRaw / 1000 : currentNode.heatLoadRaw;
+                            const singleCalculation = calculateForOneLoad(singleHeatLoadKW, commonParams);
+                            const singleOptimalResult = findOptimalDiameter(singleCalculation.results, commonParams);
+                            
+                            pipelineResults.push({ 
+                                name, 
+                                heatLoadRaw: cumulativeLoad,
+                                singleHeatLoadRaw: currentNode.heatLoadRaw,
+                                flowRate: cumulativeCalculation.flowRate, 
+                                optimalResult: cumulativeOptimalResult,
+                                singleOptimalResult: singleOptimalResult,
+                                description: currentNode.description
+                            });
+                        } catch (error) {
+                            console.warn(`${name}计算失败:`, error);
+                        }
+                    }
+                    
+                    displayPipelineResults(pipelineResults);
+                } catch (error) {
+                    console.error('热力外线计算错误:', error);
+                    showToast('热力外线计算出现错误', 'error');
+                } finally {
+                    dom.loadingDiv.style.display = 'none';
+                }
+            }, 200);
+        }
+        
+        function displayPipelineResults(pipelineResults) {
+            const tableBody = document.querySelector('#pipeline-result-table tbody');
+            tableBody.innerHTML = '';
+            
+            if (pipelineResults.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="8">没有有效的计算数据。</td></tr>';
+                dom.pipelineResultsSection.style.display = 'block';
+                dom.pipelineResultsSection.scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            let i = 0;
+            while (i < pipelineResults.length) {
+                const currentResult = pipelineResults[i];
+                let rowspanCount = 1;
+                let j = i + 1;
+                
+                // 统计相邻的累加管径相同的节点
+                while (j < pipelineResults.length &&
+                       currentResult.optimalResult &&
+                       pipelineResults[j].optimalResult.innerDiameter === currentResult.optimalResult.innerDiameter) {
+                    rowspanCount++;
+                    j++;
+                }
+
+                const singleSizeLabel = getPipeSizeLabel(currentResult.singleOptimalResult, currentResult.singleOptimalResult.materialKey || currentMaterial);
+                const cumulativeSizeLabel = getPipeSizeLabel(currentResult.optimalResult, currentResult.optimalResult.materialKey || currentMaterial);
+
+                // First row of the group
+                const firstRow = tableBody.insertRow();
+                
+                const indexCell = firstRow.insertCell();
+                indexCell.rowSpan = rowspanCount;
+                indexCell.textContent = rowspanCount > 1 ? `${currentResult.name.split(' ')[1]}-${pipelineResults[j-1].name.split(' ')[1]}` : currentResult.name;
+                
+                firstRow.insertCell().textContent = currentResult.heatLoadRaw.toFixed(2);
+                firstRow.insertCell().innerHTML = `<strong>${singleSizeLabel}</strong><br><span class="heat-load-detail">(${currentResult.singleHeatLoadRaw.toFixed(1)}kW)</span>`;
+                firstRow.insertCell().textContent = currentResult.flowRate.toFixed(3);
+                
+                const pipeCell = firstRow.insertCell();
+                pipeCell.rowSpan = rowspanCount;
+                pipeCell.innerHTML = `<strong>${cumulativeSizeLabel}</strong><br><span class="heat-load-detail">(${currentResult.heatLoadRaw.toFixed(1)}kW)</span>`;
+                if (rowspanCount > 1) {
+                    pipeCell.innerHTML += `<br><span class="pipe-size-detail">[共 ${rowspanCount} 段]</span>`;
+                }
+                
+                firstRow.insertCell().textContent = currentResult.optimalResult.velocity.toFixed(3);
+                firstRow.insertCell().textContent = currentResult.optimalResult.pressureLoss.toFixed(2);
+                firstRow.insertCell().textContent = currentResult.description;
+
+                // Subsequent rows in the group
+                for (let k = 1; k < rowspanCount; k++) {
+                    const subsequentRow = tableBody.insertRow();
+                    const result = pipelineResults[i + k];
+                    const subSingleSizeLabel = getPipeSizeLabel(result.singleOptimalResult, result.singleOptimalResult.materialKey || currentMaterial);
+                    
+                    subsequentRow.insertCell().textContent = result.heatLoadRaw.toFixed(2);
+                    subsequentRow.insertCell().innerHTML = `<strong>${subSingleSizeLabel}</strong><br><span class="heat-load-detail">(${result.singleHeatLoadRaw.toFixed(1)}kW)</span>`;
+                    subsequentRow.insertCell().textContent = result.flowRate.toFixed(3);
+                    // Skip cumulative pipe cell (has rowspan)
+                    subsequentRow.insertCell().textContent = result.optimalResult.velocity.toFixed(3);
+                    subsequentRow.insertCell().textContent = result.optimalResult.pressureLoss.toFixed(2);
+                    subsequentRow.insertCell().textContent = result.description;
+                }
+
+                i = j;
+            }
+
+            dom.pipelineResultsSection.style.display = 'block';
+            dom.pipelineResultsSection.classList.add('fade-in');
+            dom.pipelineResultsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // 通用Excel导出函数，支持自动列宽和行高
+        function exportToExcel(data, filename, sheetName = 'Sheet1') {
+            console.log('exportToExcel called with:', filename);
+            if (!window.XLSX) {
+                console.error('XLSX库未加载，降级到CSV导出');
+                showToast('Excel库未加载，降级到CSV导出', 'warning');
+                exportToCSVFallback(data, filename);
+                return;
+            }
+
+            try {
+                // 创建工作簿
+                const wb = XLSX.utils.book_new();
+                
+                // 创建工作表
+                const ws = XLSX.utils.aoa_to_sheet(data);
+                
+                // 设置列宽 - 根据内容自动调整
+                const columnWidths = [];
+                for (let c = 0; c < data[0].length; c++) {
+                    let maxWidth = 10; // 最小宽度
+                    for (let r = 0; r < data.length; r++) {
+                        if (data[r][c]) {
+                            const cellLength = String(data[r][c]).length;
+                            maxWidth = Math.max(maxWidth, Math.min(cellLength + 2, 50)); // 最大宽度50
+                        }
+                    }
+                    columnWidths.push({ width: maxWidth });
+                }
+                ws['!cols'] = columnWidths;
+                
+                // 设置行高 - 标题行稍高，数据行标准高度
+                const rowHeights = data.map((row, index) => {
+                    if (index === 0) return { hpt: 25 }; // 标题行高度
+                    return { hpt: 20 }; // 数据行高度
+                });
+                ws['!rows'] = rowHeights;
+                
+                // 添加工作表到工作簿
+                XLSX.utils.book_append_sheet(wb, ws, sheetName);
+                
+                // 生成Excel文件并下载
+                XLSX.writeFile(wb, filename);
+                
+                const timestamp = new Date().toLocaleString('zh-CN', {
+                    month: 'short', day: 'numeric', 
+                    hour: '2-digit', minute: '2-digit'
+                });
+                showToast(`已导出Excel文件 (${timestamp})`, 'success');
+                
+            } catch (error) {
+                console.error('Excel导出失败:', error);
+                showToast('Excel导出失败，请重试', 'error');
+            }
+        }
+        
+        // CSV降级导出函数
+        function exportToCSVFallback(data, filename) {
+            const csvContent = "data:text/csv;charset=utf-8,\uFEFF" + 
+                data.map(row => row.map(cell => `"${cell}"`).join(',')).join('\n');
+            const link = document.createElement('a');
+            link.setAttribute('href', encodeURI(csvContent));
+            link.setAttribute('download', filename.replace('.xlsx', '.csv'));
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function exportPipelineResultsToCSV() {
+            console.log('exportPipelineResultsToCSV called');
+            const table = document.getElementById('pipeline-result-table');
+            if (!table || table.querySelectorAll('tbody tr').length === 0) {
+                showToast('没有可导出的数据。', 'error');
+                return;
+            }
+
+            const timestamp = new Date().toLocaleString('zh-CN', {
+                year: 'numeric', month: '2-digit', day: '2-digit',
+                hour: '2-digit', minute: '2-digit', second: '2-digit',
+                hour12: false
+            }).replace(/[\/\s:]/g, match => match === '/' ? '-' : match === ' ' ? '_' : '-');
+            
+            // 准备Excel数据
+            const excelData = [];
+            
+            // 添加文件头部信息
+            excelData.push(['热水供暖管径计算器 v0.2.0 - 热力外线计算结果']);
+            excelData.push([]);
+            excelData.push(['导出时间：' + new Date().toLocaleString('zh-CN')]);
+            excelData.push(['计算模式：热力外线计算（累计热负荷模式）']);
+            excelData.push([]);
+            
+            // 添加计算参数信息
+            const supplyTemp = document.getElementById('supply-temp')?.value || '75';
+            const returnTemp = document.getElementById('return-temp')?.value || '50';
+            const selectedPipeRadio = document.querySelector('input[name="pipe-material"]:checked');
+            const pipeType = selectedPipeRadio ? selectedPipeRadio.value : 'mixed';
+            const pipeTypeText = selectedPipeRadio ? selectedPipeRadio.nextElementSibling.textContent.trim() : '采暖常用钢管 (DN≤50焊接, DN>50无缝)';
+            
+            excelData.push(['计算参数：']);
+            excelData.push(['供水温度：' + supplyTemp + '°C']);
+            excelData.push(['回水温度：' + returnTemp + '°C']);
+            excelData.push(['管材类型：' + pipeTypeText]);
+            excelData.push(['计算依据：达西-韦斯巴赫方程、科尔布鲁克-怀特方程']);
+            excelData.push(['设计标准：中国建筑给水排水设计规范']);
+            excelData.push([]);
+            
+            // 添加说明
+            excelData.push(['说明：']);
+            excelData.push(['• 热力外线计算从最远端开始，逐段累加热负荷']);
+            excelData.push(['• 单段管径：仅考虑本节点热负荷所需管径']);
+            excelData.push(['• 累计管径：考虑从本节点到末端所有热负荷的管径']);
+            excelData.push(['• 工程中应采用累计管径进行管道设计']);
+            excelData.push([]);
+            
+            // 添加表头
+            const headers = Array.from(table.querySelectorAll('th')).map(th => 
+                th.innerText.replace(/\s+/g, ' ').trim()
+            );
+            excelData.push(headers);
+            
+            // 添加数据行
+            const rows = table.querySelectorAll('tbody tr');
+            rows.forEach(row => {
+                const cells = Array.from(row.querySelectorAll('td'));
+                const rowData = cells.map(td => td.innerText.replace(/\s+/g, ' ').trim());
+                excelData.push(rowData);
+            });
+            
+            // 添加文件尾部信息
+            excelData.push([]);
+            excelData.push(['生成时间：' + new Date().toLocaleString('zh-CN')]);
+            excelData.push(['开源项目：https://github.com/sdzjoy/heating-pipe-calculator']);
+            excelData.push(['软件版本：热水供暖管径计算器 v0.2.0']);
+
+            // 使用Excel导出
+            exportToExcel(excelData, `热力外线计算结果_${timestamp}.xlsx`, '热力外线计算');
+        }
+        
+        // 移动端热力外线计算管理函数
+        function updateMobilePipelineInputs() {
+            if (!dom.mobilePipelineInputsContainer) return;
+            
+            dom.mobilePipelineInputsContainer.innerHTML = '';
+            const rows = dom.pipelineInputTableBody.rows;
+            
+            for (let i = 0; i < rows.length; i++) {
+                const heatLoadInput = rows[i].querySelector('.pipeline-load');
+                const descriptionInput = rows[i].querySelector('.pipeline-description');
+                
+                const card = document.createElement('div');
+                card.className = 'batch-input-card';
+                card.innerHTML = `
+                    <div class="card-header">
+                        <span class="card-title">节点 ${i + 1}${i === 0 ? ' (最远端)' : ''}</span>
+                        <div class="card-actions">
+                            <button class="card-insert-btn" data-row="${i}"><i class="ri-add-line"></i></button>
+                            <button class="card-delete-btn" data-row="${i}"><i class="ri-delete-bin-line"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-row">
+                        <label>热负荷:</label>
+                        <input type="number" class="pipeline-heat-load-input" data-row="${i}" 
+                               value="${heatLoadInput.value}" placeholder="输入热负荷" min="0" step="0.1">
+                        <span class="unit-label">kW</span>
+                    </div>
+                    <div class="card-row">
+                        <label>节点描述:</label>
+                        <input type="text" class="pipeline-description-input" data-row="${i}" 
+                               value="${descriptionInput.value}" placeholder="如：A栋楼、换热站1号">
+                    </div>
+                `;
+                
+                dom.mobilePipelineInputsContainer.appendChild(card);
+            }
+        }
+        
+        // 初始化移动端热力外线计算事件监听器（只绑定一次）
+        function initMobilePipelineInputsEvents() {
+            if (!dom.mobilePipelineInputsContainer) return;
+            
+            dom.mobilePipelineInputsContainer.addEventListener('input', (e) => {
+                if (e.target.classList.contains('pipeline-heat-load-input')) {
+                    const row = parseInt(e.target.dataset.row);
+                    const tableInput = dom.pipelineInputTableBody.rows[row]?.querySelector('.pipeline-load');
+                    if (tableInput) {
+                        tableInput.value = e.target.value;
+                        debouncedRealTimePreview();
+                    }
+                } else if (e.target.classList.contains('pipeline-description-input')) {
+                    const row = parseInt(e.target.dataset.row);
+                    const tableInput = dom.pipelineInputTableBody.rows[row]?.querySelector('.pipeline-description');
+                    if (tableInput) {
+                        tableInput.value = e.target.value;
+                    }
+                }
+            });
+            
+            dom.mobilePipelineInputsContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('card-delete-btn')) {
+                    const row = parseInt(e.target.dataset.row);
+                    const tableRow = dom.pipelineInputTableBody.rows[row];
+                    if (tableRow) {
+                        tableRow.remove();
+                        updatePipelineRowNumbers();
+                        updateMobilePipelineInputs();
+                    }
+                } else if (e.target.classList.contains('card-insert-btn')) {
+                    const row = parseInt(e.target.dataset.row);
+                    const newInsertedRow = addPipelineRow('', '');
+                    const nextRow = dom.pipelineInputTableBody.rows[row + 1];
+                    if (nextRow) {
+                        dom.pipelineInputTableBody.insertBefore(newInsertedRow, nextRow);
+                    }
+                    updatePipelineRowNumbers();
+                    updateMobilePipelineInputs();
+                }
+            });
+            
+            // 为移动端热力外线计算容器添加粘贴支持
+            dom.mobilePipelineInputsContainer.addEventListener('paste', (e) => {
+                if (e.target.classList.contains('pipeline-heat-load-input')) {
+                    handlePaste(e);
+                }
+            });
+        }
+        
+        function hidePipelinePreview() {
+            const previewElement = document.querySelector('.pipeline-mode-preview');
+            if (previewElement) {
+                previewElement.style.display = 'none';
+            }
         }
         
         // --- Loop Calculation Logic ---
@@ -6068,7 +5921,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             const typeRows = dom.radiatorTypesTableBody.querySelectorAll('tr');
             
             if (typeRows.length === 0) {
-                showToast('请至少定义一个散热器类型。', 'error');
+                showToast('⚠️ 请先在"步骤一"中定义至少一个散热器型号（如A型、B型等）', 'error');
                 return;
             }
 
@@ -6083,7 +5936,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }
 
             if (!allTypesValid) {
-                showToast(`请为散热器类型 "${invalidTypeName}" 输入一个有效的散热量。`, 'error');
+                showToast(`⚠️ 请为散热器型号"${invalidTypeName}"输入有效的单片散热量（如180、220等）`, 'error');
                 return;
             }
 
@@ -6103,7 +5956,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 return { typeName, pieces };
             }).filter(Boolean);
 
-            if (groups.length === 0) { showToast('请至少添加一个有效的散热器组，并确保类型名称已在左侧定义。', 'error'); return; }
+            if (groups.length === 0) { showToast('⚠️ 请先在"步骤二"中添加散热器组，并确保散热器型号已在步骤一中定义', 'error'); return; }
 
             dom.loadingDiv.style.display = 'block';
             dom.loopResultsSection.style.display = 'none';
@@ -6114,6 +5967,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 
                 const totalLoadW = physicalLoadsW.reduce((sum, load) => sum + load, 0);
                 
+                // 供水管：从热源到末端，流量逐渐减小（因为沿途分流给各散热器组）
+                // 第一段管道需要承载所有散热器组的总负荷，最后一段只承载末端散热器组的负荷
                 let supplyLoadsW = [];
                 let remainingLoad = totalLoadW;
                 for (const load of physicalLoadsW) {
@@ -6121,13 +5976,16 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                     remainingLoad -= load;
                 }
 
+                // 回水管：从末端到热源，流量逐渐增大（因为收集各散热器组的回水）
+                // 第一段管道只收集末端散热器组的回水，最后一段收集所有散热器组的回水
+                // 注意：回水管应该按原始输入顺序（末端→热源）计算累加负荷
+                const originalLoadsW = groups.map(g => (radiatorTypeDetails.get(g.typeName)?.heatOutput || 0) * g.pieces);
                 let returnLoadsW = [];
                 let accumulatedLoad = 0;
-                for (const load of physicalLoadsW) {
+                for (const load of originalLoadsW) {
                     accumulatedLoad += load;
                     returnLoadsW.push(accumulatedLoad);
                 }
-                returnLoadsW.reverse();
 
                 const commonParams = getCommonParams();
                 const results = [];
@@ -6154,15 +6012,21 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             const container = document.getElementById('loop-results-container');
             container.innerHTML = `
                 <div class="loop-result-table-wrapper" style="margin-bottom: 25px;">
-                    <h4><i class="ri-arrow-right-up-line"></i> 供水管计算结果 (沿水流方向)</h4>
+                    <h4><i class="ri-arrow-right-up-line"></i> 供水管道计算结果</h4>
+                    <p class="result-description" style="margin: 0 0 15px 0; color: #64748b; font-size: 0.9rem;">
+                        <i class="ri-information-line"></i> 从锅炉到各散热器组的供水管道规格，按水流方向排列
+                    </p>
                     <div class="result-table-container">
                         <table class="result-table" id="loop-supply-results-table">
                             <thead>
                                 <tr>
-                                    <th>管段名</th>
-                                    <th>散热器参照</th>
-                                    <th>热负荷 (kW)</th>
-                                    <th>管径</th>
+                                    <th>管段编号</th>
+                                    <th>散热器配置</th>
+                                    <th>承担热负荷 (kW)</th>
+                                    <th>当前节点管径<br><small style="color: #6b7280; font-weight: normal;">(单节点需求)</small></th>
+                                    <th>推荐管径</th>
+                                    <th>水流速度 (m/s)</th>
+                                    <th>压力损失 (Pa/m)</th>
                                 </tr>
                             </thead>
                             <tbody></tbody>
@@ -6170,15 +6034,21 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                     </div>
                 </div>
                 <div class="loop-result-table-wrapper">
-                    <h4><i class="ri-arrow-left-down-line"></i> 回水管计算结果 (沿水流方向)</h4>
+                    <h4><i class="ri-arrow-left-down-line"></i> 回水管道计算结果</h4>
+                    <p class="result-description" style="margin: 0 0 15px 0; color: #64748b; font-size: 0.9rem;">
+                        <i class="ri-information-line"></i> 从各散热器组回流到锅炉的回水管道规格，按相同顺序排列便于对比
+                    </p>
                     <div class="result-table-container">
                         <table class="result-table" id="loop-return-results-table">
                              <thead>
                                 <tr>
-                                    <th>管段名</th>
-                                    <th>散热器参照</th>
-                                    <th>热负荷 (kW)</th>
-                                    <th>管径</th>
+                                    <th>管段编号</th>
+                                    <th>散热器配置</th>
+                                    <th>承担热负荷 (kW)</th>
+                                    <th>当前节点管径<br><small style="color: #6b7280; font-weight: normal;">(单节点需求)</small></th>
+                                    <th>推荐管径</th>
+                                    <th>水流速度 (m/s)</th>
+                                    <th>压力损失 (Pa/m)</th>
                                 </tr>
                             </thead>
                             <tbody></tbody>
@@ -6217,12 +6087,23 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 firstRow.insertCell().textContent = radiatorInfo;
                 firstRow.insertCell().textContent = currentResult.supply.load.toFixed(2);
 
+                // 添加当前节点管径列
+                const currentNodePipeCell = firstRow.insertCell();
+                const currentNodeLoad = (typeDetails?.heatOutput || 0) * group.pieces / 1000; // 转换为kW
+                const currentNodeCalc = calculateForOneLoad(currentNodeLoad, getCommonParams());
+                const currentNodeOptimal = findOptimalDiameter(currentNodeCalc.results, getCommonParams());
+                const currentNodeSizeLabel = getPipeSizeLabel(currentNodeOptimal, currentMaterial);
+                currentNodePipeCell.innerHTML = `<strong>${currentNodeSizeLabel}</strong><br><span class="pipe-size-detail">(${currentNodeLoad.toFixed(1)}kW)</span>`;
+
                 const pipeCell = firstRow.insertCell();
                 pipeCell.rowSpan = rowspanCount;
                 pipeCell.innerHTML = `<strong>${sizeLabel}</strong>`;
                 if (rowspanCount > 1) {
                     pipeCell.innerHTML += `<br><span class="pipe-size-detail">[共 ${rowspanCount} 段]</span>`;
                 }
+                
+                firstRow.insertCell().textContent = currentResult.supply.velocity?.toFixed(3) || '--';
+                firstRow.insertCell().textContent = currentResult.supply.pressureLoss?.toFixed(2) || '--';
 
                 for (let k = 1; k < rowspanCount; k++) {
                     const subsequentRow = supplyTableBody.insertRow();
@@ -6232,20 +6113,32 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                     const subRadiatorInfo = `${subGroup.pieces}片 (${(subTypeDetails?.name || '?')}型: ${(subTypeDetails?.heatOutput || 0)}W/片)`;
                     subsequentRow.insertCell().textContent = subRadiatorInfo;
                     subsequentRow.insertCell().textContent = res.supply.load.toFixed(2);
+                    
+                    // 添加当前节点管径列
+                    const subCurrentNodePipeCell = subsequentRow.insertCell();
+                    const subCurrentNodeLoad = (subTypeDetails?.heatOutput || 0) * subGroup.pieces / 1000; // 转换为kW
+                    const subCurrentNodeCalc = calculateForOneLoad(subCurrentNodeLoad, getCommonParams());
+                    const subCurrentNodeOptimal = findOptimalDiameter(subCurrentNodeCalc.results, getCommonParams());
+                    const subCurrentNodeSizeLabel = getPipeSizeLabel(subCurrentNodeOptimal, currentMaterial);
+                    subCurrentNodePipeCell.innerHTML = `<strong>${subCurrentNodeSizeLabel}</strong><br><span class="pipe-size-detail">(${subCurrentNodeLoad.toFixed(1)}kW)</span>`;
+                    
+                    // Skip pipe cell (has rowspan), but add velocity and pressure loss
+                    subsequentRow.insertCell().textContent = res.supply.velocity?.toFixed(3) || '--';
+                    subsequentRow.insertCell().textContent = res.supply.pressureLoss?.toFixed(2) || '--';
                 }
                 i = j;
             }
 
             // --- Process Return Table ---
-            const reversedResults = [...results].reverse();
+            // 回水管段应该与供水管段保持相同的顺序显示
             i = 0;
-            while (i < reversedResults.length) {
-                const currentResult = reversedResults[i];
+            while (i < results.length) {
+                const currentResult = results[i];
                 let rowspanCount = 1;
                 let j = i + 1;
-                while (j < reversedResults.length &&
+                while (j < results.length &&
                        currentResult.return.innerDiameter &&
-                       reversedResults[j].return.innerDiameter === currentResult.return.innerDiameter) {
+                       results[j].return.innerDiameter === currentResult.return.innerDiameter) {
                     rowspanCount++;
                     j++;
                 }
@@ -6256,7 +6149,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 
                 const indexCell = firstRow.insertCell();
                 indexCell.rowSpan = rowspanCount;
-                indexCell.textContent = rowspanCount > 1 ? `${results.length - i}-${results.length - j + 1}` : `${results.length - i}`;
+                indexCell.textContent = rowspanCount > 1 ? `${i + 1}-${j}` : `${i + 1}`;
 
                 const group = currentResult.groupInfo;
                 const typeDetails = radiatorTypeDetails.get(group.typeName);
@@ -6264,21 +6157,44 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 firstRow.insertCell().textContent = radiatorInfo;
                 firstRow.insertCell().textContent = currentResult.return.load.toFixed(2);
 
+                // 添加当前节点管径列
+                const currentNodePipeCell = firstRow.insertCell();
+                const currentNodeLoad = (typeDetails?.heatOutput || 0) * group.pieces / 1000; // 转换为kW
+                const currentNodeCalc = calculateForOneLoad(currentNodeLoad, getCommonParams());
+                const currentNodeOptimal = findOptimalDiameter(currentNodeCalc.results, getCommonParams());
+                const currentNodeSizeLabel = getPipeSizeLabel(currentNodeOptimal, currentMaterial);
+                currentNodePipeCell.innerHTML = `<strong>${currentNodeSizeLabel}</strong><br><span class="pipe-size-detail">(${currentNodeLoad.toFixed(1)}kW)</span>`;
+
                 const pipeCell = firstRow.insertCell();
                 pipeCell.rowSpan = rowspanCount;
                 pipeCell.innerHTML = `<strong>${sizeLabel}</strong>`;
                  if (rowspanCount > 1) {
                     pipeCell.innerHTML += `<br><span class="pipe-size-detail">[共 ${rowspanCount} 段]</span>`;
                 }
+                
+                firstRow.insertCell().textContent = currentResult.return.velocity?.toFixed(3) || '--';
+                firstRow.insertCell().textContent = currentResult.return.pressureLoss?.toFixed(2) || '--';
 
                 for (let k = 1; k < rowspanCount; k++) {
                     const subsequentRow = returnTableBody.insertRow();
-                    const res = reversedResults[i + k];
+                    const res = results[i + k];
                     const subGroup = res.groupInfo;
                     const subTypeDetails = radiatorTypeDetails.get(subGroup.typeName);
                     const subRadiatorInfo = `${subGroup.pieces}片 (${(subTypeDetails?.name || '?')}型: ${(subTypeDetails?.heatOutput || 0)}W/片)`;
                     subsequentRow.insertCell().textContent = subRadiatorInfo;
                     subsequentRow.insertCell().textContent = res.return.load.toFixed(2);
+                    
+                    // 添加当前节点管径列
+                    const subCurrentNodePipeCell = subsequentRow.insertCell();
+                    const subCurrentNodeLoad = (subTypeDetails?.heatOutput || 0) * subGroup.pieces / 1000; // 转换为kW
+                    const subCurrentNodeCalc = calculateForOneLoad(subCurrentNodeLoad, getCommonParams());
+                    const subCurrentNodeOptimal = findOptimalDiameter(subCurrentNodeCalc.results, getCommonParams());
+                    const subCurrentNodeSizeLabel = getPipeSizeLabel(subCurrentNodeOptimal, currentMaterial);
+                    subCurrentNodePipeCell.innerHTML = `<strong>${subCurrentNodeSizeLabel}</strong><br><span class="pipe-size-detail">(${subCurrentNodeLoad.toFixed(1)}kW)</span>`;
+                    
+                    // Skip pipe cell (has rowspan), but add velocity and pressure loss
+                    subsequentRow.insertCell().textContent = res.return.velocity?.toFixed(3) || '--';
+                    subsequentRow.insertCell().textContent = res.return.pressureLoss?.toFixed(2) || '--';
                 }
                 i = j;
             }
@@ -6290,136 +6206,223 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
 
 
         function exportBatchResultsToCSV() {
+            console.log('exportBatchResultsToCSV called');
             const table = document.getElementById('batch-result-table');
-            let csv = [Array.from(table.querySelectorAll('th')).map((th, index) => {
-                if (index === 0) { // 第一列（序号），添加制表符前缀
-                    return `"\t${th.innerText.replace(/\s+/g, ' ')}"`;
-                }
-                return `"${th.innerText.replace(/\s+/g, ' ')}"`;
-            }).join(',')];
+            if (!table || table.querySelectorAll('tbody tr').length === 0) {
+                showToast('没有可导出的数据。', 'error');
+                return;
+            }
+
+            const timestamp = new Date().toLocaleString('zh-CN', {
+                year: 'numeric', month: '2-digit', day: '2-digit',
+                hour: '2-digit', minute: '2-digit', second: '2-digit',
+                hour12: false
+            }).replace(/[\/\s:]/g, match => match === '/' ? '-' : match === ' ' ? '_' : '-');
             
+            // 准备Excel数据
+            const excelData = [];
+            
+            // 添加文件头部信息
+            excelData.push(['热水供暖管径计算器 v0.2.0 - 批量计算结果']);
+            excelData.push([]);
+            excelData.push(['导出时间：' + new Date().toLocaleString('zh-CN')]);
+            excelData.push(['计算模式：批量计算（独立管段计算）']);
+            excelData.push([]);
+            
+            // 添加计算参数信息
+            const supplyTemp = document.getElementById('supply-temp')?.value || '75';
+            const returnTemp = document.getElementById('return-temp')?.value || '50';
+            const selectedPipeRadio = document.querySelector('input[name="pipe-material"]:checked');
+            const pipeType = selectedPipeRadio ? selectedPipeRadio.value : 'mixed';
+            const pipeTypeText = selectedPipeRadio ? selectedPipeRadio.nextElementSibling.textContent.trim() : '采暖常用钢管 (DN≤50焊接, DN>50无缝)';
+            
+            excelData.push(['计算参数：']);
+            excelData.push(['供水温度：' + supplyTemp + '°C']);
+            excelData.push(['回水温度：' + returnTemp + '°C']);
+            excelData.push(['管材类型：' + pipeTypeText]);
+            excelData.push(['计算依据：达西-韦斯巴赫方程、科尔布鲁克-怀特方程']);
+            excelData.push(['设计标准：中国建筑给水排水设计规范']);
+            excelData.push([]);
+            
+            // 添加说明
+            excelData.push(['说明：']);
+            excelData.push(['• 批量计算为独立管段计算，每段管径仅考虑本段流量']);
+            excelData.push(['• 相邻相同管径的管段已进行自动分组显示']);
+            excelData.push(['• 建议结合实际工程情况验证计算结果的合理性']);
+            excelData.push([]);
+            
+            // 添加表头
+            const headers = Array.from(table.querySelectorAll('th')).map(th => 
+                th.innerText.replace(/\s+/g, ' ').trim()
+            );
+            excelData.push(headers);
+            
+            // 添加数据行 - 处理合并单元格
             const rows = table.querySelectorAll('tbody tr');
             let currentPipeSize = '';
             let currentIndex = '';
 
             rows.forEach(row => {
                 const cells = Array.from(row.querySelectorAll('td'));
-                let rowDataArray = [];
+                let rowData = [];
 
                 if (cells.length === 6) { // Full row
-                    currentIndex = cells[0].textContent;
-                    currentPipeSize = cells[3].textContent.replace(/\s+/g, ' ').trim(); // Clean up the text
-                    rowDataArray = cells.map((td, index) => {
-                        if (index === 0) { // 管段序号列，添加制表符前缀强制Excel识别为文本
-                            return `"\t${td.innerText.replace(/\s+/g, ' ')}"`;
-                        }
-                        return `"${td.innerText.replace(/\s+/g, ' ')}"`;
-                    });
+                    currentIndex = cells[0].textContent.trim();
+                    currentPipeSize = cells[3].textContent.replace(/\s+/g, ' ').trim();
+                    rowData = cells.map(td => td.innerText.replace(/\s+/g, ' ').trim());
                 } else { // Row with merged cells
-                    rowDataArray = [
-                        `"\t${currentIndex}"`, // 管段序号列，添加制表符前缀
-                        ...cells.slice(0, 2).map(td => `"${td.innerText}"`),
-                        `"${currentPipeSize}"`,
-                        ...cells.slice(2).map(td => `"${td.innerText}"`)
+                    rowData = [
+                        currentIndex,
+                        ...cells.slice(0, 2).map(td => td.innerText.trim()),
+                        currentPipeSize,
+                        ...cells.slice(2).map(td => td.innerText.trim())
                     ];
                 }
-                csv.push(rowDataArray.join(','));
+                excelData.push(rowData);
             });
+            
+            // 添加文件尾部信息
+            excelData.push([]);
+            excelData.push(['生成时间：' + new Date().toLocaleString('zh-CN')]);
+            excelData.push(['开源项目：https://github.com/sdzjoy/heating-pipe-calculator']);
+            excelData.push(['软件版本：热水供暖管径计算器 v0.2.0']);
 
-            const csvContent = "data:text/csv;charset=utf-8,\uFEFF" + csv.join('\n');
-            const link = document.createElement('a');
-            link.setAttribute('href', encodeURI(csvContent));
-            link.setAttribute('download', '批量计算结果.csv');
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            // 使用Excel导出
+            exportToExcel(excelData, `批量计算结果_${timestamp}.xlsx`, '批量计算');
         }
 
         function exportLoopResultsToCSV() {
+            console.log('exportLoopResultsToCSV called');
             const supplyTable = document.getElementById('loop-supply-results-table');
             const returnTable = document.getElementById('loop-return-results-table');
-            if (!supplyTable || !returnTable) {
+            if (!supplyTable || !returnTable || 
+                (supplyTable.querySelectorAll('tbody tr').length === 0 && returnTable.querySelectorAll('tbody tr').length === 0)) {
                 showToast('没有可导出的数据。', 'error');
                 return;
             }
 
-            let csv = [];
+            const timestamp = new Date().toLocaleString('zh-CN', {
+                year: 'numeric', month: '2-digit', day: '2-digit',
+                hour: '2-digit', minute: '2-digit', second: '2-digit',
+                hour12: false
+            }).replace(/[\/\s:]/g, match => match === '/' ? '-' : match === ' ' ? '_' : '-');
+
+            // 准备Excel数据
+            const excelData = [];
             
-            // Process Supply Table
-            csv.push('"供水管计算结果"');
-            const supplyHeaders = Array.from(supplyTable.querySelectorAll('th')).map((th, index) => {
-                if (index === 0) { // 第一列（管段名），添加制表符前缀
-                    return `"\t${th.innerText}"`;
-                }
-                return `"${th.innerText}"`;
-            }).join(',');
-            csv.push(supplyHeaders);
+            // 添加文件头部信息
+            excelData.push(['热水供暖管径计算器 v0.2.0 - 环路计算结果']);
+            excelData.push([]);
+            excelData.push(['导出时间：' + new Date().toLocaleString('zh-CN')]);
+            excelData.push(['计算模式：环路计算（散热器系统管道设计）']);
+            excelData.push([]);
+            
+            // 添加计算参数信息
+            const supplyTemp = document.getElementById('supply-temp')?.value || '75';
+            const returnTemp = document.getElementById('return-temp')?.value || '50';
+            const selectedPipeRadio = document.querySelector('input[name="pipe-material"]:checked');
+            const pipeType = selectedPipeRadio ? selectedPipeRadio.value : 'mixed';
+            const pipeTypeText = selectedPipeRadio ? selectedPipeRadio.nextElementSibling.textContent.trim() : '采暖常用钢管 (DN≤50焊接, DN>50无缝)';
+            
+            excelData.push(['计算参数：']);
+            excelData.push(['供水温度：' + supplyTemp + '°C']);
+            excelData.push(['回水温度：' + returnTemp + '°C']);
+            excelData.push(['管材类型：' + pipeTypeText]);
+            excelData.push(['计算依据：达西-韦斯巴赫方程、科尔布鲁克-怀特方程']);
+            excelData.push(['设计标准：中国建筑给水排水设计规范']);
+            excelData.push([]);
+            
+            // 添加散热器配置信息
+            const radiatorContainer = document.getElementById('radiator-config-container');
+            if (radiatorContainer) {
+                excelData.push(['散热器配置：']);
+                const radiatorInputs = radiatorContainer.querySelectorAll('.radiator-input-group');
+                radiatorInputs.forEach((group, index) => {
+                    const typeInput = group.querySelector('.radiator-type-input');
+                    const heatOutput = group.querySelector('.radiator-heat-output');
+                    if (typeInput && heatOutput && typeInput.value && heatOutput.value) {
+                        excelData.push(['散热器' + typeInput.value + '型：' + heatOutput.value + 'W/片']);
+                    }
+                });
+                excelData.push([]);
+            }
+            
+            // 添加说明
+            excelData.push(['说明：']);
+            excelData.push(['• 环路计算包含供水管和回水管两套独立计算结果']);
+            excelData.push(['• 计算考虑了散热器热负荷的逐段累加']);
+            excelData.push(['• 相邻相同管径的管段已进行自动分组显示']);
+            excelData.push(['• 供回水管径应根据流量和压力损失要求选择']);
+            excelData.push([]);
+            
+            // 处理供水管表格
+            excelData.push(['【供水管计算结果】']);
+            excelData.push([]);
+            const supplyHeaders = Array.from(supplyTable.querySelectorAll('th')).map(th => 
+                th.innerText.replace(/\s+/g, ' ').trim()
+            );
+            excelData.push(supplyHeaders);
+            
             let currentSupplyPipeSize = '';
             let currentSupplyIndex = '';
             supplyTable.querySelectorAll('tbody tr').forEach(row => {
                 const cells = Array.from(row.querySelectorAll('td'));
-                let rowDataArray = [];
-                if (cells.length === 4) { // Full row
-                    currentSupplyIndex = cells[0].textContent;
+                let rowData = [];
+                if (cells.length === 6) { // Full row
+                    currentSupplyIndex = cells[0].textContent.trim();
                     currentSupplyPipeSize = cells[3].textContent.replace(/\s+/g, ' ').trim();
-                    rowDataArray = cells.map((td, index) => {
-                        if (index === 0) { // 管段序号列，添加制表符前缀强制Excel识别为文本
-                            return `"\t${td.innerText.replace(/\s+/g, ' ')}"`;
-                        }
-                        return `"${td.innerText.replace(/\s+/g, ' ')}"`;
-                    });
+                    rowData = cells.map(td => td.innerText.replace(/\s+/g, ' ').trim());
                 } else { // Row with merged cells
-                    rowDataArray = [
-                        `"\t${currentSupplyIndex}"`, // 管段序号列，添加制表符前缀
-                        ...cells.slice(0, 2).map(td => `"${td.innerText}"`),
-                        `"${currentSupplyPipeSize}"`
+                    rowData = [
+                        currentSupplyIndex,
+                        ...cells.slice(0, 2).map(td => td.innerText.trim()),
+                        currentSupplyPipeSize,
+                        ...cells.slice(2, 4).map(td => td.innerText.trim())
                     ];
                 }
-                csv.push(rowDataArray.join(','));
+                excelData.push(rowData);
             });
 
-            csv.push(''); // Add a blank line for separation
+            excelData.push([]);
+            excelData.push([]);
 
-            // Process Return Table
-            csv.push('"回水管计算结果"');
-            const returnHeaders = Array.from(returnTable.querySelectorAll('th')).map((th, index) => {
-                if (index === 0) { // 第一列（管段名），添加制表符前缀
-                    return `"\t${th.innerText}"`;
-                }
-                return `"${th.innerText}"`;
-            }).join(',');
-            csv.push(returnHeaders);
+            // 处理回水管表格
+            excelData.push(['【回水管计算结果】']);
+            excelData.push([]);
+            const returnHeaders = Array.from(returnTable.querySelectorAll('th')).map(th => 
+                th.innerText.replace(/\s+/g, ' ').trim()
+            );
+            excelData.push(returnHeaders);
+            
             let currentReturnPipeSize = '';
             let currentReturnIndex = '';
             returnTable.querySelectorAll('tbody tr').forEach(row => {
                 const cells = Array.from(row.querySelectorAll('td'));
-                let rowDataArray = [];
-                if (cells.length === 4) { // Full row
-                    currentReturnIndex = cells[0].textContent;
+                let rowData = [];
+                if (cells.length === 6) { // Full row
+                    currentReturnIndex = cells[0].textContent.trim();
                     currentReturnPipeSize = cells[3].textContent.replace(/\s+/g, ' ').trim();
-                    rowDataArray = cells.map((td, index) => {
-                        if (index === 0) { // 管段序号列，添加制表符前缀强制Excel识别为文本
-                            return `"\t${td.innerText.replace(/\s+/g, ' ')}"`;
-                        }
-                        return `"${td.innerText.replace(/\s+/g, ' ')}"`;
-                    });
+                    rowData = cells.map(td => td.innerText.replace(/\s+/g, ' ').trim());
                 } else { // Row with merged cells
-                     rowDataArray = [
-                        `"\t${currentReturnIndex}"`, // 管段序号列，添加制表符前缀
-                        ...cells.slice(0, 2).map(td => `"${td.innerText}"`),
-                        `"${currentReturnPipeSize}"`
+                    rowData = [
+                        currentReturnIndex,
+                        ...cells.slice(0, 2).map(td => td.innerText.trim()),
+                        currentReturnPipeSize,
+                        ...cells.slice(2, 4).map(td => td.innerText.trim())
                     ];
                 }
-                csv.push(rowDataArray.join(','));
+                excelData.push(rowData);
             });
+            
+            // 添加文件尾部信息
+            excelData.push([]);
+            excelData.push([]);
+            excelData.push(['生成时间：' + new Date().toLocaleString('zh-CN')]);
+            excelData.push(['开源项目：https://github.com/sdzjoy/heating-pipe-calculator']);
+            excelData.push(['软件版本：热水供暖管径计算器 v0.2.0']);
 
-            const csvContent = "data:text/csv;charset=utf-8,\uFEFF" + csv.join('\n');
-            const link = document.createElement('a');
-            link.setAttribute('href', encodeURI(csvContent));
-            link.setAttribute('download', '环路计算结果.csv');
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            // 使用Excel导出
+            exportToExcel(excelData, `环路计算结果_${timestamp}.xlsx`, '环路计算');
         }
 
         function handlePaste(event) {
@@ -6431,8 +6434,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             const target = event.target;
             const targetTableBody = target.closest('tbody');
             
-            // 检查是否是移动端批量计算输入框
+            // 检查是否是移动端批量计算输入框或热力外线输入框
             const isMobileBatchInput = target.classList.contains('batch-heat-load-input');
+            const isMobilePipelineInput = target.classList.contains('pipeline-heat-load-input');
             
             if (targetTableBody === dom.batchInputTableBody || isMobileBatchInput) {
                 const numericValues = values.map(v => parseFloat(v.trim())).filter(v => !isNaN(v) && v > 0);
@@ -6465,6 +6469,44 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 // 更新移动端卡片显示
                 updateMobileBatchInputs();
                 showToast(`已通过粘贴添加/更新 ${numericValues.length} 行数据`);
+            } else if (targetTableBody === dom.pipelineInputTableBody || isMobilePipelineInput) {
+                const numericValues = values.map(v => parseFloat(v.trim())).filter(v => !isNaN(v) && v > 0);
+                let currentRowIndex = 0;
+                
+                if (isMobilePipelineInput) {
+                    // 移动端卡片：从当前输入框的位置开始
+                    currentRowIndex = parseInt(target.dataset.row) || 0;
+                } else {
+                    // 桌面端表格：从当前行开始
+                    const currentRow = target.closest('tr');
+                    if (currentRow) {
+                        currentRowIndex = Array.from(dom.pipelineInputTableBody.rows).indexOf(currentRow);
+                    }
+                }
+                
+                // 确保有足够的行来容纳数据
+                const neededRows = currentRowIndex + numericValues.length;
+                const currentRows = dom.pipelineInputTableBody.rows.length;
+                
+                if (neededRows > currentRows) {
+                    const rowsToAdd = neededRows - currentRows;
+                    for (let i = 0; i < rowsToAdd; i++) {
+                        addPipelineRow();
+                    }
+                }
+                
+                // 填充数据
+                numericValues.forEach((value, index) => {
+                    const rowIndex = currentRowIndex + index;
+                    const tableRow = dom.pipelineInputTableBody.rows[rowIndex];
+                    if (tableRow) {
+                        tableRow.querySelector('.pipeline-load').value = value;
+                    }
+                });
+                
+                // 更新移动端卡片显示
+                updateMobilePipelineInputs();
+                showToast(`已通过粘贴添加/更新 ${numericValues.length} 个节点数据`);
             } else if (targetTableBody === dom.radiatorGroupsTableBody) {
                 
                 const cleanedValues = values.map(v => v.trim()).filter(v => v !== '');
