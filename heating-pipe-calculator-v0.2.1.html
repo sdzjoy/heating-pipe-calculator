@@ -1,6 +1,6 @@
 <!--
 ================================================================================
-             热水供暖管径计算器 v0.2.1 - 专业暖通空调管道设计工具
+             热水供暖管径计算器 v0.2.2 - 专业暖通空调管道设计工具
 ================================================================================
 
 这是一个专为暖通空调工程师设计的供暖管道直径计算工具。
@@ -20,7 +20,7 @@
 - 符合中国工程设计规范要求
 
 开源软件 - GitHub: https://github.com/sdzjoy/heating-pipe-calculator
-版本：v0.2.1
+版本：v0.2.2
 ================================================================================
 -->
 
@@ -48,7 +48,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- 网页标题，会显示在浏览器标签页上 -->
-    <title>热水供暖管径计算器v0.2.1</title>
+    <title>热水供暖管径计算器v0.2.2</title>
     
     <!-- Excel导出库 -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -3408,7 +3408,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
 </head>
 <body>
     <div class="header">
-        <h1>热水供暖管径计算器v0.2.1</h1>
+        <h1>热水供暖管径计算器v0.2.2</h1>
         <p class="github-link">
             <a href="https://github.com/sdzjoy/heating-pipe-calculator" target="_blank" rel="noopener noreferrer" title="访问GitHub仓库">
                 <i class="ri-github-fill"></i>
@@ -6006,6 +6006,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                                     <th>管段编号</th>
                                     <th>散热器配置</th>
                                     <th>承担热负荷 (kW)</th>
+                                    <th>当前节点管径<br><small style="color: #6b7280; font-weight: normal;">(单节点需求)</small></th>
                                     <th>推荐管径</th>
                                     <th>水流速度 (m/s)</th>
                                     <th>压力损失 (Pa/m)</th>
@@ -6027,6 +6028,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                                     <th>管段编号</th>
                                     <th>散热器配置</th>
                                     <th>承担热负荷 (kW)</th>
+                                    <th>当前节点管径<br><small style="color: #6b7280; font-weight: normal;">(单节点需求)</small></th>
                                     <th>推荐管径</th>
                                     <th>水流速度 (m/s)</th>
                                     <th>压力损失 (Pa/m)</th>
@@ -6068,6 +6070,14 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 firstRow.insertCell().textContent = radiatorInfo;
                 firstRow.insertCell().textContent = currentResult.supply.load.toFixed(2);
 
+                // 添加当前节点管径列
+                const currentNodePipeCell = firstRow.insertCell();
+                const currentNodeLoad = (typeDetails?.heatOutput || 0) * group.pieces / 1000; // 转换为kW
+                const currentNodeCalc = calculateForOneLoad(currentNodeLoad, getCommonParams());
+                const currentNodeOptimal = findOptimalDiameter(currentNodeCalc.results, getCommonParams());
+                const currentNodeSizeLabel = getPipeSizeLabel(currentNodeOptimal, currentMaterial);
+                currentNodePipeCell.innerHTML = `<strong>${currentNodeSizeLabel}</strong><br><span class="pipe-size-detail">(${currentNodeLoad.toFixed(1)}kW)</span>`;
+
                 const pipeCell = firstRow.insertCell();
                 pipeCell.rowSpan = rowspanCount;
                 pipeCell.innerHTML = `<strong>${sizeLabel}</strong>`;
@@ -6086,6 +6096,15 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                     const subRadiatorInfo = `${subGroup.pieces}片 (${(subTypeDetails?.name || '?')}型: ${(subTypeDetails?.heatOutput || 0)}W/片)`;
                     subsequentRow.insertCell().textContent = subRadiatorInfo;
                     subsequentRow.insertCell().textContent = res.supply.load.toFixed(2);
+                    
+                    // 添加当前节点管径列
+                    const subCurrentNodePipeCell = subsequentRow.insertCell();
+                    const subCurrentNodeLoad = (subTypeDetails?.heatOutput || 0) * subGroup.pieces / 1000; // 转换为kW
+                    const subCurrentNodeCalc = calculateForOneLoad(subCurrentNodeLoad, getCommonParams());
+                    const subCurrentNodeOptimal = findOptimalDiameter(subCurrentNodeCalc.results, getCommonParams());
+                    const subCurrentNodeSizeLabel = getPipeSizeLabel(subCurrentNodeOptimal, currentMaterial);
+                    subCurrentNodePipeCell.innerHTML = `<strong>${subCurrentNodeSizeLabel}</strong><br><span class="pipe-size-detail">(${subCurrentNodeLoad.toFixed(1)}kW)</span>`;
+                    
                     // Skip pipe cell (has rowspan), but add velocity and pressure loss
                     subsequentRow.insertCell().textContent = res.supply.velocity?.toFixed(3) || '--';
                     subsequentRow.insertCell().textContent = res.supply.pressureLoss?.toFixed(2) || '--';
@@ -6121,6 +6140,14 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 firstRow.insertCell().textContent = radiatorInfo;
                 firstRow.insertCell().textContent = currentResult.return.load.toFixed(2);
 
+                // 添加当前节点管径列
+                const currentNodePipeCell = firstRow.insertCell();
+                const currentNodeLoad = (typeDetails?.heatOutput || 0) * group.pieces / 1000; // 转换为kW
+                const currentNodeCalc = calculateForOneLoad(currentNodeLoad, getCommonParams());
+                const currentNodeOptimal = findOptimalDiameter(currentNodeCalc.results, getCommonParams());
+                const currentNodeSizeLabel = getPipeSizeLabel(currentNodeOptimal, currentMaterial);
+                currentNodePipeCell.innerHTML = `<strong>${currentNodeSizeLabel}</strong><br><span class="pipe-size-detail">(${currentNodeLoad.toFixed(1)}kW)</span>`;
+
                 const pipeCell = firstRow.insertCell();
                 pipeCell.rowSpan = rowspanCount;
                 pipeCell.innerHTML = `<strong>${sizeLabel}</strong>`;
@@ -6139,6 +6166,15 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                     const subRadiatorInfo = `${subGroup.pieces}片 (${(subTypeDetails?.name || '?')}型: ${(subTypeDetails?.heatOutput || 0)}W/片)`;
                     subsequentRow.insertCell().textContent = subRadiatorInfo;
                     subsequentRow.insertCell().textContent = res.return.load.toFixed(2);
+                    
+                    // 添加当前节点管径列
+                    const subCurrentNodePipeCell = subsequentRow.insertCell();
+                    const subCurrentNodeLoad = (subTypeDetails?.heatOutput || 0) * subGroup.pieces / 1000; // 转换为kW
+                    const subCurrentNodeCalc = calculateForOneLoad(subCurrentNodeLoad, getCommonParams());
+                    const subCurrentNodeOptimal = findOptimalDiameter(subCurrentNodeCalc.results, getCommonParams());
+                    const subCurrentNodeSizeLabel = getPipeSizeLabel(subCurrentNodeOptimal, currentMaterial);
+                    subCurrentNodePipeCell.innerHTML = `<strong>${subCurrentNodeSizeLabel}</strong><br><span class="pipe-size-detail">(${subCurrentNodeLoad.toFixed(1)}kW)</span>`;
+                    
                     // Skip pipe cell (has rowspan), but add velocity and pressure loss
                     subsequentRow.insertCell().textContent = res.return.velocity?.toFixed(3) || '--';
                     subsequentRow.insertCell().textContent = res.return.pressureLoss?.toFixed(2) || '--';
