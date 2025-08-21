@@ -22,11 +22,11 @@ A professional hot water heating pipe diameter calculation tool designed for HVA
 
 ### 📥 Download | 下载
 
-**Latest Version v0.1.8 | 最新版本 v0.1.8:**
+**Latest Version v0.2.1 | 最新版本 v0.2.1:**
 
-- **[⬇️ Download v0.1.8](https://github.com/sdzjoy/heating-pipe-calculator/releases/latest/download/heating-pipe-calculator-v0.1.8.html)**
+- **[⬇️ Download v0.2.1](https://github.com/sdzjoy/heating-pipe-calculator/releases/latest/download/heating-pipe-calculator-v0.2.1.html)**
 - **[🔗 View All Releases | 查看所有版本](https://github.com/sdzjoy/heating-pipe-calculator/releases)**
-- **[📋 Raw File | 源文件](https://raw.githubusercontent.com/sdzjoy/heating-pipe-calculator/main/heating-pipe-calculator-v0.1.8.html)**
+- **[📋 Raw File | 源文件](https://raw.githubusercontent.com/sdzjoy/heating-pipe-calculator/main/heating-pipe-calculator-v0.2.1.html)**
 
 ### 🚀 Getting Started | 开始使用
 
@@ -54,7 +54,7 @@ A professional hot water heating pipe diameter calculation tool designed for HVA
 
 ## Usage | 使用方法
 
-1. Open `heating-pipe-calculator-v0.1.8.html` directly in your browser | 直接在浏览器中打开 `heating-pipe-calculator-v0.1.8.html` 文件
+1. Open `heating-pipe-calculator-v0.2.1.html` directly in your browser | 直接在浏览器中打开 `heating-pipe-calculator-v0.2.1.html` 文件
 2. Select calculation mode (single pipe/batch/loop calculation) | 选择计算模式（单管/批量/环路计算）
 3. Input relevant parameters (temperature, flow rate, pipe material, etc.) | 输入相关参数（温度、流量、管材等）
 4. Click calculate button to get results | 点击计算按钮获取结果
@@ -69,7 +69,20 @@ A professional hot water heating pipe diameter calculation tool designed for HVA
 
 ## Version History | 版本历史
 
-### v0.1.8 (Latest | 最新版本)
+### v0.2.1 (Latest | 最新版本)
+- **🐛 Critical Bug Fix | 关键错误修复**:
+  - Fixed major flow distribution logic error in loop calculation module | 修复环路计算模块中的重大流量分配逻辑错误
+  - Fixed return pipe flow accumulation using wrong direction (reversed order) | 修复回水管流量累加使用错误方向（反向顺序）的问题
+  - Corrected heat distribution calculation flow accumulation logic | 修正热力外线计算的流量累加逻辑
+- **🔧 Engineering Accuracy | 工程精度提升**:
+  - Supply pipes now correctly show decreasing flow from heat source to end | 供水管现在正确显示从热源到末端的递减流量
+  - Return pipes now correctly show increasing flow from end to heat source | 回水管现在正确显示从末端到热源的递增流量
+  - Flow distribution now follows proper thermal engineering principles | 流量分配现在遵循正确的热工学原理
+- **📚 Documentation | 文档改进**:
+  - Added critical flow calculation logic documentation in CLAUDE.md | 在CLAUDE.md中添加关键流量计算逻辑文档
+  - Documented validation test cases to prevent future regressions | 记录验证测试用例以防止未来回归错误
+
+### v0.1.8
 - **🆕 New Feature | 新功能**:
   - Added one-click clear function for radiator groups in loop calculation mode | 为环路计算散热器组添加一键清空功能
   - Enhanced user operation efficiency for bulk data management | 提升大批量数据的操作效率
