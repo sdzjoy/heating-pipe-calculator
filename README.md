@@ -1,4 +1,4 @@
-# Hot Water Heating Pipe Calculator v0.1.8
+# Hot Water Heating Pipe Calculator v0.2.3
 ## 热水供暖管径计算器
 
 <div align="center">
@@ -22,11 +22,11 @@ A professional hot water heating pipe diameter calculation tool designed for HVA
 
 ### 📥 Download | 下载
 
-**Latest Version v0.2.1 | 最新版本 v0.2.1:**
+**Latest Version v0.2.3 | 最新版本 v0.2.3:**
 
-- **[⬇️ Download v0.2.1](https://github.com/sdzjoy/heating-pipe-calculator/releases/latest/download/heating-pipe-calculator-v0.2.1.html)**
+- **[⬇️ Download v0.2.3](https://github.com/sdzjoy/heating-pipe-calculator/releases/latest/download/heating-pipe-calculator-v0.2.3.html)**
 - **[🔗 View All Releases | 查看所有版本](https://github.com/sdzjoy/heating-pipe-calculator/releases)**
-- **[📋 Raw File | 源文件](https://raw.githubusercontent.com/sdzjoy/heating-pipe-calculator/main/heating-pipe-calculator-v0.2.1.html)**
+- **[📋 Raw File | 源文件](https://raw.githubusercontent.com/sdzjoy/heating-pipe-calculator/main/heating-pipe-calculator-v0.2.3.html)**
 
 ### 🚀 Getting Started | 开始使用
 
@@ -54,7 +54,7 @@ A professional hot water heating pipe diameter calculation tool designed for HVA
 
 ## Usage | 使用方法
 
-1. Open `heating-pipe-calculator-v0.2.1.html` directly in your browser | 直接在浏览器中打开 `heating-pipe-calculator-v0.2.1.html` 文件
+1. Open `heating-pipe-calculator-v0.2.3.html` directly in your browser | 直接在浏览器中打开 `heating-pipe-calculator-v0.2.3.html` 文件
 2. Select calculation mode (single pipe/batch/loop calculation) | 选择计算模式（单管/批量/环路计算）
 3. Input relevant parameters (temperature, flow rate, pipe material, etc.) | 输入相关参数（温度、流量、管材等）
 4. Click calculate button to get results | 点击计算按钮获取结果
@@ -69,7 +69,22 @@ A professional hot water heating pipe diameter calculation tool designed for HVA
 
 ## Version History | 版本历史
 
-### v0.2.1 (Latest | 最新版本)
+### v0.2.3 (Latest | 最新版本)
+- **🎯 UI Enhancement | 界面体验提升**:
+  - Dynamic section descriptions: Parameter input area now displays mode-specific guidance | 动态章节描述：参数输入区域现在根据不同计算模式显示相应说明
+  - Fixed confusing "开始计算" (Start Calculation) title that looked like a button, changed to "参数输入" (Parameter Input) | 修正容易混淆为按钮的"开始计算"标题，改为"参数输入"
+- **📝 Terminology Standardization | 术语标准化**:
+  - Loop calculation mode updated from "房间" (room-centric) to "散热器组" (radiator group-centric) language | 环路计算模式从"房间"改为"散热器组"术语，更准确反映功能特性
+  - Step 2 title: "布置各房间散热器" → "配置散热器组" | 步骤二标题：从"布置各房间散热器"改为"配置散热器组"
+  - Button text: "添加房间" → "添加散热器组" | 按钮文字：从"添加房间"改为"添加散热器组"
+  - Table header: "房间序号" → "序号" | 表格标题：从"房间序号"改为"序号"
+- **📚 Documentation | 文档完善**:
+  - Enhanced CLAUDE.md with latest feature documentation and implementation details | 完善CLAUDE.md文档，添加最新功能说明和实现细节
+  - Added dynamic description switching implementation (`updateSectionDescription()` function) | 添加动态描述切换实现（`updateSectionDescription()`函数）
+- **🗂️ Project Maintenance | 项目维护**:
+  - Cleaned up legacy version files to maintain project structure | 清理旧版本文件，保持项目结构整洁
+
+### v0.2.1
 - **🐛 Critical Bug Fix | 关键错误修复**:
   - Fixed major flow distribution logic error in loop calculation module | 修复环路计算模块中的重大流量分配逻辑错误
   - Fixed return pipe flow accumulation using wrong direction (reversed order) | 修复回水管流量累加使用错误方向（反向顺序）的问题
