@@ -4053,7 +4053,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                         <div class="mobile-radiator-types" style="display: none;">
                             <div id="mobile-radiator-types-container"></div>
                         </div>
-                        <button id="add-radiator-type-btn" class="secondary" style="width:auto; padding: 8px 15px; font-size: 0.9rem;"><i class="ri-add-line"></i> <span id="add-type-btn-text">添加散热器型号</span></button>
+                        <div class="radiator-type-actions">
+                            <div class="add-rows-control">
+                                <input type="number" id="radiator-type-num-to-add" value="1" min="1" max="20" title="要添加的数量">
+                                <button id="add-radiator-type-btn" class="secondary"><i class="ri-add-line"></i> <span id="add-type-btn-text">添加散热器型号</span></button>
+                            </div>
+                        </div>
                         <div class="example-hint" id="step1-example" style="margin-top: 10px; padding: 8px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.85rem; color: #475569;">
                             <!-- 内容将通过JavaScript动态更新 -->
                         </div>
@@ -4081,9 +4086,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                         <div class="mobile-radiator-groups" style="display: none;">
                             <div id="mobile-radiator-groups-container"></div>
                         </div>
-                        <div style="display: flex; gap: 10px; align-items: center;">
-                            <button id="add-radiator-group-btn" class="secondary" style="width:auto; padding: 8px 15px; font-size: 0.9rem;"><i class="ri-add-line"></i> <span id="add-group-btn-text">添加散热器组</span></button>
-                            <button id="clear-radiator-groups-btn" class="secondary" style="width:auto; padding: 8px 15px; font-size: 0.9rem; background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); color: white; border-color: #dc2626;"><i class="ri-delete-bin-line"></i> 一键清空</button>
+                        <div class="radiator-group-actions">
+                            <div class="add-rows-control">
+                                <input type="number" id="radiator-group-num-to-add" value="1" min="1" max="100" title="要添加的数量">
+                                <button id="add-radiator-group-btn" class="secondary"><i class="ri-add-line"></i> <span id="add-group-btn-text">添加散热器组</span></button>
+                                <button id="clear-radiator-groups-btn" class="secondary danger-btn"><i class="ri-delete-bin-line"></i> 一键清空</button>
+                            </div>
                         </div>
                         <div class="example-hint" id="step2-example" style="margin-top: 10px; padding: 8px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.85rem; color: #475569;">
                             <!-- 内容将通过JavaScript动态更新 -->
@@ -4502,9 +4510,11 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             每个散热器组有不同的热负荷和数量
             */
             addRadiatorTypeBtn: document.getElementById('add-radiator-type-btn'),       // "添加散热器类型"按钮
+            radiatorTypeNumToAddInput: document.getElementById('radiator-type-num-to-add'), // "要添加的散热器类型数量"输入框
             radiatorTypesTableBody: document.querySelector('#radiator-types-table tbody'), // 散热器类型表格
             addRadiatorGroupBtn: document.getElementById('add-radiator-group-btn'),     // "添加散热器组"按钮  
             clearRadiatorGroupsBtn: document.getElementById('clear-radiator-groups-btn'), // "一键清空散热器组"按钮
+            radiatorGroupNumToAddInput: document.getElementById('radiator-group-num-to-add'), // "要添加的散热器组数量"输入框
             radiatorGroupsTableBody: document.querySelector('#radiator-groups-table tbody'), // 散热器组表格
             
             // === 空调计算模式专用元素 ===
@@ -5095,8 +5105,18 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         });
 
         // Loop Mode Listeners
-        dom.addRadiatorTypeBtn.addEventListener('click', () => addRadiatorTypeRow());
-        dom.addRadiatorGroupBtn.addEventListener('click', addRadiatorGroupRow);
+        dom.addRadiatorTypeBtn.addEventListener('click', () => {
+            const numToAdd = parseInt(dom.radiatorTypeNumToAddInput.value, 10) || 1;
+            for (let i = 0; i < numToAdd; i++) {
+                addRadiatorTypeRowWithInheritance();
+            }
+        });
+        dom.addRadiatorGroupBtn.addEventListener('click', () => {
+            const numToAdd = parseInt(dom.radiatorGroupNumToAddInput.value, 10) || 1;
+            for (let i = 0; i < numToAdd; i++) {
+                addRadiatorGroupRowWithInheritance();
+            }
+        });
         dom.clearRadiatorGroupsBtn.addEventListener('click', clearAllRadiatorGroups);
         dom.radiatorGroupsTableBody.addEventListener('paste', (e) => handlePaste(e));
 
@@ -6829,6 +6849,55 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             updateMobileRadiatorTypes();
         }
         
+        /**
+         * 添加散热器类型行 - 带数据继承功能
+         * 新添加的行会自动继承前一行的数据
+         */
+        function addRadiatorTypeRowWithInheritance() {
+            // 获取现有行数
+            const existingRows = dom.radiatorTypesTableBody.rows;
+            
+            // 确定继承数据
+            let inheritedName = '';
+            let inheritedHeatOutput = '';
+            
+            if (existingRows.length > 0) {
+                const lastRow = existingRows[existingRows.length - 1];
+                const lastRowHeat = lastRow.querySelector('.radiator-type-heat').value;
+                inheritedName = indexToLetter(existingRows.length); // 新的字母序列
+                inheritedHeatOutput = lastRowHeat !== undefined ? lastRowHeat : ''; // 精确继承散热量，包括"0"
+            } else {
+                // 如果没有现有行，使用默认值
+                inheritedName = 'A';
+                const systemType = dom.systemTypeGlobal.value;
+                inheritedHeatOutput = systemType === 'heating' ? '180' : '3.5';
+            }
+            
+            const newRow = dom.radiatorTypesTableBody.insertRow();
+            
+            // 根据系统类型动态生成占位符
+            const systemType = dom.systemTypeGlobal.value;
+            const isHeating = systemType === 'heating';
+            const placeholder = isHeating ? '散热量 (W/片)' : '制冷量 (kW)';
+            
+            newRow.innerHTML = `
+                <td><input type="text" class="radiator-type-name" value="${inheritedName}"></td>
+                <td><input type="number" class="radiator-type-heat" placeholder="${placeholder}" value="${inheritedHeatOutput}"></td>
+                <td class="action-cell">
+                    <button class="delete-row-btn" title="删除此类型" aria-label="删除此类型"><i class="ri-delete-bin-line"></i></button>
+                </td>
+            `;
+            
+            const deleteBtn = newRow.querySelector('.delete-row-btn');
+            deleteBtn.addEventListener('click', () => {
+                newRow.remove();
+                updateMobileRadiatorTypes();
+            });
+            
+            // 同时更新移动端卡片
+            updateMobileRadiatorTypes();
+        }
+        
         function addRadiatorGroupRow() {
             const systemType = dom.systemTypeGlobal.value;
             const isHeating = systemType === 'heating';
@@ -6866,6 +6935,85 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                     </td>
                 `;
             }
+            newRow.querySelector('.delete-row-btn').addEventListener('click', () => {
+                newRow.remove();
+                updateRadiatorGroupNumbers();
+                updateMobileRadiatorGroups();
+            });
+            
+            newRow.querySelector('.insert-row-btn').addEventListener('click', () => {
+                insertRadiatorGroupRow(newRow);
+            });
+            
+            updateRadiatorGroupNumbers();
+            updateMobileRadiatorGroups();
+            return newRow;
+        }
+        
+        /**
+         * 添加散热器组行 - 带数据继承功能
+         * 新添加的行会自动继承前一行的数据
+         */
+        function addRadiatorGroupRowWithInheritance() {
+            const systemType = dom.systemTypeGlobal.value;
+            const isHeating = systemType === 'heating';
+            
+            // 获取现有行数
+            const existingRows = dom.radiatorGroupsTableBody.rows;
+            
+            // 确定继承数据：优先从最后一行继承，否则使用默认值
+            let inheritedType = '';
+            let inheritedPieces = '';
+            let inheritedLoad = '';
+            
+            if (existingRows.length > 0) {
+                const lastRow = existingRows[existingRows.length - 1];
+                const typeValue = lastRow.querySelector('.radiator-group-type').value;
+                const piecesValue = lastRow.querySelector('.radiator-group-pieces').value;
+                const loadValue = lastRow.querySelector('.radiator-group-load').value;
+                
+                // 精确继承最后一行的数据，包括"0"值
+                inheritedType = typeValue !== undefined ? typeValue : '';
+                inheritedPieces = piecesValue !== undefined ? piecesValue : '';
+                inheritedLoad = loadValue !== undefined ? loadValue : '';
+            } else {
+                // 如果没有现有行，使用默认值
+                inheritedType = dom.radiatorTypesTableBody.rows.length > 0 
+                    ? dom.radiatorTypesTableBody.rows[0].querySelector('.radiator-type-name').value 
+                    : '';
+                inheritedPieces = '10';
+                inheritedLoad = '';
+            }
+            
+            const newRow = dom.radiatorGroupsTableBody.insertRow();
+            
+            if (isHeating) {
+                // 供暖模式：散热器型号 + 片数
+                const typePlaceholder = inheritedType ? `选择散热器型号 (如${inheritedType})` : '请先在步骤一中定义散热器型号';
+                newRow.innerHTML = `
+                    <td class="row-number"></td>
+                    <td><input type="text" class="radiator-group-type" placeholder="${typePlaceholder}" value="${inheritedType}"></td>
+                    <td><input type="number" class="radiator-group-pieces" placeholder="片数" value="${inheritedPieces}" min="1" step="1"></td>
+                    <td style="display: none;"><input type="number" class="radiator-group-load" value="0" style="display: none;"></td>
+                    <td class="action-cell">
+                        <button class="insert-row-btn" title="在此行后插入" aria-label="在此行后插入"><i class="ri-add-line"></i></button>
+                        <button class="delete-row-btn" title="删除此组" aria-label="删除此组"><i class="ri-delete-bin-line"></i></button>
+                    </td>
+                `;
+            } else {
+                // 空调模式：设备名称 + 制冷负荷
+                newRow.innerHTML = `
+                    <td class="row-number"></td>
+                    <td><input type="text" class="radiator-group-type" placeholder="输入设备名称 (如办公室风盘)" value="${inheritedType}"></td>
+                    <td style="display: none;"><input type="number" class="radiator-group-pieces" value="0" style="display: none;"></td>
+                    <td><input type="number" class="radiator-group-load" placeholder="输入制冷负荷 (kW)" value="${inheritedLoad}" min="0" step="0.1"></td>
+                    <td class="action-cell">
+                        <button class="insert-row-btn" title="在此行后插入" aria-label="在此行后插入"><i class="ri-add-line"></i></button>
+                        <button class="delete-row-btn" title="删除此组" aria-label="删除此组"><i class="ri-delete-bin-line"></i></button>
+                    </td>
+                `;
+            }
+            
             newRow.querySelector('.delete-row-btn').addEventListener('click', () => {
                 newRow.remove();
                 updateRadiatorGroupNumbers();
@@ -8198,6 +8346,80 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 const heatInput = row.querySelector('.radiator-type-heat');
                 if (heatInput) {
                     heatInput.placeholder = isHeating ? '散热量 (W/片)' : '制冷量 (kW)';
+                }
+            });
+            
+            // 更新现有散热器组行的列显示状态和结构（关键修复）
+            const existingRadiatorGroupRows = dom.radiatorGroupsTableBody.querySelectorAll('tr');
+            existingRadiatorGroupRows.forEach(row => {
+                // 获取或创建第3、4列单元格（片数和制冷负荷列）
+                const cells = row.cells;
+                if (cells.length < 4) return; // 确保行有足够的列数
+                
+                let piecesCell = cells[2]; // 第3列：片数
+                let loadCell = cells[3];   // 第4列：制冷负荷
+                
+                // 检查并修复片数输入框
+                let piecesInput = row.querySelector('.radiator-group-pieces');
+                if (!piecesInput) {
+                    piecesInput = document.createElement('input');
+                    piecesInput.type = 'number';
+                    piecesInput.className = 'radiator-group-pieces';
+                    piecesInput.placeholder = '片数';
+                    piecesInput.value = '10';
+                    piecesInput.min = '1';
+                    piecesInput.step = '1';
+                    piecesCell.innerHTML = '';
+                    piecesCell.appendChild(piecesInput);
+                }
+                
+                // 检查并修复制冷负荷输入框
+                let loadInput = row.querySelector('.radiator-group-load');
+                if (!loadInput) {
+                    loadInput = document.createElement('input');
+                    loadInput.type = 'number';
+                    loadInput.className = 'radiator-group-load';
+                    loadInput.placeholder = '输入制冷负荷 (kW)';
+                    loadInput.value = '';
+                    loadInput.min = '0';
+                    loadInput.step = '0.1';
+                    loadCell.innerHTML = '';
+                    loadCell.appendChild(loadInput);
+                }
+                
+                // 根据系统类型设置列的显示状态
+                if (isHeating) {
+                    // 供暖模式：显示片数列，隐藏负荷列
+                    piecesCell.style.display = '';
+                    loadCell.style.display = 'none';
+                    
+                    // 数据同步：从制冷负荷转换为片数（如果有意义的负荷数据）
+                    if (loadInput && piecesInput && loadInput.value && loadInput.value !== '0' && !piecesInput.value) {
+                        const loadKw = parseFloat(loadInput.value);
+                        if (!isNaN(loadKw) && loadKw > 0) {
+                            const estimatedPieces = Math.round(loadKw / 0.18);
+                            piecesInput.value = estimatedPieces.toString();
+                        }
+                    }
+                } else {
+                    // 空调模式：隐藏片数列，显示负荷列
+                    piecesCell.style.display = 'none';
+                    loadCell.style.display = '';
+                    
+                    // 确保制冷负荷输入框有正确的属性和可见性
+                    loadInput.placeholder = '输入制冷负荷 (kW)';
+                    loadInput.min = '0';
+                    loadInput.step = '0.1';
+                    loadInput.style.display = ''; // 明确移除隐藏样式
+                    
+                    // 数据同步：从片数转换为制冷负荷（如果有意义的片数数据）
+                    if (piecesInput && loadInput && piecesInput.value && piecesInput.value !== '0' && !loadInput.value) {
+                        const pieces = parseFloat(piecesInput.value);
+                        if (!isNaN(pieces) && pieces > 0) {
+                            const estimatedLoad = (pieces * 0.18).toFixed(2);
+                            loadInput.value = estimatedLoad;
+                        }
+                    }
                 }
             });
             

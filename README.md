@@ -22,11 +22,11 @@ A comprehensive pipe diameter calculation tool for HVAC engineers, supporting **
 
 ### 📥 Download | 下载
 
-**Latest Version v0.2.5 | 最新版本 v0.2.5:**
+**Latest Version v0.2.6 | 最新版本 v0.2.6:**
 
-- **[⬇️ Download v0.2.5](https://github.com/sdzjoy/heating-pipe-calculator/releases/latest/download/pipe-calculator-v0.2.5.html)**
+- **[⬇️ Download v0.2.6](https://github.com/sdzjoy/heating-pipe-calculator/releases/latest/download/pipe-calculator-v0.2.6.html)**
 - **[🔗 View All Releases | 查看所有版本](https://github.com/sdzjoy/heating-pipe-calculator/releases)**
-- **[📋 Raw File | 源文件](https://raw.githubusercontent.com/sdzjoy/heating-pipe-calculator/main/pipe-calculator-v0.2.5.html)**
+- **[📋 Raw File | 源文件](https://raw.githubusercontent.com/sdzjoy/heating-pipe-calculator/main/pipe-calculator-v0.2.6.html)**
 
 ### 🚀 Getting Started | 开始使用
 
@@ -81,7 +81,16 @@ A comprehensive pipe diameter calculation tool for HVAC engineers, supporting **
 
 ## Version History | 版本历史
 
-### v0.2.5 (Latest | 最新版本)
+### v0.2.6 (Latest | 最新版本)
+- **🔧 Critical Bug Fix | 关键错误修复**:
+  - Fixed missing cooling load input field in chilled water and cooling water loop calculation | 修复冷冻水和冷却水环路计算中制冷负荷输入框缺失问题
+  - Enhanced system type switching logic to properly handle input field visibility | 增强系统类型切换逻辑，正确处理输入框显示问题
+  - Added explicit style clearing in updateLoopCalculationInterface() function | 在updateLoopCalculationInterface()函数中添加明确的样式清除
+- **🎨 User Experience | 用户体验**:
+  - Users can now properly input cooling loads in HVAC loop calculations | 用户现在可以在空调环路计算中正常输入制冷负荷
+  - All three system types (heating, chilled water, cooling water) now work correctly in loop mode | 所有三种系统类型（供暖、冷冻水、冷却水）在环路模式下现在都能正常工作
+
+### v0.2.5
 - **🔧 Bug Fix | 错误修复**:
   - Fixed missing system type switch button icons | 修复系统类型切换按钮图标缺失问题
   - Added `ri-temp-hot-line` (heating system 🔥) and `ri-temp-cold-line` (chilled water ❄️) icon definitions | 添加`ri-temp-hot-line`(供暖系统🔥)和`ri-temp-cold-line`(冷冻水❄️)图标定义
