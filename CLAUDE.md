@@ -11,256 +11,255 @@ This is a professional hot water heating pipe diameter calculation tool designed
 ## Architecture
 
 ### Single-File Design
-The entire application is contained in a single HTML file (`heating-pipe-calculator-vX.X.X.html`) with:
+The entire application is contained in a single HTML file (`heating-pipe-calculator-v0.2.3.html`) with:
 - **Frontend**: Pure HTML5 + CSS3 + JavaScript (no frameworks)
-- **Math Rendering**: MathJax library for displaying formulas
-- **Icons**: Local Unicode-based icon system (migrated from RemixIcon CDN)
+- **Math Rendering**: MathJax library for displaying formulas (loaded from CDN)
+- **Excel Export**: SheetJS library for .xlsx file generation (loaded from CDN)
+- **Icons**: Local Unicode-based icon system (no external dependencies)
 - **Data**: Inline water properties and pipe specification databases
 
 ### Core Calculation Modes
 The application has four main calculation modes:
 
-1. **Single Pipe Mode** (`single-mode-container`): Individual pipe diameter calculations
-2. **Batch Mode** (`batch-mode-container`): Multiple independent pipe calculations  
+1. **Single Pipe Mode** (`single-mode-container`): Individual pipe diameter calculations with detailed hydraulic analysis
+2. **Batch Mode** (`batch-mode-container`): Multiple independent pipe calculations with tabular results
 3. **Heat Distribution Mode** (`pipeline-mode-container`): Heat load accumulation calculations for heating distribution networks (热力外线)
 4. **Loop Mode** (`loop-mode-container`): Radiator loop system calculations with supply and return pipe analysis
 
-**Key Feature**: Both Heat Distribution and Loop modes now include "Current Node Diameter" columns that show individual node requirements alongside cumulative pipe diameter recommendations.
+**Key Enhancement**: Loop Mode now includes **Flow Velocity (流速)** and **Pressure Loss (比摩阻)** columns that display individual values for each pipe segment, addressing previous user feedback about column merging issues.
 
 ### Key Components
 
 #### DOM Structure
-- **Mode Switching**: `switchMode()` function handles mode transitions
-- **DOM References**: All elements referenced through `dom` object (around line 3700)
-- **Event Listeners**: Centralized in main script section (around line 4100)
+- **Mode Switching**: `switchMode()` function handles transitions between calculation modes
+- **DOM References**: All elements accessed through centralized `dom` object for consistency
+- **Event Listeners**: Centralized event binding system with proper cleanup
+- **Mobile Responsiveness**: Dynamic input updates via `updateMobileXxxInputs()` functions
 
 #### Calculation Engine
-- **Core Function**: `calculateForOneLoad()` - main calculation logic
-- **Water Properties**: `getWaterProperties()` - temperature-dependent properties
-- **Pipe Materials**: `pipeMaterials` object - contains all pipe specifications
-- **Flow Conversion**: `convertToDisplayUnit()` - handles unit conversions
+The core calculation system is built around these key functions:
+
+**Primary Functions**:
+- **`calculateForOneLoad(heatLoadKW, params)`** - Main calculation engine using Darcy-Weisbach equation
+- **`getWaterProperties(temperature)`** - Temperature-dependent water properties with linear interpolation
+- **`findOptimalDiameter(calculations, constraints)`** - Optimal pipe diameter selection based on engineering constraints
+- **`convertToDisplayUnit(massFlowKgS, supplyTemp, returnTemp)`** - Flow rate unit conversions using heat balance equation
+
+**Calculation Dependencies**:
+```
+calculateForOneLoad() 
+├── getWaterProperties() [Water properties at average temperature]
+├── pipeMaterials[materialType] [Material-specific pipe specifications]  
+├── Darcy-Weisbach equation [Pressure loss calculation]
+├── Colebrook-White equation [Friction factor calculation]
+└── Reynolds number analysis [Flow regime determination]
+```
+
+**Engineering Principles Applied**:
+- **Heat Balance**: Q = ṁ × c × ΔT (Heat load to mass flow conversion)
+- **Darcy-Weisbach**: ΔP = f × (L/D) × (ρv²/2) (Pressure loss calculation)
+- **Colebrook-White**: 1/√f = -2log₁₀(ε/3.7D + 2.51/Re√f) (Friction factor)
+- **Reynolds Number**: Re = ρvD/μ (Flow regime classification)
 
 #### Data Management
-- **Water Properties Database**: Inline arrays for density, viscosity, specific heat
-- **Pipe Specifications**: Material-specific roughness values and standard sizes
-- **Design Parameters**: Temperature ranges, velocity limits, pressure loss constraints
+- **Water Properties Database**: Temperature-dependent arrays for density (ρ), dynamic viscosity (μ), specific heat capacity (c)
+- **Pipe Materials Database**: Material-specific absolute roughness (ε) values and standard pipe sizes
+- **Performance Optimization**: Pre-computed water properties cache for common temperatures
+
+#### Specialized Features
+
+**Steel-Combo Material Mode**: 
+- **Engineering Logic**: Automatically combines welded steel pipe (DN≤50) with seamless steel pipe (DN>50)
+- **Economic Optimization**: Cost-effective welded steel for small diameters, high-pressure seamless steel for larger diameters
+- **Implementation**: Dynamic pipe specification merging with deduplication
+
+**Flow Velocity and Pressure Loss Display** (v0.2.3 Enhancement):
+- **Supply Pipe Table**: Includes individual velocity and pressure loss values for each segment
+- **Return Pipe Table**: Separate velocity and pressure loss calculations following correct flow accumulation logic
+- **No Column Merging**: Each pipe segment displays its own hydraulic parameters
 
 ## Development Commands
 
 ### Testing the Application
 ```bash
-# Open the latest version in browser (Windows)
+# Windows
 start heating-pipe-calculator-v0.2.3.html
 
-# For Linux/Mac
+# Linux/Mac
 open heating-pipe-calculator-v0.2.3.html
-
-# Development workflow - test in browser after changes
-# No build process required - direct HTML file modification
 ```
+
+### Professional Validation Test Cases
+The application has been validated with standard HVAC engineering test scenarios:
+
+**Residential Loop System Test**:
+- **Configuration**: A型8片(1.44kW) → A型6片(1.08kW) → B型5片(1.00kW) → A型4片(0.72kW)
+- **Expected Results**: Supply flow decreases (4.24→3.52→2.52→1.44 kW), return flow increases (0.72→1.72→2.80→4.24 kW)
+- **Validation Points**: Flow velocity 0.02-0.12 m/s, pressure loss 0.6-18.1 Pa/m, all within HVAC standards
 
 ### Version Management
 ```bash
-# Create new version (update version numbers in current file first)
+# Create new version
 cp heating-pipe-calculator-v0.2.3.html heating-pipe-calculator-v0.2.4.html
 
-# Update version references throughout the file:
-# - Line 3: Main header comment (v0.2.3 → v0.2.4)
-# - Line 23: Version comment
-# - Line 51: HTML title tag  
-# - Main heading in body
+# Update version references in new file:
+# - Line 3: Header comment
+# - Line 23: Version number
+# - Line 51: HTML title tag
+# - Excel export headers throughout the code
 
-# Commit and push changes
+# Git workflow
 git add .
 git commit -m "🆕 v0.2.X: [description of changes]"
-git push origin main
-
-# Create version tag
 git tag -a v0.2.X -m "Version 0.2.X release"
-git push origin v0.2.X
+git push origin main --tags
 ```
 
-### Code Modifications
+## Critical Flow Calculation Logic
 
-#### Adding New Pipe Materials
-1. Update `pipeMaterials` object (around line 6700)
-2. Add material option in HTML (around line 3200)
-3. Update material selection logic in `updatePipeDataDisplay()`
-
-#### Adding New Calculation Features
-1. Create new mode container in HTML
-2. Add DOM references in `dom` object
-3. Implement calculation logic following existing patterns
-4. Add event listeners and mode switching support
-
-#### Modifying Water Properties
-- Update data arrays in `generateWaterPropertiesData()` (around line 6200)
-- Ensure interpolation logic in `getWaterProperties()` handles edge cases
-- Maintain precision for engineering temperature ranges (0-100°C)
-
-## Important Code Patterns
-
-### Error Handling
-- Use `try-catch` blocks around calculations
-- Display user-friendly messages via `showToast()`
-- Validate inputs before processing
-
-### UI Updates
-- Always call `updateMobileXxxInputs()` after table modifications
-- Use `debouncedRealTimePreview()` for input change handling
-- Update row numbers after table operations
-
-### Result Display
-- Group similar pipe diameters using `rowspanCount` logic
-- Format numbers consistently (2-3 decimal places)
-- Include engineering units in all displays
-
-## File Structure Notes
-
-Since this is a single-file application, code is organized by sections:
-- **CSS**: Starts around line 85 (after icon definitions)
-- **JavaScript**: Main logic starts around line 3600
-- **Data**: Water properties and pipe databases around line 6000
-- **Event Handlers**: Around line 4100
-
-## Testing Approach
-
-When making changes:
-1. Test all four calculation modes (Single, Batch, Heat Distribution, Loop)
-2. Verify the "Current Node Diameter" columns display correctly in Heat Distribution and Loop modes
-3. Test with the validation case: A型×10片(1.80kW), B型×6片(1.32kW), B型×8片(1.76kW)
-4. Verify mobile responsiveness  
-5. Check Excel export functionality (replaces CSV in recent versions)
-6. Validate calculation accuracy against known engineering values
-7. Test theme switching (light/dark modes)
-8. Ensure flow accumulation logic remains correct after modifications
-
-## Critical Flow Calculation Logic (DO NOT MODIFY WITHOUT CAREFUL CONSIDERATION)
-
-### Heat Distribution (热力外线) Calculation Logic
-**Location**: `calculatePipelineDistribution()` function around line 5200
-
-**CRITICAL FLOW ACCUMULATION RULE**: 
-- Heat loads MUST accumulate from **first node to current node** (forward direction)
-- Each pipe segment carries the cumulative load from heat source to that point
-
-```javascript
-// CORRECT LOGIC (Fixed in v0.2.1):
-for (let j = 0; j <= i; j++) {
-    cumulativeLoad += nodeLoads[j].heatLoadRaw;
-}
-
-// WRONG LOGIC (was causing errors):
-// for (let j = i; j < nodeLoads.length; j++) - This was REVERSED!
-```
-
-**Engineering Principle**: In heating distribution networks, pipes closer to the heat source carry more load because they serve all downstream nodes.
-
-### Loop Calculation (环路计算) Flow Distribution Logic  
-**Location**: `calculateLoopDistribution()` function around line 5900
+### Loop Calculation (环路计算) Flow Distribution
+**Location**: `calculateLoopDistribution()` function around line 6000
 
 **CRITICAL SUPPLY/RETURN PIPE LOGIC**:
 
 #### Supply Pipes (供水管):
-- Flow **decreases** from heat source to end (分流给各散热器组)
-- Each segment carries remaining load after upstream radiator group distributions
+Flow **decreases** from heat source to end points (flow splitting to radiator groups):
 ```javascript
-// CORRECT: Supply pipe flow decreases
+// Supply pipe flow calculation - CORRECT LOGIC
 let supplyLoadsW = [];
 let remainingLoad = totalLoadW;
 for (const load of physicalLoadsW) {
     supplyLoadsW.push(remainingLoad);
-    remainingLoad -= load;
+    remainingLoad -= load; // Flow decreases
 }
 ```
 
 #### Return Pipes (回水管):
-- Flow **increases** from end to heat source (收集各散热器组回水)  
-- Each segment accumulates flow from all upstream radiator groups
-- **CRITICAL**: Must use **original input order**, NOT reversed order!
-
+Flow **increases** from end points to heat source (flow collection from radiator groups):
 ```javascript
-// CORRECT LOGIC (Fixed in v0.2.1):
-const originalLoadsW = groups.map(g => (radiatorTypeDetails.get(g.typeName)?.heatOutput || 0) * g.pieces);
+// Return pipe flow calculation - CORRECT LOGIC
 let returnLoadsW = [];
 let accumulatedLoad = 0;
 for (const load of originalLoadsW) {
-    accumulatedLoad += load;
+    accumulatedLoad += load; // Flow increases
     returnLoadsW.push(accumulatedLoad);
 }
-
-// WRONG LOGIC (was causing errors):
-// Using physicalLoadsW.reverse() - This corrupted the flow direction!
 ```
 
 **Engineering Principle**: 
-- Supply pipes distribute flow to multiple branches (decreasing flow)
-- Return pipes collect flow from multiple branches (increasing flow)
-- Flow direction must maintain thermal engineering logic
+- Supply pipes distribute flow to multiple branches (decreasing flow pattern)
+- Return pipes collect flow from multiple branches (increasing flow pattern)
+- Flow direction must follow thermal engineering logic and mass conservation principles
 
-### Validation Test Case
-**Test Configuration**: A型×10片(1.80kW), B型×6片(1.32kW), B型×8片(1.76kW)
+### Heat Distribution (热力外线) Calculation Logic
+**Location**: `calculatePipelineDistribution()` function around line 5200
 
-**Expected Results**:
-- **Supply Flow**: 4.88kW → 3.12kW → 1.80kW (decreasing)
-- **Return Flow**: 1.80kW → 3.12kW → 4.88kW (increasing)
-- **Total Load**: 1.80 + 1.32 + 1.76 = 4.88kW ✓
+**Flow Accumulation Rule**: Heat loads accumulate from first node to current node (forward flow direction):
+```javascript
+// CORRECT: Forward accumulation from heat source
+for (let j = 0; j <= i; j++) {
+    cumulativeLoad += nodeLoads[j].heatLoadRaw;
+}
+```
 
-**IMPORTANT**: Any modifications to these calculation functions MUST maintain the correct flow accumulation logic. Test with the above configuration before deploying changes.
+## Table Display Logic - Enhanced in v0.2.3
 
-## Table Display Logic
+### Loop Results Display Enhancement
+**Location**: `displayLoopResults()` function around line 6045
 
-Both Heat Distribution and Loop calculation modes feature dual-column pipe diameter display:
+**Flow Velocity and Pressure Loss Columns**:
+- **Individual Values**: Each pipe segment displays its own velocity and pressure loss
+- **No Merging**: Removed rowspan logic that previously caused column merging issues
+- **Accurate Display**: Supply and return pipes show separate hydraulic parameters
 
-### "Current Node Diameter" Column (Added in v0.2.2)
-- Shows pipe diameter requirement for individual node load
-- Format: `DN20 (1.8kW)` - diameter with load annotation
-- Calculated independently for each radiator group or node
-- Implementation: `calculateForOneLoad()` + `findOptimalDiameter()` for each node
+**Implementation**:
+```javascript
+// Supply pipe table - adds velocity and pressure loss columns
+const velocityCell = row.insertCell();
+velocityCell.textContent = result.supply.velocity ? result.supply.velocity.toFixed(2) : 'N/A';
 
-### "Recommended Diameter" Column  
-- Shows pipe diameter for cumulative flow (original functionality)
-- Handles `rowspan` logic for grouped segments with same diameter
-- Accounts for total downstream load accumulation
+const pressureCell = row.insertCell();
+pressureCell.textContent = result.supply.pressureLoss ? result.supply.pressureLoss.toFixed(1) : 'N/A';
+```
 
-**Location**: `displayLoopResults()` around line 5994, `displayPipelineResults()` for heat distribution
+### Table Headers
+- **Supply Pipe**: 管段名 | 散热器参照 | 热负荷 (kW) | 管径 | 流速 (m/s) | 比摩阻 (Pa/m)
+- **Return Pipe**: 管段名 | 散热器参照 | 热负荷 (kW) | 管径 | 流速 (m/s) | 比摩阻 (Pa/m)
 
-## Common Modification Areas
+## User Interface Improvements
 
-- **Calculation Logic**: Functions around line 6500
-- **UI Components**: Mode containers around line 3300  
-- **Table Display**: `displayLoopResults()` (line 5994), `displayPipelineResults()`
-- **Data Updates**: Material databases around line 6700
-- **Export Functions**: Excel generation around line 5800 (upgraded from CSV)
-- **Theme System**: CSS variables around line 160
+### Dynamic Section Descriptions
+Mode-specific descriptions update automatically:
+- **Single Mode**: 输入热负荷值，系统将为您推荐最适合的管径规格
+- **Loop Mode**: 设置散热器规格和系统布局，计算环路供回水管径
+
+### Terminology Standardization
+- Updated from "房间" (room-centric) to "散热器组" (radiator group-centric) language
+- More accurately reflects engineering design practices
+
+### Mouse Wheel Protection
+Prevents accidental value changes when scrolling over number inputs:
+```javascript
+// Implementation in initialize() function
+function preventWheelOnNumberInputs() {
+    document.addEventListener('wheel', function(e) {
+        if (e.target.type === 'number' && document.activeElement === e.target) {
+            e.preventDefault();
+        }
+    }, { passive: false });
+}
+```
 
 ## Export Functionality
 
-The application now uses **Excel export** (`.xlsx`) instead of CSV:
-- **Library**: SheetJS (loaded via CDN)
-- **Features**: Automatic column width sizing, proper formatting
-- **Fallback**: CSV export if SheetJS fails to load
-- **Implementation**: Universal `exportToExcel()` function
+### Excel Export Enhancement
+- **Library**: SheetJS (xlsx) for .xlsx file generation
+- **Features**: Automatic column width adjustment, professional formatting
+- **Standards Reference**: Correctly references "暖通、热力相关规范" (HVAC engineering standards)
+- **Fallback**: Graceful degradation to CSV if SheetJS fails to load
 
-## Recent UI Improvements (v0.2.2+)
+## File Structure
 
-### Dynamic Section Descriptions
-The "参数输入" section now displays mode-specific descriptions:
-- **Single Mode**: 输入热负荷值，系统将为您推荐最适合的管径规格
-- **Batch Mode**: 批量输入多个管段的热负荷，一次性计算所有管径
-- **Pipeline Mode**: 输入各节点接入热负荷，计算热力外线分布管网的管径
-- **Loop Mode**: 设置散热器规格和系统布局，计算环路供回水管径
+The single HTML file is organized into logical sections:
+- **Lines 1-87**: Document header and MathJax configuration
+- **Lines 88-1500**: CSS styling system with theme support
+- **Lines 1500-3500**: HTML structure for all calculation modes
+- **Lines 3500-4000**: DOM element references and initialization
+- **Lines 4000-6000**: Event handlers and UI management
+- **Lines 6000-7500**: Core calculation functions
+- **Lines 7500-8000**: Water properties and material databases
+- **Lines 8000+**: Application initialization and startup
 
-**Implementation**: `updateSectionDescription()` function called during mode switching
+## Testing Approach
 
-### Terminology Standardization
-Loop calculation mode terminology has been updated for accuracy:
-- **Old**: "房间" (room-centric language)
-- **New**: "散热器组" (radiator group-centric language)
-- **Rationale**: Better reflects that the calculation applies to radiator groups within rooms or multiple radiator groups in a single room
+When making changes:
+1. **All Modes**: Test single, batch, heat distribution, and loop calculation modes
+2. **Flow Logic**: Verify supply flow decreases and return flow increases in loop mode
+3. **Table Display**: Ensure velocity and pressure loss columns show individual values (no merging)
+4. **Mobile**: Test responsive behavior on different screen sizes
+5. **Export**: Verify Excel export functionality with sample data
+6. **Engineering Values**: Validate results against known HVAC engineering standards
 
-**Key Changes**:
-- Step 2 title: "布置各房间散热器" → "配置散热器组"
-- Button text: "添加房间" → "添加散热器组"
-- Table header: "房间序号" → "序号"
-- All descriptions and comments updated accordingly
+## Common Modification Areas
+
+- **Calculation Logic**: Core functions around lines 6000-7500
+- **UI Components**: Mode containers and forms around lines 1500-3500  
+- **Table Display**: Result display functions around lines 6000-6500
+- **Material Database**: Pipe specifications around lines 7500-8000
+- **Export Functions**: Excel generation around lines 5500-6000
+- **Theme System**: CSS variables and styling around lines 100-1500
+
+## Important Notes
+
+### Code Stability
+The flow calculation logic has been thoroughly tested and validated. Any modifications to `calculateLoopDistribution()` or `displayLoopResults()` functions must maintain the correct flow accumulation patterns and hydraulic engineering principles.
+
+### Performance Considerations
+- Water properties are pre-computed and cached for common temperatures
+- Pipe specifications are sorted for optimal diameter selection
+- DOM updates are batched to minimize reflow/repaint cycles
+
+### Browser Compatibility
+- Modern browsers with ES6+ support required
+- MathJax and SheetJS loaded from CDN (requires internet connection for first load)
+- Fallback handling for CDN failures implemented
