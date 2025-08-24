@@ -1,5 +1,5 @@
-# Hot Water Heating Pipe Calculator v0.2.3
-## 热水供暖管径计算器
+# HVAC Pipe Calculator v0.2.5 | 暖通空调管径计算器
+## Professional Pipe Diameter Calculation Tool for HVAC Systems
 
 <div align="center">
 
@@ -14,19 +14,19 @@
 
 ## About | 项目简介
 
-A professional hot water heating pipe diameter calculation tool designed for HVAC engineers. Based on standard fluid dynamics formulas and engineering thermodynamics principles, it accurately calculates the optimal diameter of pipes in hot water heating systems to ensure efficient and economical system operation.
+A comprehensive pipe diameter calculation tool for HVAC engineers, supporting **heating systems**, **chilled water systems**, and **cooling water systems**. Based on standard fluid dynamics formulas and engineering thermodynamics principles, it accurately calculates optimal pipe diameters for various HVAC applications to ensure efficient and economical system operation.
 
-这是一个专为暖通空调工程师设计的热水供暖管道直径计算工具。软件基于标准的流体力学公式和工程热力学原理，能够准确计算出热水供暖系统中管道的最优直径，确保系统运行高效、经济。
+这是一个为暖通空调工程师设计的全面管径计算工具，支持**供暖系统**、**空调冷冻水系统**和**空调冷却水系统**。软件基于标准的流体力学公式和工程热力学原理，能够准确计算各种暖通空调应用的最优管道直径，确保系统运行高效、经济。
 
 ## Quick Start | 快速开始
 
 ### 📥 Download | 下载
 
-**Latest Version v0.2.3 | 最新版本 v0.2.3:**
+**Latest Version v0.2.5 | 最新版本 v0.2.5:**
 
-- **[⬇️ Download v0.2.3](https://github.com/sdzjoy/heating-pipe-calculator/releases/latest/download/heating-pipe-calculator-v0.2.3.html)**
+- **[⬇️ Download v0.2.5](https://github.com/sdzjoy/heating-pipe-calculator/releases/latest/download/pipe-calculator-v0.2.5.html)**
 - **[🔗 View All Releases | 查看所有版本](https://github.com/sdzjoy/heating-pipe-calculator/releases)**
-- **[📋 Raw File | 源文件](https://raw.githubusercontent.com/sdzjoy/heating-pipe-calculator/main/heating-pipe-calculator-v0.2.3.html)**
+- **[📋 Raw File | 源文件](https://raw.githubusercontent.com/sdzjoy/heating-pipe-calculator/main/pipe-calculator-v0.2.5.html)**
 
 ### 🚀 Getting Started | 开始使用
 
@@ -36,9 +36,21 @@ A professional hot water heating pipe diameter calculation tool designed for HVA
 
 ## Features | 主要功能
 
+### 🌡️ Multi-System Support | 多系统支持
+- **Heating Systems | 供暖系统**: Hot water heating (75°C/50°C), 30-60 Pa/m pressure loss range
+- **Chilled Water Systems | 冷冻水系统**: Air conditioning chilled water (7°C/12°C), 100-300 Pa/m pressure loss range  
+- **Cooling Water Systems | 冷却水系统**: Condenser cooling water (32°C/37°C), 100-300 Pa/m pressure loss range
+
+### 📊 Calculation Modes | 计算模式
 - **Single Pipe Calculation | 单根管道计算**: Calculate diameter and hydraulic parameters for individual pipe sections
 - **Batch Calculation | 批量计算**: Calculate multiple pipe sections simultaneously, supports Excel data import
-- **Loop Calculation | 环路计算**: Calculate supply and return pipes for radiator loop systems
+- **Heat Distribution | 热力外线**: Heat load accumulation calculations for heating distribution networks
+- **Loop Calculation | 环路计算**: Calculate supply and return pipes for radiator loop systems or HVAC terminal equipment
+
+### 📱 User Experience | 用户体验
+- **Smart Interface | 智能界面**: Automatic terminology adaptation based on system type
+- **Mobile Optimized | 移动优化**: Responsive design with mobile-specific card interfaces
+- **Professional Terms | 专业术语**: Context-aware labels (heating load vs cooling load, radiators vs HVAC equipment)
 
 ## Technical Features | 技术特点
 
@@ -54,7 +66,7 @@ A professional hot water heating pipe diameter calculation tool designed for HVA
 
 ## Usage | 使用方法
 
-1. Open `heating-pipe-calculator-v0.2.3.html` directly in your browser | 直接在浏览器中打开 `heating-pipe-calculator-v0.2.3.html` 文件
+1. Open `pipe-calculator-v0.2.5.html` directly in your browser | 直接在浏览器中打开 `pipe-calculator-v0.2.5.html` 文件
 2. Select calculation mode (single pipe/batch/loop calculation) | 选择计算模式（单管/批量/环路计算）
 3. Input relevant parameters (temperature, flow rate, pipe material, etc.) | 输入相关参数（温度、流量、管材等）
 4. Click calculate button to get results | 点击计算按钮获取结果
@@ -69,7 +81,34 @@ A professional hot water heating pipe diameter calculation tool designed for HVA
 
 ## Version History | 版本历史
 
-### v0.2.3 (Latest | 最新版本)
+### v0.2.5 (Latest | 最新版本)
+- **🔧 Bug Fix | 错误修复**:
+  - Fixed missing system type switch button icons | 修复系统类型切换按钮图标缺失问题
+  - Added `ri-temp-hot-line` (heating system 🔥) and `ri-temp-cold-line` (chilled water ❄️) icon definitions | 添加`ri-temp-hot-line`(供暖系统🔥)和`ri-temp-cold-line`(冷冻水❄️)图标定义
+  - Ensures all system type buttons display proper icons for better user experience | 确保所有系统类型按钮显示正确图标，提升用户体验
+- **🎨 UI Enhancement | 界面优化**:
+  - Improved visual consistency across all system type selection buttons | 提升所有系统类型选择按钮的视觉一致性
+  - Enhanced icon rendering with proper Unicode emoji support | 增强图标渲染，支持正确的Unicode表情符号
+
+### v0.2.4
+- **🌡️ Multi-System Support | 多系统支持**:
+  - Added comprehensive HVAC system support: Heating, Chilled Water, and Cooling Water systems | 增加全面的暖通空调系统支持：供暖、冷冻水和冷却水系统
+  - Smart parameter adaptation: Temperature ranges and pressure loss limits automatically adjust based on system type | 智能参数适配：温度范围和压力损失限制根据系统类型自动调整
+  - System-specific pressure loss ranges: Heating (30-60 Pa/m), HVAC (100-300 Pa/m) | 系统专用压力损失范围：供暖(30-60 Pa/m)，空调(100-300 Pa/m)
+- **🎯 Smart Interface | 智能界面**:
+  - Dynamic terminology adaptation: Interface automatically switches between heating and HVAC terminology | 动态术语适配：界面自动在供暖和空调术语间切换
+  - Context-aware placeholders: Input fields show appropriate prompts for each system type | 上下文相关占位符：输入框根据系统类型显示合适提示
+  - Professional terminology: "Heat load" vs "Cooling load", "Radiators" vs "HVAC equipment" | 专业术语切换："热负荷"与"制冷负荷"，"散热器"与"空调设备"
+- **📱 Mobile Experience Enhancement | 移动端体验优化**:
+  - Fixed mobile placeholder text issues in HVAC mode | 修复空调模式下移动端占位符文字问题
+  - Enhanced mobile card interfaces with dynamic text adaptation | 增强移动端卡片界面的动态文本适配
+  - Ensured desktop-mobile interface synchronization | 确保桌面端与移动端界面同步
+- **🔧 Technical Improvements | 技术改进**:
+  - Centralized text management with `getSystemTypeTexts()` function | 使用`getSystemTypeTexts()`函数实现集中化文本管理
+  - Material type optimization: "常用管材组" replaces "采暖常用钢管" for broader applicability | 管材类型优化："常用管材组"取代"采暖常用钢管"，适用性更广
+  - Code quality improvements following DRY, SOLID, and KISS principles | 遵循DRY、SOLID、KISS原则的代码质量提升
+
+### v0.2.3
 - **🎯 UI Enhancement | 界面体验提升**:
   - Dynamic section descriptions: Parameter input area now displays mode-specific guidance | 动态章节描述：参数输入区域现在根据不同计算模式显示相应说明
   - Fixed confusing "开始计算" (Start Calculation) title that looked like a button, changed to "参数输入" (Parameter Input) | 修正容易混淆为按钮的"开始计算"标题，改为"参数输入"

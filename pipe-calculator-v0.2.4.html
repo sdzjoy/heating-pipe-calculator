@@ -54,6 +54,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
     <!-- Excel导出库 -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     
+    <!-- RemixIcon 图标库 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    
     <!-- 
     本地图标系统，替代在线Remix Icon图标库
     基于简单的CSS类和Unicode符号实现，无需网络连接
@@ -122,6 +125,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         .ri-drop-line::before { content: "💧"; }
         .ri-water-flash-line::before { content: "💦"; }
         .ri-water-flash-fill::before { content: "🌊"; }
+        .ri-water-percent-line::before { content: "💧"; font-size: 1.1em; }
+        .ri-droplet-line::before { content: "💧"; }
         .ri-bubble-chart-line::before { content: "○"; }
         .ri-bubble-chart-fill::before { content: "●"; }
         .ri-error-warning-line::before { content: "⚠"; font-weight: bold; font-size: 1.1em; }
@@ -132,6 +137,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         .ri-close-line::before { content: "×"; font-weight: bold; font-size: 1.3em; }
         .ri-arrow-right-up-line::before { content: "↗"; font-weight: bold; }
         .ri-arrow-left-down-line::before { content: "↙"; font-weight: bold; }
+        .ri-temp-hot-line::before { content: "🔥"; font-weight: bold; font-size: 1.1em; }
+        .ri-temp-cold-line::before { content: "❄️"; font-weight: bold; font-size: 1.1em; }
         
         /* 图标基础样式 */
         [class*="ri-"] {
@@ -424,6 +431,312 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         
         html.dark label {
             color: var(--dark-text);
+        }
+        
+        /* === 系统类型切换器样式 === */
+        .system-type-field {
+            grid-column: 1 / -1; /* 占满整行，突出显示 */
+        }
+        
+        .system-type-switcher {
+            position: relative;
+            display: flex;
+            background: var(--light-surface);
+            border: 2px solid var(--light-border);
+            border-radius: 12px;
+            padding: 4px;
+            gap: 2px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        html.dark .system-type-switcher {
+            background: var(--dark-surface);
+            border-color: var(--dark-border);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .system-type-bg {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            height: calc(100% - 8px);
+            width: calc(33.333% - 2px);
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--secondary-hover) 100%);
+            border-radius: 8px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(6, 182, 212, 0.3);
+            z-index: 1;
+        }
+        
+        html.dark .system-type-bg {
+            box-shadow: 0 2px 8px rgba(20, 184, 166, 0.4);
+        }
+        
+        .system-type-btn {
+            flex: 1;
+            position: relative;
+            z-index: 2;
+            background: none;
+            border: none;
+            padding: 12px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--light-text-secondary);
+            font-weight: 500;
+            font-size: clamp(0.85rem, 1.2vw, 0.95rem);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        
+        .system-type-btn i {
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+        }
+        
+        .system-type-btn span {
+            font-size: 0.9em;
+            line-height: 1.2;
+        }
+        
+        .system-type-btn.active {
+            color: white;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        
+        .system-type-btn.active i {
+            transform: scale(1.1);
+        }
+        
+        .system-type-btn:not(.active):hover {
+            color: var(--secondary-color);
+            transform: translateY(-1px);
+        }
+        
+        /* 移动端触摸反馈 */
+        .system-type-btn:active {
+            transform: scale(0.95);
+            transition: transform 0.1s ease;
+        }
+        
+        .system-type-btn.active:active {
+            transform: scale(0.98);
+        }
+        
+        /* 焦点状态 - 提升可访问性 */
+        .system-type-btn:focus {
+            outline: 2px solid var(--secondary-color);
+            outline-offset: 2px;
+        }
+        
+        html.dark .system-type-btn {
+            color: var(--dark-text-secondary);
+        }
+        
+        html.dark .system-type-btn:not(.active):hover {
+            color: #14b8a6;
+        }
+        
+        html.dark .system-type-btn:focus {
+            outline-color: #14b8a6;
+        }
+        
+        /* 切换动画 */
+        .system-type-switcher[data-active="heating"] .system-type-bg {
+            transform: translateX(0);
+        }
+        
+        .system-type-switcher[data-active="chilled-water"] .system-type-bg {
+            transform: translateX(calc(100% + 2px));
+        }
+        
+        .system-type-switcher[data-active="cooling-water"] .system-type-bg {
+            transform: translateX(calc(200% + 4px));
+        }
+        
+        /* 移动端适配 - 中等屏幕 */
+        @media (max-width: 768px) {
+            .system-type-field {
+                margin-bottom: 20px; /* 增加间距，突出重要性 */
+            }
+            
+            .system-type-switcher {
+                border-radius: 14px; /* 更圆润的边角 */
+                padding: 6px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            }
+            
+            .system-type-btn {
+                padding: 14px 8px; /* 增大触控区域 */
+                font-size: 0.85rem;
+                gap: 6px;
+            }
+            
+            .system-type-btn span {
+                font-size: 0.85em;
+                line-height: 1.1;
+            }
+            
+            .system-type-btn i {
+                font-size: 1.2em;
+            }
+            
+            .system-type-bg {
+                border-radius: 10px;
+                box-shadow: 0 3px 10px rgba(6, 182, 212, 0.4);
+            }
+        }
+        
+        /* 小屏幕适配 - 优化显示 */
+        @media (max-width: 480px) {
+            .system-type-switcher {
+                border-radius: 16px;
+                padding: 8px;
+                gap: 4px;
+                min-height: 60px; /* 确保足够的触控高度 */
+            }
+            
+            .system-type-btn {
+                padding: 16px 6px; /* 更大的触控区域 */
+                border-radius: 12px;
+                min-width: 0; /* 允许按钮收缩 */
+                flex-shrink: 1;
+            }
+            
+            .system-type-btn span {
+                font-size: 0.75em;
+                line-height: 1;
+                text-align: center;
+                word-break: keep-all;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            
+            .system-type-btn i {
+                font-size: 1.4em;
+                flex-shrink: 0; /* 图标不收缩 */
+            }
+            
+            .system-type-bg {
+                border-radius: 12px;
+                box-shadow: 0 4px 12px rgba(6, 182, 212, 0.5);
+            }
+            
+            /* 系统类型图标专用样式 - 使用RemixIcon专业图标 */
+            .system-heating-icon {
+                color: #ff6b35; /* 暖橙色 */
+                font-size: 1.2em;
+            }
+            
+            .system-chilled-icon {
+                color: #4fc3f7; /* 冰蓝色 */
+                font-size: 1.2em;
+            }
+            
+            .system-cooling-icon {
+                color: #26a69a; /* 青绿色 */
+                font-size: 1.2em;
+            }
+            
+            /* RemixIcon备用方案 - 使用最高优先级选择器强制覆盖CDN图标 */
+            .system-type-switcher .ri-temp-hot-line.system-heating-icon::before {
+                content: "🔥" !important; /* 火焰符号 - 象征供暖系统 */
+                font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif !important;
+                font-style: normal !important;
+                font-size: 1.1em !important;
+            }
+            
+            .system-type-switcher .ri-temp-cold-line.system-chilled-icon::before {
+                content: "❄️" !important; /* 雪花符号 - 象征冷冻水系统 */
+                font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif !important;
+                font-style: normal !important;
+                font-size: 1.1em !important;
+            }
+            
+            /* ri-drop-line已经正确显示，但为了一致性也强化样式 */
+            .system-type-switcher .ri-drop-line.system-cooling-icon::before {
+                font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif !important;
+                font-style: normal !important;
+                font-size: 1.1em !important;
+            }
+            
+            /* 激活状态下的图标样式 */
+            .system-type-btn.active .system-heating-icon,
+            .system-type-btn.active .system-chilled-icon,
+            .system-type-btn.active .system-cooling-icon {
+                color: white !important;
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+                filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+            }
+            
+            /* 悬停状态下的图标动效 */
+            .system-type-btn:not(.active):hover .system-heating-icon,
+            .system-type-btn:not(.active):hover .system-chilled-icon,
+            .system-type-btn:not(.active):hover .system-cooling-icon {
+                transform: scale(1.15);
+                filter: brightness(1.3) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+                transition: all 0.3s ease;
+            }
+            
+            /* 移动端图标优化 */
+            @media (max-width: 480px) {
+                .system-heating-icon,
+                .system-chilled-icon,
+                .system-cooling-icon {
+                    font-size: 1.3em; /* 移动端适当增大 */
+                }
+            }
+            
+            /* 移动端系统类型提示 */
+            .system-type-btn::after {
+                content: attr(data-tooltip);
+                position: absolute;
+                bottom: -35px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(0, 0, 0, 0.8);
+                color: white;
+                padding: 4px 8px;
+                border-radius: 6px;
+                font-size: 0.7rem;
+                white-space: nowrap;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.3s ease;
+                z-index: 10;
+            }
+            
+            .system-type-btn:hover::after,
+            .system-type-btn:focus::after {
+                opacity: 1;
+            }
+            
+            html.dark .system-type-btn::after {
+                background: rgba(255, 255, 255, 0.9);
+                color: black;
+            }
+        }
+        
+        /* 超小屏幕适配 - 仅显示图标 */
+        @media (max-width: 375px) {
+            .system-type-btn span {
+                display: none; /* 隐藏文字，只显示图标 */
+            }
+            
+            .system-type-btn {
+                padding: 18px 8px;
+                justify-content: center;
+            }
+            
+            .system-type-btn i {
+                font-size: 1.6em;
+            }
         }
 
         input[type="number"], input[type="text"], select {
@@ -874,7 +1187,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             .theme-toggle, .update-btn { 
                 top: 10px; 
                 font-size: 1.2rem;
-                padding: 6px;
+                padding: 0 !important;
             }
             
             .formula {
@@ -1050,7 +1363,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             .radiator-types .batch-table-container,
             .radiator-groups .batch-table-container,
             #batch-mode-container .batch-table-container,
-            #pipeline-mode-container .batch-table-container {
+            #pipeline-mode-container .batch-table-container,
+            #condensate-mode-container .condensate-batch-table-container {
                 display: none !important;
             }
             
@@ -1058,7 +1372,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             .mobile-radiator-types,
             .mobile-radiator-groups,
             .mobile-batch-inputs,
-            .mobile-pipeline-inputs {
+            .mobile-pipeline-inputs,
+            .mobile-condensate-batch-inputs {
                 display: block !important;
             }
             
@@ -1082,7 +1397,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }
             
             /* 移动端卡片式管理 */
-            .radiator-type-card, .radiator-group-card, .batch-input-card {
+            .radiator-type-card, .radiator-group-card, .batch-input-card, .condensate-batch-input-card {
                 background: var(--bg-color);
                 border: 1px solid var(--border-color);
                 border-radius: 8px;
@@ -2274,19 +2589,20 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         .theme-toggle, .update-btn { 
             position: absolute; 
             top: 15px; 
-            background: none; 
-            border: none; 
+            background: none !important; 
+            border: none !important; 
             color: white; 
             font-size: 1.5rem; 
             cursor: pointer; 
             width: auto; 
-            padding: 8px; 
+            padding: 0 !important; 
+            margin: 0 !important;
             opacity: 0.8; 
-            transition: all var(--transition-fast); 
+            transition: opacity var(--transition-fast); 
             z-index: 5;
-            border-radius: 50%;
-            backdrop-filter: blur(10px);
-            background: rgba(255, 255, 255, 0.1);
+            /* 完全移除所有框架效果，只显示纯图标 */
+            box-shadow: none !important;
+            outline: none !important;
         }
         
         .theme-toggle {
@@ -2299,23 +2615,22 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         
         .theme-toggle:hover, .update-btn:hover { 
             opacity: 1; 
-            transform: scale(1.1); 
-            background: rgba(255, 255, 255, 0.2);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            /* 完全移除所有框架效果，只改变透明度 */
+            background: none !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
         }
         
         .update-btn:hover {
-            transform: scale(1.1) rotate(180deg);
+            /* 移除椭圆动画旋转效果 */
         }
         
         .update-btn.updating {
-            animation: spin 1s linear infinite;
+            /* 移除椭圆动画旋转效果 */
         }
         
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
+        /* 移除spin动画定义（椭圆旋转效果）*/
         
         /* 按钮图标特殊优化 */
         .theme-toggle i, .update-btn i {
@@ -3436,6 +3751,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 <button class="mode-btn" id="batch-mode-btn"><i class="ri-file-list-3-line"></i> 批量计算</button>
                 <button class="mode-btn" id="pipeline-mode-btn"><i class="ri-route-line"></i> 热力外线</button>
                 <button class="mode-btn" id="loop-mode-btn"><i class="ri-refresh-line"></i> 环路计算</button>
+                <button class="mode-btn" id="condensate-mode-btn"><i class="ri-water-percent-line"></i> 冷凝水管径</button>
             </div>
             
             <div class="parameter-section-enhanced">
@@ -3448,9 +3764,25 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                             <span class="card-status">必填</span>
                         </div>
                         <div class="param-grid">
-                            <div class="input-field">
-                                <label for="system-type-global">系统类型</label>
-                                <select id="system-type-global">
+                            <div class="input-field system-type-field">
+                                <label>系统类型</label>
+                                <div class="system-type-switcher" id="system-type-switcher">
+                                    <div class="system-type-bg"></div>
+                                    <button type="button" class="system-type-btn active" data-system="heating" data-tooltip="供暖系统">
+                                        <i class="ri-temp-hot-line system-heating-icon"></i>
+                                        <span>供暖系统</span>
+                                    </button>
+                                    <button type="button" class="system-type-btn" data-system="chilled-water" data-tooltip="空调冷冻水">
+                                        <i class="ri-temp-cold-line system-chilled-icon"></i>
+                                        <span>冷冻水</span>
+                                    </button>
+                                    <button type="button" class="system-type-btn" data-system="cooling-water" data-tooltip="空调冷却水">
+                                        <i class="ri-drop-line system-cooling-icon"></i>
+                                        <span>冷却水</span>
+                                    </button>
+                                </div>
+                                <!-- 保持原有的隐藏select以兼容现有代码逻辑 -->
+                                <select id="system-type-global" style="display: none;">
                                     <option value="heating" selected>供暖系统</option>
                                     <option value="chilled-water">空调冷冻水系统</option>
                                     <option value="cooling-water">空调冷却水系统</option>
@@ -3764,6 +4096,108 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 </div>
             </div>
 
+            <!-- 冷凝水管径计算模式 -->
+            <div id="condensate-mode-container" class="mode-container">
+                <div class="input-card">
+                    <h4><i class="ri-water-percent-line"></i> 空调冷凝水管径计算</h4>
+                    <div class="help-text" style="background: #f0f9ff; border-left: 4px solid #0ea5e9; padding: 12px; margin-bottom: 20px; border-radius: 6px; font-size: 0.9rem;">
+                        <p style="margin: 0 0 8px 0;"><strong>依据标准：</strong>15K519《暖通空调设计常用数据》</p>
+                        <p style="margin: 0;"><strong>适用范围：</strong>一般空调机组每1kW冷负荷产生0.4kg~0.8kg的冷凝水，多联式空调系统有专用选择表。</p>
+                    </div>
+
+                    <!-- 计算类型选择 -->
+                    <div class="condensate-type-selector" style="margin-bottom: 20px;">
+                        <h5 style="margin: 0 0 10px 0; color: #374151; font-weight: 600;">计算类型</h5>
+                        <div class="radio-group" style="display: flex; gap: 20px; flex-wrap: wrap;">
+                            <label class="radio-option" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="radio" name="condensate-type" value="general" checked style="margin: 0;">
+                                <span style="font-size: 0.9rem;">一般空调冷凝水管</span>
+                            </label>
+                            <label class="radio-option" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="radio" name="condensate-type" value="vrv" style="margin: 0;">
+                                <span style="font-size: 0.9rem;">多联式空调冷凝水管</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 管道漏水量选择（仅一般空调显示） -->
+                    <div id="leak-rate-selector" class="leak-rate-selector" style="margin-bottom: 20px;">
+                        <h5 style="margin: 0 0 10px 0; color: #374151; font-weight: 600;">管道渗漏水量</h5>
+                        <div class="radio-group" style="display: flex; gap: 20px; flex-wrap: wrap;">
+                            <label class="radio-option" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="radio" name="leak-rate" value="0.001" checked style="margin: 0;">
+                                <span style="font-size: 0.9rem;">0.001 (一般工程)</span>
+                            </label>
+                            <label class="radio-option" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="radio" name="leak-rate" value="0.003" style="margin: 0;">
+                                <span style="font-size: 0.9rem;">0.003 (要求较高)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 计算模式选择 -->
+                    <div class="condensate-calc-mode" style="margin-bottom: 20px;">
+                        <h5 style="margin: 0 0 10px 0; color: #374151; font-weight: 600;">计算模式</h5>
+                        <div class="radio-group" style="display: flex; gap: 20px; flex-wrap: wrap;">
+                            <label class="radio-option" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="radio" name="condensate-calc-mode" value="single" checked style="margin: 0;">
+                                <span style="font-size: 0.9rem;">单根管道计算</span>
+                            </label>
+                            <label class="radio-option" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="radio" name="condensate-calc-mode" value="batch" style="margin: 0;">
+                                <span style="font-size: 0.9rem;">批量计算</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 单根计算输入区域 -->
+                    <div id="condensate-single-input" class="condensate-single-input">
+                        <div class="input-group" style="grid-template-columns: 1fr;">
+                            <div class="input-field">
+                                <label for="condensate-cooling-load">空调冷负荷</label>
+                                <div class="input-with-unit-label">
+                                    <input type="number" id="condensate-cooling-load" placeholder="例如：100" required min="0.1" step="0.1">
+                                    <span>kW</span>
+                                </div>
+                                <div class="error" id="condensate-cooling-load-error">请输入大于0的冷负荷值</div>
+                            </div>
+                        </div>
+                        <button id="condensate-calculate-btn"><i class="ri-calculator-line"></i> 计算冷凝水管径</button>
+                    </div>
+
+                    <!-- 批量计算输入区域 -->
+                    <div id="condensate-batch-input" class="condensate-batch-input" style="display: none;">
+                        <p class="note" style="margin-top:0; margin-bottom:15px;"><i class="ri-keyboard-box-line"></i> 提示：您可以直接从Excel复制一列冷负荷数据，然后在此表格的任意输入框内粘贴，即可快速导入。</p>
+                        
+                        <div class="condensate-batch-table-container">
+                            <table class="batch-table" id="condensate-batch-input-table">
+                                <thead>
+                                    <tr>
+                                        <th>序号</th>
+                                        <th>空调冷负荷 (kW)</th>
+                                        <th class="action-cell">操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+
+                        <!-- 移动端卡片式布局 -->
+                        <div class="mobile-condensate-batch-inputs" style="display: none;">
+                            <div id="mobile-condensate-batch-inputs-container"></div>
+                        </div>
+
+                        <div class="batch-actions">
+                            <div class="add-rows-control">
+                                <input type="number" id="condensate-num-to-add" value="1" min="1" title="要添加的管段数量">
+                                <button id="add-condensate-rows-btn" class="secondary"><i class="ri-add-line"></i> 添加管段</button>
+                                <button id="clear-condensate-batch-btn" class="secondary danger-btn"><i class="ri-delete-bin-line"></i> 全部清空</button>
+                            </div>
+                            <button id="condensate-batch-calculate-btn"><i class="ri-play-list-add-line"></i> 开始批量计算</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             <div class="loading" id="loading"><div class="loading-spinner"></div><p>计算中，请稍候...</p></div>
         </div>
@@ -3885,6 +4319,55 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             </div>
             <div class="action-buttons"><button id="export-hvac-csv-btn" class="secondary"><i class="ri-file-excel-2-line"></i> 导出Excel</button></div>
         </div>
+        
+        <!-- 冷凝水管径计算结果 -->
+        <div class="results" id="condensate-results-section">
+            <h2>冷凝水管径计算结果</h2>
+            <div id="condensate-result-highlight" class="result-highlight-card" style="display: none;">
+                <div class="result-primary">
+                    <h3><i class="ri-droplet-line"></i> 推荐管径方案</h3>
+                    <div class="pipe-recommendation">
+                        <div class="pipe-size" id="condensate-recommended-pipe">DN25</div>
+                        <div class="performance-indicators">
+                            <span id="condensate-load-range">适用负荷: 11-42 kW</span>
+                            <span id="condensate-calculation-basis">计算依据: 15K519</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 批量计算结果表格 -->
+            <div id="condensate-batch-results" class="batch-results-container" style="display: none;">
+                <h3>批量计算结果汇总</h3>
+                <div class="results-table-container">
+                    <table class="results-table" id="condensate-batch-results-table">
+                        <thead>
+                            <tr>
+                                <th>管段序号</th>
+                                <th>冷负荷 (kW)</th>
+                                <th>推荐管径</th>
+                                <th>适用负荷范围 (kW)</th>
+                                <th>计算依据</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="batch-summary" id="condensate-batch-summary">
+                    <!-- 批量汇总信息 -->
+                </div>
+            </div>
+
+            <h3>设计参数说明</h3>
+            <div class="condensate-parameters" id="condensate-parameters">
+                <!-- 参数说明将由JavaScript填充 -->
+            </div>
+            
+            <div class="action-buttons">
+                <button id="condensate-recalculate-btn" class="secondary"><i class="ri-refresh-line"></i> 隐藏结果</button>
+                <button id="export-condensate-batch-csv-btn" class="secondary" style="display: none;"><i class="ri-file-excel-2-line"></i> 导出Excel</button>
+            </div>
+        </div>
 
     </div>
     
@@ -3962,11 +4445,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         */
         const dom = {
             // === 模式切换按钮 ===
-            // 这四个按钮用于在不同计算模式间切换
+            // 这五个按钮用于在不同计算模式间切换
             singleModeBtn: document.getElementById('single-mode-btn'),         // "单根管道计算" 按钮
             batchModeBtn: document.getElementById('batch-mode-btn'),           // "批量计算" 按钮  
             pipelineModeBtn: document.getElementById('pipeline-mode-btn'),     // "热力外线计算" 按钮
             loopModeBtn: document.getElementById('loop-mode-btn'),             // "环路计算" 按钮
+            condensateModeBtn: document.getElementById('condensate-mode-btn'), // "冷凝水管径" 按钮
             
             // === 模式对应的内容区域 ===
             // 每个模式都有对应的内容区域，通过显示/隐藏来切换界面
@@ -3974,6 +4458,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             batchModeContainer: document.getElementById('batch-mode-container'),    // 批量计算界面
             pipelineModeContainer: document.getElementById('pipeline-mode-container'), // 热力外线计算界面
             loopModeContainer: document.getElementById('loop-mode-container'),      // 环路计算界面
+            condensateModeContainer: document.getElementById('condensate-mode-container'), // 冷凝水管径计算界面
             
             // === 计算按钮 ===
             // 每个模式都有自己的计算按钮，点击后开始相应的计算
@@ -3981,6 +4466,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             batchCalculateBtn: document.getElementById('batch-calculate-btn'),  // 批量计算按钮
             pipelineCalculateBtn: document.getElementById('pipeline-calculate-btn'), // 热力外线计算按钮
             loopCalculateBtn: document.getElementById('loop-calculate-btn'),    // 环路计算按钮
+            condensateCalculateBtn: document.getElementById('condensate-calculate-btn'), // 冷凝水管径计算按钮
+            condensateBatchCalculateBtn: document.getElementById('condensate-batch-calculate-btn'), // 冷凝水批量计算按钮
             
             // === 批量计算模式专用元素 ===
             /*
@@ -3991,6 +4478,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             clearBatchBtn: document.getElementById('clear-batch-btn'),          // "清空表格"按钮
             numToAddInput: document.getElementById('num-to-add'),               // 输入要添加的行数
             batchInputTableBody: document.querySelector('#batch-input-table tbody'), // 批量输入表格的主体部分
+            
+            // === 冷凝水批量计算模式专用元素 ===
+            addCondensateRowsBtn: document.getElementById('add-condensate-rows-btn'),        // "添加冷凝水管段"按钮
+            clearCondensateBatchBtn: document.getElementById('clear-condensate-batch-btn'),  // "清空冷凝水表格"按钮
+            condensateNumToAddInput: document.getElementById('condensate-num-to-add'),       // 输入要添加的行数
+            condensateBatchInputTableBody: document.querySelector('#condensate-batch-input-table tbody'), // 冷凝水批量输入表格主体
 
             // === 热力外线计算模式专用元素 ===
             /*
@@ -4023,6 +4516,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             mobileRadiatorTypesContainer: document.getElementById('mobile-radiator-types-container'),
             mobileRadiatorGroupsContainer: document.getElementById('mobile-radiator-groups-container'),
             mobileBatchInputsContainer: document.getElementById('mobile-batch-inputs-container'),
+            mobileCondensateBatchInputsContainer: document.getElementById('mobile-condensate-batch-inputs-container'), // 冷凝水批量移动端容器
             
             // === 结果显示区域 ===
             /*
@@ -4032,6 +4526,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             batchResultsSection: document.getElementById('batch-results-section'),     // 批量计算结果区
             pipelineResultsSection: document.getElementById('pipeline-results-section'), // 热力外线计算结果区
             loopResultsSection: document.getElementById('loop-results-section'),       // 环路计算结果区
+            condensateResultsSection: document.getElementById('condensate-results-section'), // 冷凝水管径计算结果区
             
             // === 数据导出按钮 ===
             /*
@@ -4041,6 +4536,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             exportBatchCsvBtn: document.getElementById('export-batch-csv-btn'),        // 导出批量计算结果
             exportPipelineCsvBtn: document.getElementById('export-pipeline-csv-btn'),  // 导出热力外线计算结果
             exportLoopCsvBtn: document.getElementById('export-loop-csv-btn'),          // 导出环路计算结果
+            exportCondensateBatchCsvBtn: document.getElementById('export-condensate-batch-csv-btn'), // 导出冷凝水批量计算结果
             
             // === 界面状态控制元素 ===
             loadingDiv: document.getElementById('loading'),                 // 加载提示（计算时显示"正在计算..."）
@@ -4329,6 +4825,46 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             ]
         };
 
+        // --- 15K519空调冷凝水管径选择数据 ---
+        const condensateData = {
+            // 一般空调冷凝水管管径选择表（表3.3.9-1）
+            general: {
+                // 管道渗漏水量 0.001
+                '0.001': [
+                    { minLoad: 0, maxLoad: 7, diameter: 'DN20' },
+                    { minLoad: 7.1, maxLoad: 17.6, diameter: 'DN25' },
+                    { minLoad: 17.7, maxLoad: 100, diameter: 'DN32' },
+                    { minLoad: 101, maxLoad: 176, diameter: 'DN40' },
+                    { minLoad: 177, maxLoad: 598, diameter: 'DN50' },
+                    { minLoad: 599, maxLoad: 1055, diameter: 'DN80' },
+                    { minLoad: 1056, maxLoad: 1512, diameter: 'DN100' },
+                    { minLoad: 1513, maxLoad: 12462, diameter: 'DN125' },
+                    { minLoad: 12463, maxLoad: Infinity, diameter: 'DN150' }
+                ],
+                // 管道渗漏水量 0.003
+                '0.003': [
+                    { minLoad: 0, maxLoad: 17, diameter: 'DN20' },
+                    { minLoad: 17.1, maxLoad: 42, diameter: 'DN25' },
+                    { minLoad: 43, maxLoad: 230, diameter: 'DN32' },
+                    { minLoad: 231, maxLoad: 400, diameter: 'DN40' },
+                    { minLoad: 401, maxLoad: 1100, diameter: 'DN50' },
+                    { minLoad: 1101, maxLoad: 2000, diameter: 'DN80' },
+                    { minLoad: 2001, maxLoad: 3500, diameter: 'DN100' },
+                    { minLoad: 3501, maxLoad: 15000, diameter: 'DN125' },
+                    { minLoad: 15001, maxLoad: Infinity, diameter: 'DN150' }
+                ]
+            },
+            // 多联式空调冷凝水管管径选择表（表3.3.9-2）  
+            vrv: [
+                { minLoad: 0, maxLoad: 10, diameter: 'DN15' },
+                { minLoad: 11, maxLoad: 42, diameter: 'DN20' },
+                { minLoad: 43, maxLoad: 230, diameter: 'DN25' },
+                { minLoad: 231, maxLoad: 400, diameter: 'DN32' },
+                { minLoad: 401, maxLoad: 1100, diameter: 'DN40' },
+                { minLoad: 1101, maxLoad: Infinity, diameter: 'DN50' }
+            ]
+        };
+
         // --- 计算公式说明数据 ---
         const calculationFormulas = [
             { 
@@ -4444,6 +4980,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         dom.batchModeBtn.addEventListener('click', () => switchMode('batch'));
         dom.pipelineModeBtn.addEventListener('click', () => switchMode('pipeline'));
         dom.loopModeBtn.addEventListener('click', () => switchMode('loop'));
+        dom.condensateModeBtn.addEventListener('click', () => switchMode('condensate'));
         
         // 热负荷单位和流量单位事件监听
         document.getElementById('heat-load-unit-global').addEventListener('change', function() {
@@ -4451,8 +4988,42 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             onParameterChange();
         });
         
-        // 系统类型选择事件监听
+        // 系统类型选择事件监听（保持原有select的兼容性）
         dom.systemTypeGlobal.addEventListener('change', updateGlobalSystemType);
+        
+        // 新的系统类型按钮组事件监听
+        const systemTypeSwitcher = document.getElementById('system-type-switcher');
+        const systemTypeButtons = document.querySelectorAll('.system-type-btn');
+        
+        systemTypeButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const systemType = this.getAttribute('data-system');
+                
+                // 更新按钮状态
+                systemTypeButtons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // 更新背景滑块位置
+                systemTypeSwitcher.setAttribute('data-active', systemType);
+                
+                // 同步更新隐藏的select元素，触发现有逻辑
+                dom.systemTypeGlobal.value = systemType;
+                dom.systemTypeGlobal.dispatchEvent(new Event('change'));
+            });
+        });
+        
+        // 初始化系统类型切换器状态
+        function initializeSystemTypeSwitcher() {
+            const currentType = dom.systemTypeGlobal.value;
+            systemTypeSwitcher.setAttribute('data-active', currentType);
+            
+            systemTypeButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-system') === currentType);
+            });
+        }
+        
+        // 在页面加载完成后初始化
+        initializeSystemTypeSwitcher();
         
         // 流量单位选择器事件监听
         document.addEventListener('change', function(e) {
@@ -4466,6 +5037,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         dom.batchCalculateBtn.addEventListener('click', handleBatchCalculation);
         dom.pipelineCalculateBtn.addEventListener('click', handlePipelineCalculation);
         dom.loopCalculateBtn.addEventListener('click', handleLoopCalculation);
+        dom.condensateCalculateBtn.addEventListener('click', handleCondensateCalculation);
+        dom.condensateBatchCalculateBtn.addEventListener('click', handleCondensateBatchCalculation);
 
         // Batch Mode Listeners
         dom.addRowsBtn.addEventListener('click', () => {
@@ -4477,6 +5050,20 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
              updateBatchRowNumbers();
              updateMobileBatchInputs();
              dom.batchResultsSection.style.display = 'none';
+        });
+        
+        // Condensate Batch Mode Listeners
+        dom.addCondensateRowsBtn.addEventListener('click', () => {
+            const numToAdd = parseInt(dom.condensateNumToAddInput.value, 10) || 1;
+            for (let i = 0; i < numToAdd; i++) addCondensateBatchRow();
+            updateMobileCondensateBatchInputs();
+        });
+        
+        dom.clearCondensateBatchBtn.addEventListener('click', () => {
+             dom.condensateBatchInputTableBody.innerHTML = '';
+             updateCondensateBatchRowNumbers();
+             updateMobileCondensateBatchInputs();
+             dom.condensateResultsSection.style.display = 'none';
         });
         dom.batchInputTableBody.addEventListener('paste', (e) => handlePaste(e));
         
@@ -4532,6 +5119,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         dom.exportBatchCsvBtn.addEventListener('click', exportBatchResultsToCSV);
         dom.exportPipelineCsvBtn.addEventListener('click', exportPipelineResultsToCSV);
         dom.exportLoopCsvBtn.addEventListener('click', exportLoopResultsToCSV);
+        dom.exportCondensateBatchCsvBtn.addEventListener('click', exportCondensateBatchResultsToCSV);
         
         // 初始化移动端卡片事件监听器
         initMobileRadiatorTypesEvents();
@@ -4594,6 +5182,38 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 document.querySelectorAll('.material-option').forEach(opt => opt.classList.remove('selected'));
                 this.closest('.material-option').classList.add('selected');
                 onParameterChange();
+            });
+        });
+
+        // 冷凝水计算类型切换监听器
+        document.querySelectorAll('input[name="condensate-type"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const leakRateSelector = document.getElementById('leak-rate-selector');
+                if (this.value === 'general') {
+                    leakRateSelector.style.display = 'block';
+                } else if (this.value === 'vrv') {
+                    leakRateSelector.style.display = 'none';
+                }
+            });
+        });
+
+        // 冷凝水计算模式切换监听器
+        document.querySelectorAll('input[name="condensate-calc-mode"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const singleInput = document.getElementById('condensate-single-input');
+                const batchInput = document.getElementById('condensate-batch-input');
+                if (this.value === 'single') {
+                    singleInput.style.display = 'block';
+                    batchInput.style.display = 'none';
+                } else if (this.value === 'batch') {
+                    singleInput.style.display = 'none';
+                    batchInput.style.display = 'block';
+                    // 确保至少有一行输入
+                    if (dom.condensateBatchInputTableBody.children.length === 0) {
+                        addCondensateBatchRow();
+                        updateMobileCondensateBatchInputs();
+                    }
+                }
             });
         });
 
@@ -4927,6 +5547,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             dom.batchResultsSection.style.display = 'none';
             dom.pipelineResultsSection.style.display = 'none';
             dom.loopResultsSection.style.display = 'none';
+            dom.condensateResultsSection.style.display = 'none';
 
             // 先隐藏所有预览
             hideSinglePreview();
@@ -4934,10 +5555,39 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             hidePipelinePreview(); // 新增热力外线预览隐藏
             hideLoopPreview();
 
-            ['single', 'batch', 'pipeline', 'loop'].forEach(m => {
-                dom[`${m}ModeBtn`].classList.toggle('active', m === mode);
-                dom[`${m}ModeContainer`].classList.toggle('active', m === mode);
+            ['single', 'batch', 'pipeline', 'loop', 'condensate'].forEach(m => {
+                const modeBtn = dom[`${m}ModeBtn`];
+                const modeContainer = dom[`${m}ModeContainer`];
+                if (modeBtn && modeContainer) {
+                    modeBtn.classList.toggle('active', m === mode);
+                    modeContainer.classList.toggle('active', m === mode);
+                } else if (m === mode) {
+                    // 调试信息：如果是当前选择的模式但DOM元素不存在，输出错误信息
+                    console.warn(`模式 ${m} 的DOM元素不存在:`, {
+                        btnExists: !!modeBtn,
+                        containerExists: !!modeContainer,
+                        btnKey: `${m}ModeBtn`,
+                        containerKey: `${m}ModeContainer`
+                    });
+                }
             });
+            
+            // 冷凝水管径模式特殊处理：隐藏不必要的参数设定区域
+            const primaryParams = document.querySelector('.primary-params');
+            const materialParams = document.querySelector('.material-params');
+            const controlParams = document.querySelector('.control-params');
+            
+            if (mode === 'condensate') {
+                // 冷凝水计算是独立模块，隐藏流体力学相关的参数设定
+                if (primaryParams) primaryParams.style.display = 'none';
+                if (materialParams) materialParams.style.display = 'none';
+                if (controlParams) controlParams.style.display = 'none';
+            } else {
+                // 其他模式需要显示这些参数
+                if (primaryParams) primaryParams.style.display = '';
+                if (materialParams) materialParams.style.display = '';
+                if (controlParams) controlParams.style.display = '';
+            }
             
             // 更新描述文字
             updateSectionDescription(mode);
@@ -4983,7 +5633,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 'single': `输入${loadTypeText}值，系统将为您推荐最适合的管径规格`,
                 'batch': `批量输入多个管段的${loadTypeText}，一次性计算所有管径`,
                 'pipeline': `输入各节点接入${loadTypeText}，计算热力外线分布管网的管径`,
-                'loop': '设置散热器规格和系统布局，计算环路供回水管径'
+                'loop': '设置散热器规格和系统布局，计算环路供回水管径',
+                'condensate': '输入制冷负荷，基于15K519图集计算空调冷凝水管径'
             };
             
             const descriptionElement = document.getElementById('section-description-text');
@@ -5021,6 +5672,373 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }
             
             return true;
+        }
+
+        // --- Condensate Calculation Logic ---
+        /**
+         * 冷凝水管径计算主函数
+         * 根据15K519图集选择合适的管径
+         */
+        function handleCondensateCalculation() {
+            const coolingLoad = parseFloat(document.getElementById('condensate-cooling-load').value);
+            if (!coolingLoad || coolingLoad <= 0) {
+                showToast('请输入有效的冷负荷值！', 'error');
+                return;
+            }
+
+            const condensateType = document.querySelector('input[name="condensate-type"]:checked').value;
+            const leakRate = document.querySelector('input[name="leak-rate"]:checked')?.value;
+
+            try {
+                const result = calculateCondensatePipeDiameter(coolingLoad, condensateType, leakRate);
+                displayCondensateResult(result);
+                showToast('冷凝水管径计算完成！', 'success');
+            } catch (error) {
+                console.error('冷凝水管径计算错误:', error);
+                showToast('计算出现错误，请检查输入参数！', 'error');
+            }
+        }
+
+        function handleCondensateBatchCalculation() {
+            // 安全检查：确保DOM元素存在
+            if (!dom.condensateBatchInputTableBody) {
+                console.error('冷凝水批量输入表格不存在');
+                showToast('界面初始化错误，请刷新页面重试。', 'error');
+                return;
+            }
+
+            const rows = dom.condensateBatchInputTableBody.querySelectorAll('tr');
+            if (rows.length === 0) { 
+                showToast('请至少添加一个管段进行计算。', 'error'); 
+                return; 
+            }
+
+            // 安全获取计算参数
+            const condensateTypeElement = document.querySelector('input[name="condensate-type"]:checked');
+            const leakRateElement = document.querySelector('input[name="leak-rate"]:checked');
+            
+            if (!condensateTypeElement) {
+                showToast('请选择计算类型（一般空调或多联式空调）。', 'error');
+                return;
+            }
+            
+            const condensateType = condensateTypeElement.value;
+            const leakRate = leakRateElement?.value;
+            
+            const results = [];
+            const validRows = [];
+            let hasError = false;
+
+            // 收集并验证所有输入数据
+            rows.forEach((row, index) => {
+                const loadInput = row.querySelector('.condensate-batch-load');
+                const loadValue = parseFloat(loadInput.value);
+                
+                if (!isNaN(loadValue) && loadValue > 0) {
+                    validRows.push({
+                        index: index + 1,
+                        load: loadValue
+                    });
+                }
+            });
+
+            if (validRows.length === 0) {
+                showToast('请输入有效的冷负荷数据！', 'error');
+                return;
+            }
+
+            // 显示加载状态
+            const loadingElement = document.getElementById('loading');
+            if (loadingElement) {
+                loadingElement.style.display = 'flex';
+            }
+
+            try {
+                // 批量计算 - 使用异步处理避免界面卡顿
+                const calculateBatch = async () => {
+                    for (const rowData of validRows) {
+                        try {
+                            const result = calculateCondensatePipeDiameter(rowData.load, condensateType, leakRate);
+                            results.push({
+                                index: rowData.index,
+                                load: rowData.load,
+                                result: result
+                            });
+                        } catch (error) {
+                            console.error(`管段 ${rowData.index} 计算错误:`, error);
+                            results.push({
+                                index: rowData.index,
+                                load: rowData.load,
+                                result: null,
+                                error: '计算失败'
+                            });
+                            hasError = true;
+                        }
+                        
+                        // 每10个计算后让出控制权，避免界面卡顿
+                        if (results.length % 10 === 0) {
+                            await new Promise(resolve => setTimeout(resolve, 0));
+                        }
+                    }
+                };
+
+                calculateBatch().then(() => {
+                    // 显示结果
+                    displayCondensateBatchResults(results, condensateType, leakRate);
+                    
+                    if (hasError) {
+                        showToast('批量计算完成，但部分管段计算失败！', 'warning');
+                    } else {
+                        showToast(`批量计算完成！成功计算 ${results.length} 个管段。`, 'success');
+                    }
+                }).catch(error => {
+                    console.error('批量计算错误:', error);
+                    showToast('批量计算出现错误！', 'error');
+                }).finally(() => {
+                    // 隐藏加载状态
+                    if (loadingElement) {
+                        loadingElement.style.display = 'none';
+                    }
+                });
+
+            } catch (error) {
+                console.error('批量计算初始化错误:', error);
+                showToast('批量计算初始化失败！', 'error');
+                if (loadingElement) {
+                    loadingElement.style.display = 'none';
+                }
+            }
+        }
+
+        /**
+         * 根据15K519图集计算冷凝水管径
+         * @param {number} coolingLoad - 冷负荷 (kW)
+         * @param {string} type - 计算类型 ('general' 或 'vrv')
+         * @param {string} leakRate - 渗漏率 ('0.001' 或 '0.003'，仅一般空调使用)
+         * @returns {object} 计算结果
+         */
+        function calculateCondensatePipeDiameter(coolingLoad, type, leakRate) {
+            let selectedTable;
+            let calculationBasis;
+            let description;
+
+            if (type === 'general') {
+                selectedTable = condensateData.general[leakRate];
+                calculationBasis = `表3.3.9-1 一般空调 (渗漏率${leakRate})`;
+                description = `一般空调机组每1kW冷负荷产生0.4kg~0.8kg的冷凝水，管道渗漏率设为${leakRate}`;
+            } else {
+                selectedTable = condensateData.vrv;
+                calculationBasis = '表3.3.9-2 多联式空调';
+                description = '多联式空调（VRV）系统专用冷凝水管径选择，考虑了变频控制特性';
+            }
+
+            // 在选择表中查找合适的管径
+            let recommendedDiameter = null;
+            let loadRange = null;
+
+            for (const row of selectedTable) {
+                if (coolingLoad >= row.minLoad && coolingLoad <= row.maxLoad) {
+                    recommendedDiameter = row.diameter;
+                    if (row.maxLoad === Infinity) {
+                        loadRange = `>${row.minLoad}kW`;
+                    } else {
+                        loadRange = `${row.minLoad}-${row.maxLoad}kW`;
+                    }
+                    break;
+                }
+            }
+
+            if (!recommendedDiameter) {
+                throw new Error('输入的冷负荷超出图集范围');
+            }
+
+            return {
+                diameter: recommendedDiameter,
+                loadRange: loadRange,
+                calculationBasis: calculationBasis,
+                description: description,
+                inputLoad: coolingLoad,
+                type: type,
+                leakRate: leakRate
+            };
+        }
+
+        /**
+         * 显示冷凝水管径计算结果
+         */
+        function displayCondensateResult(result) {
+            // 显示推荐结果卡片
+            const highlightCard = document.getElementById('condensate-result-highlight');
+            highlightCard.style.display = 'block';
+
+            document.getElementById('condensate-recommended-pipe').textContent = result.diameter;
+            document.getElementById('condensate-load-range').textContent = `适用负荷: ${result.loadRange}`;
+            document.getElementById('condensate-calculation-basis').textContent = `计算依据: ${result.calculationBasis}`;
+
+            // 填充参数说明
+            const parametersContainer = document.getElementById('condensate-parameters');
+            parametersContainer.innerHTML = `
+                <div class="parameter-group">
+                    <h4><i class="ri-settings-3-line"></i> 输入参数</h4>
+                    <ul>
+                        <li><strong>冷负荷：</strong>${result.inputLoad} kW</li>
+                        <li><strong>计算类型：</strong>${result.type === 'general' ? '一般空调冷凝水管' : '多联式空调冷凝水管'}</li>
+                        ${result.type === 'general' ? `<li><strong>渗漏率：</strong>${result.leakRate}</li>` : ''}
+                    </ul>
+                </div>
+                
+                <div class="parameter-group">
+                    <h4><i class="ri-book-open-line"></i> 设计说明</h4>
+                    <p>${result.description}</p>
+                    <p><strong>注意事项：</strong></p>
+                    <ul>
+                        <li>冷凝水管道应设置必要的存水弯和清扫口</li>
+                        <li>管道坡度应符合设计规范要求，确保冷凝水顺畅排放</li>
+                        <li>多联式空调系统应考虑部分负荷运行工况</li>
+                    </ul>
+                </div>
+            `;
+
+            // 显示结果区域
+            dom.condensateResultsSection.style.display = 'block';
+            
+            // 滚动到结果区域
+            dom.condensateResultsSection.scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'start' 
+            });
+        }
+
+        function displayCondensateBatchResults(results, condensateType, leakRate) {
+            // 隐藏单管径结果，显示批量结果
+            const highlightCard = document.getElementById('condensate-result-highlight');
+            highlightCard.style.display = 'none';
+            
+            const batchResults = document.getElementById('condensate-batch-results');
+            batchResults.style.display = 'block';
+            
+            const exportBtn = dom.exportCondensateBatchCsvBtn;
+            exportBtn.style.display = 'inline-block';
+
+            // 填充结果表格
+            const tableBody = document.querySelector('#condensate-batch-results-table tbody');
+            tableBody.innerHTML = '';
+
+            let totalLoad = 0;
+            let successCount = 0;
+            const diameterCount = {};
+
+            results.forEach(item => {
+                const row = tableBody.insertRow();
+                
+                if (item.error) {
+                    row.innerHTML = `
+                        <td>管段 ${item.index}</td>
+                        <td>${item.load}</td>
+                        <td class="error-cell">计算失败</td>
+                        <td>-</td>
+                        <td>-</td>
+                    `;
+                    row.classList.add('error-row');
+                } else {
+                    const result = item.result;
+                    row.innerHTML = `
+                        <td>管段 ${item.index}</td>
+                        <td>${item.load}</td>
+                        <td class="diameter-cell">${result.diameter}</td>
+                        <td>${result.loadRange}</td>
+                        <td>${result.calculationBasis}</td>
+                    `;
+                    
+                    totalLoad += item.load;
+                    successCount++;
+                    
+                    // 统计管径使用情况
+                    if (diameterCount[result.diameter]) {
+                        diameterCount[result.diameter]++;
+                    } else {
+                        diameterCount[result.diameter] = 1;
+                    }
+                }
+            });
+
+            // 生成汇总信息
+            const summaryContainer = document.getElementById('condensate-batch-summary');
+            let diameterSummary = '';
+            Object.keys(diameterCount).sort().forEach(diameter => {
+                diameterSummary += `<span class="diameter-stat">${diameter}: ${diameterCount[diameter]}段</span>`;
+            });
+
+            summaryContainer.innerHTML = `
+                <div class="summary-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">总管段数:</span>
+                        <span class="stat-value">${results.length} 段</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">计算成功:</span>
+                        <span class="stat-value success">${successCount} 段</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">总冷负荷:</span>
+                        <span class="stat-value">${totalLoad.toFixed(1)} kW</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">计算类型:</span>
+                        <span class="stat-value">${condensateType === 'general' ? '一般空调' : '多联式空调'}</span>
+                    </div>
+                    ${condensateType === 'general' ? `
+                    <div class="stat-item">
+                        <span class="stat-label">渗漏率:</span>
+                        <span class="stat-value">${leakRate}</span>
+                    </div>` : ''}
+                </div>
+                <div class="diameter-summary">
+                    <span class="summary-label">管径统计:</span>
+                    <div class="diameter-stats">${diameterSummary}</div>
+                </div>
+            `;
+
+            // 填充设计参数说明
+            const parametersContainer = document.getElementById('condensate-parameters');
+            parametersContainer.innerHTML = `
+                <div class="parameter-group">
+                    <h4><i class="ri-settings-3-line"></i> 批量计算参数</h4>
+                    <ul>
+                        <li><strong>计算管段数：</strong>${results.length} 段</li>
+                        <li><strong>成功计算：</strong>${successCount} 段</li>
+                        <li><strong>计算类型：</strong>${condensateType === 'general' ? '一般空调冷凝水管' : '多联式空调冷凝水管'}</li>
+                        ${condensateType === 'general' ? `<li><strong>渗漏率：</strong>${leakRate}</li>` : ''}
+                        <li><strong>计算依据：</strong>15K519《暖通空调设计常用数据》</li>
+                    </ul>
+                </div>
+                
+                <div class="parameter-group">
+                    <h4><i class="ri-book-open-line"></i> 设计说明</h4>
+                    <p>批量计算基于15K519图集的冷凝水管径选择表，每个管段根据其冷负荷值独立选择最适合的管径。</p>
+                    <p><strong>设计要点：</strong></p>
+                    <ul>
+                        <li>冷凝水管道应设置必要的存水弯和清扫口</li>
+                        <li>管道坡度应符合设计规范要求，确保冷凝水顺畅排放</li>
+                        <li>多联式空调系统应考虑部分负荷运行工况</li>
+                        <li>不同管径的管段应合理连接，避免局部阻力过大</li>
+                    </ul>
+                </div>
+            `;
+
+            // 显示结果区域并滚动到视图
+            dom.condensateResultsSection.style.display = 'block';
+            dom.condensateResultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            // 存储结果数据供导出使用
+            window.condensateBatchResultsData = {
+                results: results,
+                condensateType: condensateType,
+                leakRate: leakRate,
+                totalLoad: totalLoad,
+                successCount: successCount,
+                diameterCount: diameterCount
+            };
         }
 
         // --- Single Calculation Logic ---
@@ -5116,6 +6134,122 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         function updateBatchRowNumbers() {
             Array.from(dom.batchInputTableBody.rows).forEach((row, index) => {
                 row.cells[0].textContent = `管段 ${index + 1}`;
+            });
+        }
+
+        // 冷凝水批量计算相关函数
+        function addCondensateBatchRow(load = '') {
+            const newRow = dom.condensateBatchInputTableBody.insertRow();
+            newRow.innerHTML = `
+                <td class="row-number"></td>
+                <td><input type="number" class="condensate-batch-load" placeholder="冷负荷值" value="${load}" min="0.1" step="0.1" aria-label="输入冷负荷值"></td>
+                <td class="action-cell">
+                    <button class="insert-row-btn" title="在此行后插入" aria-label="在此行后插入冷凝水管段"><i class="ri-add-line"></i></button>
+                    <button class="delete-row-btn" title="删除此行" aria-label="删除此冷凝水管段"><i class="ri-delete-bin-line"></i></button>
+                </td>`;
+            
+            newRow.querySelector('.delete-row-btn').addEventListener('click', () => { 
+                newRow.remove(); 
+                updateCondensateBatchRowNumbers(); 
+                updateMobileCondensateBatchInputs();
+            });
+            newRow.querySelector('.insert-row-btn').addEventListener('click', () => {
+                const newInsertedRow = addCondensateBatchRow('');
+                const currentIndex = Array.from(dom.condensateBatchInputTableBody.rows).indexOf(newRow);
+                if (currentIndex < dom.condensateBatchInputTableBody.rows.length - 1) {
+                    const nextRow = dom.condensateBatchInputTableBody.rows[currentIndex + 1];
+                    dom.condensateBatchInputTableBody.insertBefore(newInsertedRow, nextRow);
+                }
+                updateCondensateBatchRowNumbers();
+                updateMobileCondensateBatchInputs();
+            });
+            
+            updateCondensateBatchRowNumbers();
+            return newRow;
+        }
+
+        function updateCondensateBatchRowNumbers() {
+            Array.from(dom.condensateBatchInputTableBody.rows).forEach((row, index) => {
+                row.cells[0].textContent = `管段 ${index + 1}`;
+            });
+        }
+
+        // 移动端冷凝水批量输入更新
+        function updateMobileCondensateBatchInputs() {
+            const container = dom.mobileCondensateBatchInputsContainer;
+            if (!container) {
+                console.warn('移动端容器不存在，跳过更新');
+                return;
+            }
+
+            // 清理现有事件监听器（通过重建DOM避免内存泄漏）
+            container.innerHTML = '';
+            
+            Array.from(dom.condensateBatchInputTableBody.rows).forEach((row, index) => {
+                const loadInput = row.querySelector('.condensate-batch-load');
+                if (!loadInput) {
+                    console.warn(`第${index + 1}行缺少输入框`);
+                    return;
+                }
+                
+                const loadValue = loadInput.value || '';
+                const cardElement = document.createElement('div');
+                cardElement.className = 'condensate-batch-input-card';
+                cardElement.innerHTML = `
+                    <div class="card-header">
+                        <span>管段 ${index + 1}</span>
+                        <div class="card-actions">
+                            <button class="insert-card-btn" data-index="${index}" title="在此后插入"><i class="ri-add-line"></i></button>
+                            <button class="delete-card-btn" data-index="${index}" title="删除"><i class="ri-delete-bin-line"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-row">
+                        <label>冷负荷 (kW):</label>
+                        <input type="number" class="mobile-condensate-batch-load" value="${loadValue}" data-index="${index}" placeholder="例如：50" min="0.1" step="0.1">
+                    </div>
+                `;
+                
+                // 立即绑定事件，避免查询性能问题
+                const mobileInput = cardElement.querySelector('.mobile-condensate-batch-load');
+                const deleteBtn = cardElement.querySelector('.delete-card-btn');
+                const insertBtn = cardElement.querySelector('.insert-card-btn');
+                
+                // 双向数据绑定
+                mobileInput.addEventListener('input', function() {
+                    const currentIndex = parseInt(this.getAttribute('data-index'));
+                    const desktopRow = dom.condensateBatchInputTableBody.rows[currentIndex];
+                    if (desktopRow) {
+                        const desktopInput = desktopRow.querySelector('.condensate-batch-load');
+                        if (desktopInput) {
+                            desktopInput.value = this.value;
+                        }
+                    }
+                });
+                
+                // 删除按钮事件
+                deleteBtn.addEventListener('click', function() {
+                    const currentIndex = parseInt(this.getAttribute('data-index'));
+                    const targetRow = dom.condensateBatchInputTableBody.rows[currentIndex];
+                    if (targetRow) {
+                        targetRow.remove();
+                        updateCondensateBatchRowNumbers();
+                        updateMobileCondensateBatchInputs();
+                    }
+                });
+                
+                // 插入按钮事件
+                insertBtn.addEventListener('click', function() {
+                    const currentIndex = parseInt(this.getAttribute('data-index'));
+                    const newRow = addCondensateBatchRow('');
+                    if (currentIndex < dom.condensateBatchInputTableBody.rows.length - 1) {
+                        const nextRow = dom.condensateBatchInputTableBody.rows[currentIndex + 1];
+                        dom.condensateBatchInputTableBody.insertBefore(newRow, nextRow);
+                    }
+                    updateCondensateBatchRowNumbers();
+                    updateMobileCondensateBatchInputs();
+                });
+                
+                container.appendChild(cardElement);
             });
         }
 
@@ -6687,6 +7821,132 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             
             // 触发参数更新事件
             onParameterChange();
+        }
+
+        function exportCondensateBatchResultsToCSV() {
+            console.log('exportCondensateBatchResultsToCSV called');
+            
+            if (!window.condensateBatchResultsData || !window.condensateBatchResultsData.results) {
+                showToast('没有可导出的数据。', 'error');
+                return;
+            }
+
+            const data = window.condensateBatchResultsData;
+            const timestamp = new Date().toLocaleString('zh-CN', {
+                year: 'numeric', month: '2-digit', day: '2-digit',
+                hour: '2-digit', minute: '2-digit', second: '2-digit',
+                hour12: false
+            }).replace(/[\/\s:]/g, match => match === '/' ? '-' : match === ' ' ? '_' : '-');
+            
+            // 准备Excel数据
+            const excelData = [];
+            
+            // 添加文件头部信息
+            excelData.push(['暖通空调管径计算器 v0.2.4 - 冷凝水管径批量计算结果']);
+            excelData.push([]);
+            excelData.push(['导出时间：' + new Date().toLocaleString('zh-CN')]);
+            excelData.push(['计算模式：冷凝水管径批量计算']);
+            excelData.push([]);
+            
+            // 添加计算参数信息
+            const systemTypeText = data.condensateType === 'general' ? '一般空调冷凝水管' : '多联式空调冷凝水管';
+            excelData.push(['计算参数：']);
+            excelData.push(['• 系统类型：' + systemTypeText]);
+            if (data.condensateType === 'general') {
+                excelData.push(['• 渗漏率：' + data.leakRate]);
+            }
+            excelData.push(['• 计算依据：15K519《暖通空调设计常用数据》']);
+            excelData.push(['• 计算管段数：' + data.results.length + ' 段']);
+            excelData.push(['• 成功计算：' + data.successCount + ' 段']);
+            excelData.push(['• 总冷负荷：' + data.totalLoad.toFixed(1) + ' kW']);
+            excelData.push([]);
+            
+            // 添加管径统计
+            excelData.push(['管径统计：']);
+            Object.keys(data.diameterCount).sort().forEach(diameter => {
+                excelData.push(['• ' + diameter + '：' + data.diameterCount[diameter] + ' 段']);
+            });
+            excelData.push([]);
+            
+            // 添加表格标题
+            excelData.push(['【批量计算结果明细】']);
+            excelData.push([]);
+            excelData.push(['管段序号', '冷负荷 (kW)', '推荐管径', '适用负荷范围 (kW)', '计算依据', '备注']);
+            
+            // 添加计算结果数据
+            data.results.forEach(item => {
+                if (item.error) {
+                    excelData.push([
+                        '管段 ' + item.index,
+                        item.load,
+                        '计算失败',
+                        '-',
+                        '-',
+                        item.error
+                    ]);
+                } else {
+                    const result = item.result;
+                    excelData.push([
+                        '管段 ' + item.index,
+                        item.load,
+                        result.diameter,
+                        result.loadRange,
+                        result.calculationBasis,
+                        '正常'
+                    ]);
+                }
+            });
+            
+            excelData.push([]);
+            excelData.push(['说明：']);
+            excelData.push(['• 冷凝水管径选择基于15K519图集标准表格']);
+            excelData.push(['• 一般空调机组每1kW冷负荷产生0.4kg~0.8kg的冷凝水']);
+            excelData.push(['• 多联式空调系统有专用的管径选择表']);
+            excelData.push(['• 冷凝水管道应设置必要的存水弯和清扫口']);
+            excelData.push(['• 管道坡度应符合设计规范要求，确保冷凝水顺畅排放']);
+            
+            // 使用SheetJS导出Excel文件
+            if (typeof XLSX !== 'undefined') {
+                try {
+                    const ws = XLSX.utils.aoa_to_sheet(excelData);
+                    const wb = XLSX.utils.book_new();
+                    XLSX.utils.book_append_sheet(wb, ws, "冷凝水管径计算");
+                    
+                    // 设置列宽
+                    const colWidths = [
+                        { wch: 12 }, // 管段序号
+                        { wch: 15 }, // 冷负荷
+                        { wch: 12 }, // 推荐管径
+                        { wch: 20 }, // 适用负荷范围
+                        { wch: 18 }, // 计算依据
+                        { wch: 10 }  // 备注
+                    ];
+                    ws['!cols'] = colWidths;
+                    
+                    XLSX.writeFile(wb, `冷凝水管径批量计算结果_${timestamp}.xlsx`);
+                    showToast('Excel文件导出成功！', 'success');
+                    return;
+                } catch (error) {
+                    console.warn('Excel导出失败，使用CSV格式：', error);
+                }
+            }
+            
+            // 降级到CSV格式
+            const csvContent = excelData.map(row => 
+                row.map(cell => `"${cell}"`).join(',')
+            ).join('\n');
+            
+            const blob = new Blob(['\ufeff' + csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `冷凝水管径批量计算结果_${timestamp}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showToast('CSV文件导出成功！', 'success');
         }
 
         /**
@@ -8800,6 +10060,24 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             
             // 初始化鼠标滚轮防护
             preventWheelOnNumberInputs();
+            
+            // HTML转义函数 - 安全性改进
+            function escapeHtml(text) {
+                if (typeof text !== 'string') {
+                    return text;
+                }
+                const map = {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#039;'
+                };
+                return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+            }
+            
+            // 将escapeHtml函数添加到全局作用域供其他函数使用
+            window.escapeHtml = escapeHtml;
 
             const savedTheme = localStorage.getItem('theme');
             if (savedTheme) {
