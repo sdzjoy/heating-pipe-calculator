@@ -1,6 +1,6 @@
 <!--
 ================================================================================
-             暖通空调管径计算器 v0.2.5 - 专业暖通空调管道设计工具
+             暖通空调管径计算器 v0.2.7 - 专业暖通空调管道设计工具
 ================================================================================
 
 这是一个专为暖通空调工程师设计的管道直径计算工具。
@@ -21,7 +21,7 @@
 - 符合中国工程设计规范要求
 
 开源软件 - GitHub: https://github.com/sdzjoy/heating-pipe-calculator
-版本：v0.2.5
+版本：v0.2.7
 ================================================================================
 -->
 
@@ -49,7 +49,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- 网页标题，会显示在浏览器标签页上 -->
-    <title>暖通空调管径计算器v0.2.5</title>
+    <title>暖通空调管径计算器v0.2.7</title>
     
     <!-- Excel导出库 -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -97,27 +97,27 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         使用Unicode符号和CSS实现本地图标，无需在线资源
         */
         
-        .ri-thermometer-line::before { content: "🌡️"; font-size: 1.1em; }
+        .ri-thermometer-line::before { content: "🌡"; font-size: 1.1em; }
         .ri-hammer-line::before { content: "🔧"; }
-        .ri-scales-3-line::before { content: "⚖️"; }
+        .ri-scales-3-line::before { content: "⚖"; }
         .ri-calculator-line::before { content: "🧮"; }
         .ri-ruler-2-line::before { content: "📏"; }
         .ri-file-list-3-line::before { content: "📋"; }
-        .ri-route-line::before { content: "🗺️"; }
+        .ri-route-line::before { content: "🗺"; }
         .ri-refresh-line::before { content: "↻"; font-weight: bold; }
-        .ri-keyboard-box-line::before { content: "⌨️"; }
+        .ri-keyboard-box-line::before { content: "⌨"; font-size: 0.9em; }
         .ri-add-line::before { content: "+"; font-weight: bold; font-size: 1.2em; }
-        .ri-delete-bin-line::before { content: "🗑️"; }
+        .ri-delete-bin-line::before { content: "🗑"; }
         .ri-play-list-add-line::before { content: "▶"; font-weight: bold; }
         .ri-lightbulb-line::before { content: "💡"; }
-        .ri-information-line::before { content: "ℹ️"; }
-        .ri-settings-3-line::before { content: "⚙️"; }
+        .ri-information-line::before { content: "ℹ"; font-weight: bold; color: #06b6d4; }
+        .ri-settings-3-line::before { content: "⚙"; }
         .ri-list-ordered::before { content: "📝"; }
         .ri-lightbulb-flash-line::before { content: "⚡"; }
         .ri-github-fill::before { content: "🐙"; }
         .ri-sun-line::before { content: "☀"; font-weight: bold; font-size: 1.1em; }
         .ri-moon-line::before { content: "☽"; font-weight: bold; font-size: 1.1em; }
-        .ri-database-2-line::before { content: "🗄️"; }
+        .ri-database-2-line::before { content: "🗄"; }
         .ri-file-excel-2-line::before { content: "📊"; }
         .ri-tools-line::before { content: "🔧"; }
         .ri-circle-line::before { content: "⭕"; }
@@ -138,7 +138,13 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         .ri-arrow-right-up-line::before { content: "↗"; font-weight: bold; }
         .ri-arrow-left-down-line::before { content: "↙"; font-weight: bold; }
         .ri-temp-hot-line::before { content: "🔥"; font-weight: bold; font-size: 1.1em; }
-        .ri-temp-cold-line::before { content: "❄️"; font-weight: bold; font-size: 1.1em; }
+        .ri-temp-cold-line::before { content: "❄"; font-weight: bold; font-size: 1.1em; }
+        .ri-book-open-line::before { content: "📖"; }
+        .ri-function-line::before { content: "ƒ"; font-weight: bold; font-size: 1.1em; }
+        .ri-alert-line::before { content: "⚠"; font-weight: bold; font-size: 1.1em; color: #f39c12; }
+        .ri-arrow-left-right-line::before { content: "↔"; font-weight: bold; }
+        .ri-eye-line::before { content: "👁"; }
+        .ri-eye-off-line::before { content: "🙈"; }
         
         /* 图标基础样式 */
         [class*="ri-"] {
@@ -156,10 +162,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             font-size: 1em;
             margin-right: 0.3em;
             vertical-align: baseline;
-            font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+            font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "EmojiOne", "Twemoji", "Helvetica Neue", "Arial", sans-serif;
             text-rendering: optimizeLegibility;
             width: 1.2em;
             text-align: center;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
         
         /* 
@@ -1802,7 +1810,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             
             #radiator-groups-table input[type="text"] {
                 width: 95% !important; /* 充分利用列宽 */
-                max-width: 50px !important;
+                max-width: 80px !important; /* 增加最大宽度以保持一致性 */
                 min-width: 40px !important;
                 text-align: center;
                 font-size: 14px !important;
@@ -1814,15 +1822,23 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }
             
             #radiator-groups-table input[type="number"] {
-                width: 98% !important; /* 充分利用列宽 */
+                width: 70px !important; /* 设置固定宽度确保一致性 */
                 max-width: 70px !important;
-                min-width: 50px !important;
+                min-width: 70px !important;
                 font-size: 14px !important;
                 padding: 8px 2px !important; /* 减少水平内边距 */
                 height: 36px !important;
-                box-sizing: border-box;
+                box-sizing: border-box !important;
                 border-radius: 4px;
                 -webkit-appearance: none; /* iOS样式重置 */
+                flex: 0 0 auto !important; /* 禁止伸缩 */
+            }
+            
+            /* 额外的高优先级规则确保覆盖全局样式 */
+            table#radiator-groups-table input[type="number"] {
+                width: 70px !important;
+                max-width: 70px !important;
+                min-width: 70px !important;
             }
             
             /* 移动端输入框焦点和触控优化 */
@@ -1976,15 +1992,33 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }
             
             #radiator-groups-table input[type="text"] {
-                max-width: 26px !important; /* 类型输入框最最小 */
+                max-width: 35px !important; /* 增加类型输入框宽度以保持一致性 */
                 font-size: 11px !important;
                 padding: 2px 0px !important;
             }
             
             #radiator-groups-table input[type="number"] {
-                max-width: 35px !important; /* 数量输入框最最紧凑 */
+                width: 50px !important; /* 设置固定宽度确保一致性 */
+                max-width: 50px !important;
+                min-width: 50px !important;
                 font-size: 11px !important;
                 padding: 2px 1px !important;
+                box-sizing: border-box !important;
+                flex: 0 0 auto !important; /* 禁止伸缩 */
+            }
+            
+            /* 移动端额外的高优先级规则 */
+            table#radiator-groups-table input[type="number"] {
+                width: 50px !important;
+                max-width: 50px !important;
+                min-width: 50px !important;
+            }
+            
+            /* 移动端专门覆盖auto宽度 */
+            #radiator-groups-table .radiator-group-pieces {
+                width: 50px !important;
+                max-width: 50px !important;
+                min-width: 50px !important;
             }
             
             /* 小屏幕表格整体优化 */
@@ -2312,9 +2346,15 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         
         #radiator-types-table .radiator-type-name,
         #radiator-types-table .radiator-type-heat,
-        #radiator-groups-table .radiator-group-pieces,
         #radiator-groups-table .radiator-group-type {
             width: auto;
+        }
+        
+        /* 散热器组数量输入框使用固定宽度，而不是auto */
+        #radiator-groups-table .radiator-group-pieces {
+            width: 70px !important;
+            max-width: 70px !important;
+            min-width: 70px !important;
         }
         
         /* 环路计算表格列宽优化 - 确保对齐 */
@@ -3728,7 +3768,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
 </head>
 <body>
     <div class="header">
-        <h1>暖通空调管径计算器v0.2.5</h1>
+        <h1>暖通空调管径计算器v0.2.7</h1>
         <p class="github-link">
             <a href="https://github.com/sdzjoy/heating-pipe-calculator" target="_blank" rel="noopener noreferrer" title="访问GitHub仓库">
                 <i class="ri-github-fill"></i>
@@ -4098,9 +4138,11 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                         </div>
                     </div>
                 </div>
-                <div class="loop-actions">
-                    <button id="loop-calculate-btn"><i class="ri-calculator-line"></i> 开始计算环路管径</button>
-                </div>
+                    
+                    <!-- 计算按钮 -->
+                    <div class="loop-actions">
+                        <button id="loop-calculate-btn"><i class="ri-calculator-line"></i> 开始计算环路管径</button>
+                    </div>
                 </div>
             </div>
 
@@ -6664,7 +6706,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             const systemType = dom.systemTypeGlobal.value;
             const systemName = getSystemTypeName(systemType);
             const loadTypeText = systemType === 'heating' ? '热负荷' : '制冷负荷';
-            excelData.push([`暖通空调管径计算器 v0.2.5 - 热力外线计算结果 (${systemName})`]);
+            excelData.push([`暖通空调管径计算器 v0.2.7 - 热力外线计算结果 (${systemName})`]);
             excelData.push([]);
             excelData.push(['导出时间：' + new Date().toLocaleString('zh-CN')]);
             excelData.push([`计算模式：热力外线计算（累计${loadTypeText}模式 - ${systemName}）`]);
@@ -6711,7 +6753,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             excelData.push([]);
             excelData.push(['生成时间：' + new Date().toLocaleString('zh-CN')]);
             excelData.push(['开源项目：https://github.com/sdzjoy/heating-pipe-calculator']);
-            excelData.push(['软件版本：暖通空调管径计算器 v0.2.5']);
+            excelData.push(['软件版本：暖通空调管径计算器 v0.2.7']);
 
             // 使用Excel导出
             exportToExcel(excelData, `热力外线计算结果_${timestamp}.xlsx`, '热力外线计算');
@@ -6923,12 +6965,16 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                     </td>
                 `;
             } else {
-                // 空调模式：设备名称 + 制冷负荷
+                // 空调模式：设备类型 + 设备数量
+                const firstType = dom.radiatorTypesTableBody.rows.length > 0 
+                    ? dom.radiatorTypesTableBody.rows[0].querySelector('.radiator-type-name').value 
+                    : '';
+                const typePlaceholder = firstType ? `选择设备类型 (如${firstType})` : '请先在步骤一中定义设备类型';
                 newRow.innerHTML = `
                     <td class="row-number"></td>
-                    <td><input type="text" class="radiator-group-type" placeholder="输入设备名称 (如办公室风盘)" value=""></td>
-                    <td style="display: none;"><input type="number" class="radiator-group-pieces" value="0" style="display: none;"></td>
-                    <td><input type="number" class="radiator-group-load" placeholder="输入制冷负荷 (kW)" value="" min="0" step="0.1"></td>
+                    <td><input type="text" class="radiator-group-type" placeholder="${typePlaceholder}" value="${firstType}"></td>
+                    <td><input type="number" class="radiator-group-pieces" placeholder="数量" value="1" min="1" step="1"></td>
+                    <td style="display: none;"><input type="number" class="radiator-group-load" value="0" style="display: none;"></td>
                     <td class="action-cell">
                         <button class="insert-row-btn" title="在此行后插入" aria-label="在此行后插入"><i class="ri-add-line"></i></button>
                         <button class="delete-row-btn" title="删除此组" aria-label="删除此组"><i class="ri-delete-bin-line"></i></button>
@@ -6961,18 +7007,19 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             // 获取现有行数
             const existingRows = dom.radiatorGroupsTableBody.rows;
             
-            // 确定继承数据：优先从最后一行继承，否则使用默认值
+            // 确定继承数据：智能继承策略，优先从视觉上的第一行继承
             let inheritedType = '';
             let inheritedPieces = '';
             let inheritedLoad = '';
             
             if (existingRows.length > 0) {
-                const lastRow = existingRows[existingRows.length - 1];
-                const typeValue = lastRow.querySelector('.radiator-group-type').value;
-                const piecesValue = lastRow.querySelector('.radiator-group-pieces').value;
-                const loadValue = lastRow.querySelector('.radiator-group-load').value;
+                // 优先从视觉上的第一行继承数据（用户最近修改的行）
+                const firstVisualRow = existingRows[0];
+                const typeValue = firstVisualRow.querySelector('.radiator-group-type').value;
+                const piecesValue = firstVisualRow.querySelector('.radiator-group-pieces').value;
+                const loadValue = firstVisualRow.querySelector('.radiator-group-load').value;
                 
-                // 精确继承最后一行的数据，包括"0"值
+                // 精确继承第一行的数据，包括"0"值
                 inheritedType = typeValue !== undefined ? typeValue : '';
                 inheritedPieces = piecesValue !== undefined ? piecesValue : '';
                 inheritedLoad = loadValue !== undefined ? loadValue : '';
@@ -6981,7 +7028,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 inheritedType = dom.radiatorTypesTableBody.rows.length > 0 
                     ? dom.radiatorTypesTableBody.rows[0].querySelector('.radiator-type-name').value 
                     : '';
-                inheritedPieces = '10';
+                // 根据系统类型设置默认数量值
+                inheritedPieces = (systemType === 'heating') ? '10' : '1';
                 inheritedLoad = '';
             }
             
@@ -7001,12 +7049,14 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                     </td>
                 `;
             } else {
-                // 空调模式：设备名称 + 制冷负荷
+                // 空调模式：设备类型 + 设备数量
+                const typePlaceholder = inheritedType ? `选择设备类型 (如${inheritedType})` : '请先在步骤一中定义设备类型';
+                const pieceValue = inheritedPieces !== '' ? inheritedPieces : '1'; // 空调模式下用数量替代片数，保留"0"值
                 newRow.innerHTML = `
                     <td class="row-number"></td>
-                    <td><input type="text" class="radiator-group-type" placeholder="输入设备名称 (如办公室风盘)" value="${inheritedType}"></td>
-                    <td style="display: none;"><input type="number" class="radiator-group-pieces" value="0" style="display: none;"></td>
-                    <td><input type="number" class="radiator-group-load" placeholder="输入制冷负荷 (kW)" value="${inheritedLoad}" min="0" step="0.1"></td>
+                    <td><input type="text" class="radiator-group-type" placeholder="${typePlaceholder}" value="${inheritedType}"></td>
+                    <td><input type="number" class="radiator-group-pieces" placeholder="数量" value="${pieceValue}" min="1" step="1"></td>
+                    <td style="display: none;"><input type="number" class="radiator-group-load" value="0" style="display: none;"></td>
                     <td class="action-cell">
                         <button class="insert-row-btn" title="在此行后插入" aria-label="在此行后插入"><i class="ri-add-line"></i></button>
                         <button class="delete-row-btn" title="删除此组" aria-label="删除此组"><i class="ri-delete-bin-line"></i></button>
@@ -7191,7 +7241,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                         </div>
                     `;
                 } else {
-                    // 空调模式：设备名称 + 制冷负荷
+                    // 空调模式：设备类型 + 设备数量
                     card.innerHTML = `
                         <div class="card-row">
                             <div class="group-number">${i + 1}</div>
@@ -7199,8 +7249,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                             <input type="text" class="card-input" value="${typeInput.value}" data-row="${i}" data-field="type">
                         </div>
                         <div class="card-row">
-                            <div class="card-label">制冷负荷 (kW):</div>
-                            <input type="number" class="card-input" placeholder="kW" value="${loadInput ? loadInput.value : ''}" data-row="${i}" data-field="load">
+                            <div class="card-label">设备数量:</div>
+                            <input type="number" class="card-input" placeholder="数量" value="${piecesInput.value}" data-row="${i}" data-field="pieces" min="1" step="1">
                         </div>
                         <div class="card-actions">
                             <button class="card-insert-btn" data-row="${i}" style="margin-right: 5px;">插入</button>
@@ -7415,19 +7465,30 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                     return { typeName, pieces, isHeating: true };
                 }).filter(Boolean);
             } else {
-                // 空调模式：设备名称 + 直接制冷负荷
-                groups = Array.from(dom.radiatorGroupsTableBody.rows).map(row => {
-                    const deviceName = row.querySelector('.radiator-group-type').value.trim();
-                    const coolingLoadInput = row.querySelector('.radiator-group-load');
-                    const coolingLoad = coolingLoadInput ? parseFloat(coolingLoadInput.value) : 0;
-                    if (!deviceName || isNaN(coolingLoad) || coolingLoad <= 0) return null;
-                    return { deviceName, coolingLoad, isHeating: false };
-                }).filter(Boolean);
+                // 空调模式：设备类型 + 设备数量（展开为多个独立管段）
+                groups = [];
+                Array.from(dom.radiatorGroupsTableBody.rows).forEach(row => {
+                    const typeName = row.querySelector('.radiator-group-type').value.trim().toUpperCase();
+                    const quantity = parseInt(row.querySelector('.radiator-group-pieces').value, 10);
+                    if (!typeName || isNaN(quantity) || quantity <= 0 || !typeDetails.has(typeName)) return;
+                    
+                    // 获取单台设备制冷量
+                    const unitCapacity = typeDetails.get(typeName)?.output || 0;
+                    
+                    // 根据数量展开为多个独立的相同设备管段
+                    for (let i = 0; i < quantity; i++) {
+                        groups.push({ 
+                            typeName, 
+                            singleLoad: unitCapacity, 
+                            isHeating: false 
+                        });
+                    }
+                });
             }
 
             if (groups.length === 0) { 
                 const groupText = isHeating ? '散热器组' : '空调设备';
-                const typeText = isHeating ? '散热器型号已在步骤一中定义' : '制冷负荷大于0';
+                const typeText = isHeating ? '散热器型号已在步骤一中定义' : '设备类型和数量均大于0';
                 showToast(`⚠️ 请先在"步骤二"中添加${groupText}，并确保${typeText}`, 'error'); 
                 return; 
             }
@@ -7443,8 +7504,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                         // 供暖模式：散热器型号×片数
                         return (typeDetails.get(g.typeName)?.output || 0) * g.pieces;
                     } else {
-                        // 空调模式：直接制冷负荷（kW转W）
-                        return g.coolingLoad * 1000;
+                        // 空调模式：单台设备制冷量（kW转W）
+                        return g.singleLoad * 1000;
                     }
                 });
                 
@@ -7460,27 +7521,19 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 }
 
                 // 回水管：从末端到热源，流量逐渐增大（因为收集各散热器组的回水）
-                // 根据v0.1.9正确实现：使用physicalLoadsW进行累加，然后反转
+                // 正确实现：从第一个散热器组开始累加，流量依次增大
                 let returnLoadsW = [];
                 let accumulatedLoad = 0;
-                for (const load of physicalLoadsW) {
-                    accumulatedLoad += load;
+                // 从第一个散热器组开始累加（顺序累加）
+                for (let i = 0; i < physicalLoadsW.length; i++) {
+                    accumulatedLoad += physicalLoadsW[i];
                     returnLoadsW.push(accumulatedLoad);
                 }
-                returnLoadsW.reverse();
 
                 const commonParams = getCommonParams();
                 const results = [];
                 
-                // 调试输出：验证负荷计算是否正确
-                console.log('=== 环路计算调试信息 ===');
-                if (isHeating) {
-                    console.log('physicalGroups:', physicalGroups.map(g => `${g.typeName}×${g.pieces}`));
-                } else {
-                    console.log('physicalGroups:', physicalGroups.map(g => `${g.deviceName}(${g.coolingLoad}kW)`));
-                }
-                console.log('supplyLoadsW:', supplyLoadsW.map(load => (load/1000).toFixed(2) + 'kW'));
-                console.log('returnLoadsW:', returnLoadsW.map(load => (load/1000).toFixed(2) + 'kW'));
+                // 环路计算：处理供水管和回水管的负荷分布
                 
                 for (let i = 0; i < physicalGroups.length; i++) {
                     const supplyCalc = calculateForOneLoad(supplyLoadsW[i] / 1000, commonParams);
@@ -7489,7 +7542,6 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                     const returnCalc = calculateForOneLoad(returnLoadsW[i] / 1000, commonParams);
                     const returnOptimal = findOptimalDiameter(returnCalc.results, commonParams);
                     
-                    console.log(`段${i+1}: 供水${(supplyLoadsW[i]/1000).toFixed(2)}kW -> ${supplyOptimal.sizeName}, 回水${(returnLoadsW[i]/1000).toFixed(2)}kW -> ${returnOptimal.sizeName}`);
                     
                     results.push({
                         groupInfo: physicalGroups[i],
@@ -7579,8 +7631,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                     const details = typeDetails.get(group.typeName);
                     equipmentInfo = `${group.pieces}片 (${(details?.name || '?')}型: ${(details?.output || 0)}W/片)`;
                 } else {
-                    // 空调模式：设备名称 + 制冷负荷
-                    equipmentInfo = `${group.deviceName} (${group.coolingLoad}kW)`;
+                    // 空调模式：单台设备信息
+                    const deviceDetails = typeDetails.get(group.typeName);
+                    const deviceName = deviceDetails?.name || group.typeName;
+                    equipmentInfo = `${group.typeName}×1台 (${deviceName}: ${group.singleLoad}kW/台)`;
                 }
                 firstRow.insertCell().textContent = equipmentInfo;
                 firstRow.insertCell().textContent = currentResult.supply.load.toFixed(2);
@@ -7609,7 +7663,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                         const subDetails = typeDetails.get(subGroup.typeName);
                         subEquipmentInfo = `${subGroup.pieces}片 (${(subDetails?.name || '?')}型: ${(subDetails?.output || 0)}W/片)`;
                     } else {
-                        subEquipmentInfo = `${subGroup.deviceName} (${subGroup.coolingLoad}kW)`;
+                        const subDeviceDetails = typeDetails.get(subGroup.typeName);
+                        const subDeviceName = subDeviceDetails?.name || subGroup.typeName;
+                        subEquipmentInfo = `${subGroup.typeName}×1台 (${subDeviceName}: ${subGroup.singleLoad}kW/台)`;
                     }
                     subsequentRow.insertCell().textContent = subEquipmentInfo;
                     subsequentRow.insertCell().textContent = res.supply.load.toFixed(2);
@@ -7622,8 +7678,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }
 
             // --- Process Return Table ---
-            // 根据v0.1.9正确实现：回水管需要反转results数组来正确显示流向
-            const reversedResults = [...results].reverse();
+            // 正确实现：回水管累加逻辑已在计算时处理，显示时无需再次反转
+            const reversedResults = [...results]; // 移除错误的reverse()
             i = 0;
             while (i < reversedResults.length) {
                 const currentResult = reversedResults[i];
@@ -7642,7 +7698,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 
                 const indexCell = firstRow.insertCell();
                 indexCell.rowSpan = rowspanCount;
-                indexCell.textContent = rowspanCount > 1 ? `${results.length - i}-${results.length - j + 1}` : `${results.length - i}`;
+                indexCell.textContent = rowspanCount > 1 ? `${j}-${i + 1}` : `${i + 1}`;
 
                 const group = currentResult.groupInfo;
                 let equipmentInfo;
@@ -7651,8 +7707,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                     const details = typeDetails.get(group.typeName);
                     equipmentInfo = `${group.pieces}片 (${(details?.name || '?')}型: ${(details?.output || 0)}W/片)`;
                 } else {
-                    // 空调模式：设备名称 + 制冷负荷
-                    equipmentInfo = `${group.deviceName} (${group.coolingLoad}kW)`;
+                    // 空调模式：单台设备信息
+                    const deviceDetails = typeDetails.get(group.typeName);
+                    const deviceName = deviceDetails?.name || group.typeName;
+                    equipmentInfo = `${group.typeName}×1台 (${deviceName}: ${group.singleLoad}kW/台)`;
                 }
                 firstRow.insertCell().textContent = equipmentInfo;
                 firstRow.insertCell().textContent = currentResult.return.load.toFixed(2);
@@ -7681,7 +7739,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                         const subDetails = typeDetails.get(subGroup.typeName);
                         subEquipmentInfo = `${subGroup.pieces}片 (${(subDetails?.name || '?')}型: ${(subDetails?.output || 0)}W/片)`;
                     } else {
-                        subEquipmentInfo = `${subGroup.deviceName} (${subGroup.coolingLoad}kW)`;
+                        const subDeviceDetails = typeDetails.get(subGroup.typeName);
+                        const subDeviceName = subDeviceDetails?.name || subGroup.typeName;
+                        subEquipmentInfo = `${subGroup.typeName}×1台 (${subDeviceName}: ${subGroup.singleLoad}kW/台)`;
                     }
                     subsequentRow.insertCell().textContent = subEquipmentInfo;
                     subsequentRow.insertCell().textContent = res.return.load.toFixed(2);
@@ -7719,7 +7779,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             // 添加文件头部信息
             const systemType = dom.systemTypeGlobal.value;
             const systemName = getSystemTypeName(systemType);
-            excelData.push([`暖通空调管径计算器 v0.2.5 - 批量计算结果 (${systemName})`]);
+            excelData.push([`暖通空调管径计算器 v0.2.7 - 批量计算结果 (${systemName})`]);
             excelData.push([]);
             excelData.push(['导出时间：' + new Date().toLocaleString('zh-CN')]);
             excelData.push([`计算模式：批量计算（独立管段计算 - ${systemName}）`]);
@@ -7781,7 +7841,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             excelData.push([]);
             excelData.push(['生成时间：' + new Date().toLocaleString('zh-CN')]);
             excelData.push(['开源项目：https://github.com/sdzjoy/heating-pipe-calculator']);
-            excelData.push(['软件版本：暖通空调管径计算器 v0.2.5']);
+            excelData.push(['软件版本：暖通空调管径计算器 v0.2.7']);
 
             // 使用Excel导出
             exportToExcel(excelData, `批量计算结果_${timestamp}.xlsx`, '批量计算');
@@ -7809,7 +7869,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             // 添加文件头部信息
             const systemType = dom.systemTypeGlobal.value;
             const systemName = getSystemTypeName(systemType);
-            excelData.push([`暖通空调管径计算器 v0.2.5 - 环路计算结果 (${systemName})`]);
+            excelData.push([`暖通空调管径计算器 v0.2.7 - 环路计算结果 (${systemName})`]);
             excelData.push([]);
             excelData.push(['导出时间：' + new Date().toLocaleString('zh-CN')]);
             const isHeating = systemType === 'heating';
@@ -7882,23 +7942,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             );
             excelData.push(supplyHeaders);
             
-            let currentSupplyPipeSize = '';
-            let currentSupplyIndex = '';
             supplyTable.querySelectorAll('tbody tr').forEach(row => {
                 const cells = Array.from(row.querySelectorAll('td'));
-                let rowData = [];
-                if (cells.length === 7) { // Full row (7 columns: 管段编号、散热器配置、承担热负荷、当前节点管径、推荐管径、水流速度、压力损失)
-                    currentSupplyIndex = cells[0].textContent.trim();
-                    currentSupplyPipeSize = cells[4].textContent.replace(/\s+/g, ' ').trim(); // 推荐管径在第5列(index 4)
-                    rowData = cells.map(td => td.innerText.replace(/\s+/g, ' ').trim());
-                } else { // Row with merged cells (推荐管径列有rowspan)
-                    rowData = [
-                        currentSupplyIndex,
-                        ...cells.slice(0, 3).map(td => td.innerText.trim()), // 散热器配置、承担热负荷、当前节点管径
-                        currentSupplyPipeSize, // 使用之前存储的推荐管径
-                        ...cells.slice(3, 5).map(td => td.innerText.trim()) // 水流速度、压力损失
-                    ];
-                }
+                // 当前环路计算表格有6列：管段名、设备参照、负荷、管径、流速、比摩阻
+                const rowData = cells.map(td => td.innerText.replace(/\s+/g, ' ').trim());
                 excelData.push(rowData);
             });
 
@@ -7913,23 +7960,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             );
             excelData.push(returnHeaders);
             
-            let currentReturnPipeSize = '';
-            let currentReturnIndex = '';
             returnTable.querySelectorAll('tbody tr').forEach(row => {
                 const cells = Array.from(row.querySelectorAll('td'));
-                let rowData = [];
-                if (cells.length === 7) { // Full row (7 columns: 管段编号、散热器配置、承担热负荷、当前节点管径、推荐管径、水流速度、压力损失)
-                    currentReturnIndex = cells[0].textContent.trim();
-                    currentReturnPipeSize = cells[4].textContent.replace(/\s+/g, ' ').trim(); // 推荐管径在第5列(index 4)
-                    rowData = cells.map(td => td.innerText.replace(/\s+/g, ' ').trim());
-                } else { // Row with merged cells (推荐管径列有rowspan)
-                    rowData = [
-                        currentReturnIndex,
-                        ...cells.slice(0, 3).map(td => td.innerText.trim()), // 散热器配置、承担热负荷、当前节点管径
-                        currentReturnPipeSize, // 使用之前存储的推荐管径
-                        ...cells.slice(3, 5).map(td => td.innerText.trim()) // 水流速度、压力损失
-                    ];
-                }
+                // 当前环路计算表格有6列：管段名、设备参照、负荷、管径、流速、比摩阻
+                const rowData = cells.map(td => td.innerText.replace(/\s+/g, ' ').trim());
                 excelData.push(rowData);
             });
             
@@ -7938,7 +7972,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             excelData.push([]);
             excelData.push(['生成时间：' + new Date().toLocaleString('zh-CN')]);
             excelData.push(['开源项目：https://github.com/sdzjoy/heating-pipe-calculator']);
-            excelData.push(['软件版本：暖通空调管径计算器 v0.2.5']);
+            excelData.push(['软件版本：暖通空调管径计算器 v0.2.7']);
 
             // 使用Excel导出
             exportToExcel(excelData, `环路计算结果_${timestamp}.xlsx`, '环路计算');
@@ -7990,7 +8024,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             const excelData = [];
             
             // 添加文件头部信息
-            excelData.push(['暖通空调管径计算器 v0.2.5 - 冷凝水管径批量计算结果']);
+            excelData.push(['暖通空调管径计算器 v0.2.7 - 冷凝水管径批量计算结果']);
             excelData.push([]);
             excelData.push(['导出时间：' + new Date().toLocaleString('zh-CN')]);
             excelData.push(['计算模式：冷凝水管径批量计算']);
@@ -8153,6 +8187,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 }
             }
             
+            // 清除旧的计算结果
+            clearLoopCalculationResults();
+            
             // 更新环路计算界面
             updateLoopCalculationInterface(systemType);
             
@@ -8204,6 +8241,41 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         /**
          * 更新环路计算界面的内容和布局
          */
+        function clearLoopCalculationResults() {
+            // 清除供水管计算结果表格
+            const supplyTableBody = document.querySelector('#loop-supply-results-table tbody');
+            if (supplyTableBody) {
+                supplyTableBody.innerHTML = '';
+            }
+            
+            // 清除回水管计算结果表格
+            const returnTableBody = document.querySelector('#loop-return-results-table tbody');
+            if (returnTableBody) {
+                returnTableBody.innerHTML = '';
+            }
+            
+            // 隐藏结果区域
+            const resultsSection = document.getElementById('loop-results');
+            if (resultsSection) {
+                resultsSection.style.display = 'none';
+            }
+            
+            // 清除设备配置表格
+            const groupsTableBody = document.querySelector('#radiator-groups-table tbody');
+            if (groupsTableBody) {
+                groupsTableBody.innerHTML = '';
+            }
+            
+            // 清除设备类型定义表格（安全方式，不重写HTML）
+            const radiatorTypesTableBody = document.querySelector('#radiator-types-table tbody');
+            if (radiatorTypesTableBody) {
+                // 安全地清除所有现有行
+                while (radiatorTypesTableBody.firstChild) {
+                    radiatorTypesTableBody.removeChild(radiatorTypesTableBody.firstChild);
+                }
+            }
+        }
+
         function updateLoopCalculationInterface(systemType) {
             const isHeating = systemType === 'heating';
             
@@ -8295,7 +8367,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 } else {
                     step2Description.innerHTML = `
                         <p style="margin: 0 0 6px 0;"><i class="ri-route-line"></i> <strong>输入顺序说明：</strong>按水流方向，从离主机最远的末端设备开始依次输入</p>
-                        <p style="margin: 0;"><i class="ri-keyboard-box-line"></i> <strong>快捷操作：</strong>可从Excel复制设备名称或制冷负荷，直接粘贴到表格中</p>
+                        <p style="margin: 0;"><i class="ri-keyboard-box-line"></i> <strong>快捷操作：</strong>可从Excel复制设备类型或数量，直接粘贴到表格中。制冷负荷将自动计算</p>
                     `;
                 }
             }
@@ -8313,18 +8385,29 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 }
                 if (groupHeader3) groupHeader3.style.display = 'none';
             } else {
-                if (groupHeader1) groupHeader1.textContent = '设备名称';
-                if (groupHeader2) groupHeader2.style.display = 'none';
-                if (groupHeader3) {
-                    groupHeader3.textContent = '制冷负荷 (kW)';
-                    groupHeader3.style.display = '';
+                if (groupHeader1) groupHeader1.textContent = '设备类型';
+                if (groupHeader2) {
+                    groupHeader2.textContent = '设备数量';
+                    groupHeader2.style.display = '';
                 }
+                if (groupHeader3) groupHeader3.style.display = 'none';
             }
             
             // 更新步骤二按钮和示例
             const addGroupBtnText = document.getElementById('add-group-btn-text');
-            if (addGroupBtnText) {
-                addGroupBtnText.textContent = isHeating ? '添加散热器组' : '添加空调设备';
+            const addGroupBtn = document.getElementById('add-radiator-group-btn');
+            const numToAddInput = document.getElementById('radiator-group-num-to-add');
+            
+            if (isHeating) {
+                // 供暖模式：显示按钮和输入框
+                if (addGroupBtnText) addGroupBtnText.textContent = '添加散热器组';
+                if (addGroupBtn) addGroupBtn.style.display = 'inline-block';
+                if (numToAddInput) numToAddInput.style.display = 'inline-block';
+            } else {
+                // 空调模式：显示按钮和输入框，但更改文本
+                if (addGroupBtnText) addGroupBtnText.textContent = '添加空调设备';
+                if (addGroupBtn) addGroupBtn.style.display = 'inline-block';
+                if (numToAddInput) numToAddInput.style.display = 'inline-block';
             }
             
             const step2Example = document.getElementById('step2-example');
@@ -8335,7 +8418,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                     `;
                 } else {
                     step2Example.innerHTML = `
-                        <i class="ri-lightbulb-flash-line"></i> <strong>布置示例：</strong>末端办公室(风盘4kW) → 会议室(新风机15kW) → 大厅(空调机80kW) → 机房
+                        <i class="ri-lightbulb-flash-line"></i> <strong>布置示例：</strong>末端办公室(风盘×1台) → 会议室(新风机×1台) → 大厅(空调机×1台) → 机房
                     `;
                 }
             }
@@ -8766,7 +8849,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             const timestamp = new Date().toISOString().slice(0, 19).replace(/:/g, '-').replace('T', '_');
 
             const excelData = [];
-            excelData.push([`暖通空调管径计算器 v0.2.5 - 空调水管计算结果 (${systemName})`]);
+            excelData.push([`暖通空调管径计算器 v0.2.7 - 空调水管计算结果 (${systemName})`]);
             excelData.push([]);
             excelData.push(['导出时间：' + new Date().toLocaleString('zh-CN')]);
             excelData.push([`计算模式：空调计算（${systemName}）`]);
@@ -8801,7 +8884,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             excelData.push([]);
             excelData.push(['生成时间：' + new Date().toLocaleString('zh-CN')]);
             excelData.push(['开源项目：https://github.com/sdzjoy/heating-pipe-calculator']);
-            excelData.push(['软件版本：暖通空调管径计算器 v0.2.5']);
+            excelData.push(['软件版本：暖通空调管径计算器 v0.2.7']);
 
             exportToExcel(excelData, `空调水管计算结果_${systemName}_${timestamp}.xlsx`, '空调计算');
         }
