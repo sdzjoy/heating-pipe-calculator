@@ -1,4 +1,4 @@
-# HVAC Pipe Calculator v0.2.5 | 暖通空调管径计算器
+# HVAC Pipe Calculator v0.2.7 | 暖通空调管径计算器
 ## Professional Pipe Diameter Calculation Tool for HVAC Systems
 
 <div align="center">
@@ -22,11 +22,11 @@ A comprehensive pipe diameter calculation tool for HVAC engineers, supporting **
 
 ### 📥 Download | 下载
 
-**Latest Version v0.2.6 | 最新版本 v0.2.6:**
+**Latest Version v0.2.7 | 最新版本 v0.2.7:**
 
-- **[⬇️ Download v0.2.6](https://github.com/sdzjoy/heating-pipe-calculator/releases/latest/download/pipe-calculator-v0.2.6.html)**
+- **[⬇️ Download v0.2.7](https://github.com/sdzjoy/heating-pipe-calculator/releases/latest/download/pipe-calculator-v0.2.7.html)**
 - **[🔗 View All Releases | 查看所有版本](https://github.com/sdzjoy/heating-pipe-calculator/releases)**
-- **[📋 Raw File | 源文件](https://raw.githubusercontent.com/sdzjoy/heating-pipe-calculator/main/pipe-calculator-v0.2.6.html)**
+- **[📋 Raw File | 源文件](https://raw.githubusercontent.com/sdzjoy/heating-pipe-calculator/main/pipe-calculator-v0.2.7.html)**
 
 ### 🚀 Getting Started | 开始使用
 
@@ -66,7 +66,7 @@ A comprehensive pipe diameter calculation tool for HVAC engineers, supporting **
 
 ## Usage | 使用方法
 
-1. Open `pipe-calculator-v0.2.5.html` directly in your browser | 直接在浏览器中打开 `pipe-calculator-v0.2.5.html` 文件
+1. Open `pipe-calculator-v0.2.7.html` directly in your browser | 直接在浏览器中打开 `pipe-calculator-v0.2.7.html` 文件
 2. Select calculation mode (single pipe/batch/loop calculation) | 选择计算模式（单管/批量/环路计算）
 3. Input relevant parameters (temperature, flow rate, pipe material, etc.) | 输入相关参数（温度、流量、管材等）
 4. Click calculate button to get results | 点击计算按钮获取结果
@@ -81,7 +81,23 @@ A comprehensive pipe diameter calculation tool for HVAC engineers, supporting **
 
 ## Version History | 版本历史
 
-### v0.2.6 (Latest | 最新版本)
+### v0.2.7 (Latest | 最新版本)
+- **🔧 Critical System Fixes | 关键系统修复**:
+  - Fixed radiator reference display order error in return pipe calculations | 修复回水管计算中散热器参照显示顺序错误
+  - Fixed air conditioning system equipment addition functionality defects | 修复空调系统设备添加功能缺陷
+  - Implemented complete system data isolation when switching between heating/chilled water/cooling water systems | 实现供暖、冷冻水、冷却水系统切换时的完整数据隔离
+- **📊 Excel Export Enhancement | Excel导出增强**:
+  - Fixed Excel export cell disorder issue caused by incorrect column assumptions | 修复Excel导出因错误列数假设导致的单元格错乱问题
+  - Simplified export logic to match actual 6-column table structure | 简化导出逻辑以匹配实际6列表格结构
+- **🎯 User Experience Improvements | 用户体验改进**:
+  - Enhanced UI and calculation engine state synchronization | 增强UI与计算引擎状态同步
+  - Improved system switching state clearing logic to prevent data mixing | 改进系统切换时的状态清理逻辑，防止数据混合
+  - Verified complete functionality across all loop calculation modules | 验证环路计算各模块功能完整性
+- **🛡️ Engineering Accuracy | 工程精度保证**:
+  - Maintained correct supply/return pipe flow distribution patterns per HVAC engineering principles | 维护符合暖通工程原理的正确供回水管流量分配模式
+  - Comprehensive testing across heating, chilled water, and cooling water systems | 跨供暖、冷冻水、冷却水系统的全面测试验证
+
+### v0.2.6
 - **🔧 Critical Bug Fix | 关键错误修复**:
   - Fixed missing cooling load input field in chilled water and cooling water loop calculation | 修复冷冻水和冷却水环路计算中制冷负荷输入框缺失问题
   - Enhanced system type switching logic to properly handle input field visibility | 增强系统类型切换逻辑，正确处理输入框显示问题
