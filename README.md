@@ -1,4 +1,4 @@
-# HVAC Pipe Calculator v0.2.7 | 暖通空调管径计算器
+# HVAC Pipe Calculator v0.2.8 | 暖通空调管径计算器
 ## Professional Pipe Diameter Calculation Tool for HVAC Systems
 
 <div align="center">
@@ -22,11 +22,11 @@ A comprehensive pipe diameter calculation tool for HVAC engineers, supporting **
 
 ### 📥 Download | 下载
 
-**Latest Version v0.2.7 | 最新版本 v0.2.7:**
+**Latest Version v0.2.8 | 最新版本 v0.2.8:**
 
-- **[⬇️ Download v0.2.7](https://github.com/sdzjoy/heating-pipe-calculator/releases/latest/download/pipe-calculator-v0.2.7.html)**
+- **[⬇️ Download v0.2.8](https://github.com/sdzjoy/heating-pipe-calculator/releases/latest/download/pipe-calculator-v0.2.8.html)**
 - **[🔗 View All Releases | 查看所有版本](https://github.com/sdzjoy/heating-pipe-calculator/releases)**
-- **[📋 Raw File | 源文件](https://raw.githubusercontent.com/sdzjoy/heating-pipe-calculator/main/pipe-calculator-v0.2.7.html)**
+- **[📋 Raw File | 源文件](https://raw.githubusercontent.com/sdzjoy/heating-pipe-calculator/main/pipe-calculator-v0.2.8.html)**
 
 ### 🚀 Getting Started | 开始使用
 
@@ -66,7 +66,7 @@ A comprehensive pipe diameter calculation tool for HVAC engineers, supporting **
 
 ## Usage | 使用方法
 
-1. Open `pipe-calculator-v0.2.7.html` directly in your browser | 直接在浏览器中打开 `pipe-calculator-v0.2.7.html` 文件
+1. Open `pipe-calculator-v0.2.8.html` directly in your browser | 直接在浏览器中打开 `pipe-calculator-v0.2.8.html` 文件
 2. Select calculation mode (single pipe/batch/loop calculation) | 选择计算模式（单管/批量/环路计算）
 3. Input relevant parameters (temperature, flow rate, pipe material, etc.) | 输入相关参数（温度、流量、管材等）
 4. Click calculate button to get results | 点击计算按钮获取结果
@@ -81,7 +81,16 @@ A comprehensive pipe diameter calculation tool for HVAC engineers, supporting **
 
 ## Version History | 版本历史
 
-### v0.2.7 (Latest | 最新版本)
+### v0.2.8 (Latest | 最新版本)
+- **🔄 Version Update | 版本更新**:
+  - Updated version references throughout the application | 更新应用中的所有版本引用
+  - Maintained all existing functionality from v0.2.7 | 保持v0.2.7的所有现有功能
+  - Prepared for new release deployment | 为新版本部署做准备
+- **📚 Documentation | 文档更新**:
+  - Updated README with latest version information | 更新README中的最新版本信息
+  - Synchronized project documentation | 同步项目文档
+
+### v0.2.7
 - **🔧 Critical System Fixes | 关键系统修复**:
   - Fixed radiator reference display order error in return pipe calculations | 修复回水管计算中散热器参照显示顺序错误
   - Fixed air conditioning system equipment addition functionality defects | 修复空调系统设备添加功能缺陷

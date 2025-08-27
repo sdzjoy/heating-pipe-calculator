@@ -6,12 +6,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is a professional hot water heating pipe diameter calculation tool designed for HVAC engineers. The application is a self-contained HTML file that includes all CSS, JavaScript, and data inline - making it completely portable and offline-capable.
 
-**Current Version**: v0.2.3 (Latest file: `heating-pipe-calculator-v0.2.3.html`)
+**Current Version**: v0.2.8 (Latest file: `pipe-calculator-v0.2.8.html`)
+
+**GitHub Repository**: https://github.com/sdzjoy/heating-pipe-calculator
 
 ## Architecture
 
 ### Single-File Design
-The entire application is contained in a single HTML file (`heating-pipe-calculator-v0.2.3.html`) with:
+The entire application is contained in a single HTML file (`pipe-calculator-v0.2.7.html`) with:
 - **Frontend**: Pure HTML5 + CSS3 + JavaScript (no frameworks)
 - **Math Rendering**: MathJax library for displaying formulas (loaded from CDN)
 - **Excel Export**: SheetJS library for .xlsx file generation (loaded from CDN)
@@ -26,7 +28,7 @@ The application has four main calculation modes:
 3. **Heat Distribution Mode** (`pipeline-mode-container`): Heat load accumulation calculations for heating distribution networks (热力外线)
 4. **Loop Mode** (`loop-mode-container`): Radiator loop system calculations with supply and return pipe analysis
 
-**Key Enhancement**: Loop Mode now includes **Flow Velocity (流速)** and **Pressure Loss (比摩阻)** columns that display individual values for each pipe segment, addressing previous user feedback about column merging issues.
+**Key Enhancement v0.2.7**: Complete system data isolation when switching between heating/chilled water/cooling water systems, fixed Excel export cell disorder issues, and enhanced UI-calculation engine state synchronization.
 
 ### Key Components
 
@@ -73,20 +75,24 @@ calculateForOneLoad()
 - **Economic Optimization**: Cost-effective welded steel for small diameters, high-pressure seamless steel for larger diameters
 - **Implementation**: Dynamic pipe specification merging with deduplication
 
-**Flow Velocity and Pressure Loss Display** (v0.2.3 Enhancement):
-- **Supply Pipe Table**: Includes individual velocity and pressure loss values for each segment
-- **Return Pipe Table**: Separate velocity and pressure loss calculations following correct flow accumulation logic
-- **No Column Merging**: Each pipe segment displays its own hydraulic parameters
+**Multi-System Support** (v0.2.4+ Enhancement):
+- **Heating Systems**: Hot water heating (75°C/50°C), 30-60 Pa/m pressure loss range
+- **Chilled Water Systems**: Air conditioning chilled water (7°C/12°C), 100-300 Pa/m pressure loss range  
+- **Cooling Water Systems**: Condenser cooling water (32°C/37°C), 100-300 Pa/m pressure loss range
+- **System Data Isolation**: Complete data separation when switching between system types (v0.2.7)
 
 ## Development Commands
 
 ### Testing the Application
 ```bash
-# Windows
-start heating-pipe-calculator-v0.2.3.html
+# Windows - test latest version
+start pipe-calculator-v0.2.7.html
 
-# Linux/Mac
-open heating-pipe-calculator-v0.2.3.html
+# Linux/Mac - test latest version  
+open pipe-calculator-v0.2.7.html
+
+# Test specific version
+start pipe-calculator-v0.2.X.html
 ```
 
 ### Professional Validation Test Cases
@@ -97,22 +103,29 @@ The application has been validated with standard HVAC engineering test scenarios
 - **Expected Results**: Supply flow decreases (4.24→3.52→2.52→1.44 kW), return flow increases (0.72→1.72→2.80→4.24 kW)
 - **Validation Points**: Flow velocity 0.02-0.12 m/s, pressure loss 0.6-18.1 Pa/m, all within HVAC standards
 
-### Version Management
+### Version Management and Release Process
 ```bash
-# Create new version
-cp heating-pipe-calculator-v0.2.3.html heating-pipe-calculator-v0.2.4.html
+# Create new version (use pipe-calculator-v0.2.X.html format for v0.2.4+)
+cp pipe-calculator-v0.2.7.html pipe-calculator-v0.2.8.html
 
 # Update version references in new file:
-# - Line 3: Header comment
-# - Line 23: Version number
-# - Line 51: HTML title tag
+# - Line 3: Header comment  
+# - Line 24: Version number
+# - HTML title tag
 # - Excel export headers throughout the code
 
-# Git workflow
+# Git workflow with Release
 git add .
-git commit -m "🆕 v0.2.X: [description of changes]"
+git commit -m "🔧 v0.2.X: [description of changes]"
 git tag -a v0.2.X -m "Version 0.2.X release"
 git push origin main --tags
+
+# Create GitHub Release (requires gh CLI authentication)
+gh auth login
+gh release create v0.2.X pipe-calculator-v0.2.X.html --title "v0.2.X - [feature description]" --notes "[detailed release notes]"
+
+# Clean up Release files (ensure each Release only contains its version file)
+gh release delete-asset v0.2.X "[unwanted-file.html]"
 ```
 
 ## Critical Flow Calculation Logic
@@ -162,29 +175,32 @@ for (let j = 0; j <= i; j++) {
 }
 ```
 
-## Table Display Logic - Enhanced in v0.2.3
+## System Data Isolation - Critical v0.2.7 Enhancement
 
-### Loop Results Display Enhancement
-**Location**: `displayLoopResults()` function around line 6045
+### Multi-System State Management
+**Location**: `clearLoopCalculationResults()` function around line 8295
 
-**Flow Velocity and Pressure Loss Columns**:
-- **Individual Values**: Each pipe segment displays its own velocity and pressure loss
-- **No Merging**: Removed rowspan logic that previously caused column merging issues
-- **Accurate Display**: Supply and return pipes show separate hydraulic parameters
+**System Switching Logic**:
+- **Complete Data Separation**: Each system type (heating/chilled water/cooling water) maintains isolated data
+- **Safe DOM Manipulation**: Preserves existing event handlers while clearing data
+- **UI Synchronization**: Interface automatically updates for system-specific terminology
 
 **Implementation**:
 ```javascript
-// Supply pipe table - adds velocity and pressure loss columns
-const velocityCell = row.insertCell();
-velocityCell.textContent = result.supply.velocity ? result.supply.velocity.toFixed(2) : 'N/A';
-
-const pressureCell = row.insertCell();
-pressureCell.textContent = result.supply.pressureLoss ? result.supply.pressureLoss.toFixed(1) : 'N/A';
+// Safe table clearing without breaking event handlers
+const radiatorTypesTableBody = document.querySelector('#radiator-types-table tbody');
+if (radiatorTypesTableBody) {
+    while (radiatorTypesTableBody.firstChild) {
+        radiatorTypesTableBody.removeChild(radiatorTypesTableBody.firstChild);
+    }
+}
 ```
 
-### Table Headers
-- **Supply Pipe**: 管段名 | 散热器参照 | 热负荷 (kW) | 管径 | 流速 (m/s) | 比摩阻 (Pa/m)
-- **Return Pipe**: 管段名 | 散热器参照 | 热负荷 (kW) | 管径 | 流速 (m/s) | 比摩阻 (Pa/m)
+### Excel Export Fix (v0.2.7)
+**Location**: Lines 7937-7994
+- **Column Structure**: Fixed 6-column table structure assumptions
+- **Data Mapping**: Direct table-to-data mapping without complex rowspan handling
+- **Cell Disorder Prevention**: Simplified export logic to match actual table structure
 
 ## User Interface Improvements
 
@@ -233,26 +249,55 @@ The single HTML file is organized into logical sections:
 ## Testing Approach
 
 When making changes:
-1. **All Modes**: Test single, batch, heat distribution, and loop calculation modes
-2. **Flow Logic**: Verify supply flow decreases and return flow increases in loop mode
-3. **Table Display**: Ensure velocity and pressure loss columns show individual values (no merging)
-4. **Mobile**: Test responsive behavior on different screen sizes
-5. **Export**: Verify Excel export functionality with sample data
-6. **Engineering Values**: Validate results against known HVAC engineering standards
+1. **All Systems**: Test heating, chilled water, and cooling water system modes
+2. **System Switching**: Verify complete data isolation when switching between system types
+3. **Flow Logic**: Verify supply flow decreases and return flow increases in loop mode
+4. **Excel Export**: Test 6-column table structure export functionality
+5. **Mobile**: Test responsive behavior on different screen sizes
+6. **Engineering Values**: Validate results against HVAC engineering standards for all three system types
+7. **Version Files**: Ensure version-specific HTML files maintain correct version references
 
 ## Common Modification Areas
 
 - **Calculation Logic**: Core functions around lines 6000-7500
+- **System Management**: `clearLoopCalculationResults()` and system switching around lines 8295-8450
 - **UI Components**: Mode containers and forms around lines 1500-3500  
 - **Table Display**: Result display functions around lines 6000-6500
+- **Excel Export**: Fixed 6-column export logic around lines 7937-7994
 - **Material Database**: Pipe specifications around lines 7500-8000
-- **Export Functions**: Excel generation around lines 5500-6000
 - **Theme System**: CSS variables and styling around lines 100-1500
+
+## GitHub Release Management
+
+### Release File Organization
+Each GitHub Release should contain only the corresponding version file:
+- v0.2.7 → `pipe-calculator-v0.2.7.html` only
+- v0.2.6 → `pipe-calculator-v0.2.6.html` only
+- v0.2.3 → `heating-pipe-calculator-v0.2.3.html` only
+
+### Release Creation Commands
+```bash
+# Authenticate with GitHub CLI
+gh auth login
+
+# Create Release with proper file
+gh release create v0.2.X pipe-calculator-v0.2.X.html \
+  --title "v0.2.X - Description" \
+  --notes "Detailed release notes"
+
+# Clean unwanted files from Release
+gh release delete-asset v0.2.X "unwanted-file.html"
+```
 
 ## Important Notes
 
 ### Code Stability
-The flow calculation logic has been thoroughly tested and validated. Any modifications to `calculateLoopDistribution()` or `displayLoopResults()` functions must maintain the correct flow accumulation patterns and hydraulic engineering principles.
+The flow calculation logic has been thoroughly tested and validated across all three system types. Any modifications to:
+- `calculateLoopDistribution()` - Supply/return pipe flow calculations
+- `clearLoopCalculationResults()` - System data isolation
+- `updateLoopCalculationInterface()` - System-specific UI updates
+
+Must maintain correct flow accumulation patterns, system data separation, and hydraulic engineering principles.
 
 ### Performance Considerations
 - Water properties are pre-computed and cached for common temperatures
