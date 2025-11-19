@@ -4963,7 +4963,14 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         // 全局流量值存储（以m³/h为基准）
         let currentFlowRate = 0;
         
-        // 流量单位转换函数
+        /**
+         * Converts flow rate from m³/h to the target unit.
+         *
+         * @param {number} flowRateM3h - The flow rate in cubic meters per hour (m³/h).
+         * @param {string} targetUnit - The target unit code (e.g., 'm3h', 'm3s', 'kgh', 'kgs', 'th', 'ts').
+         * @param {number} [density=1000] - The density of the fluid in kg/m³, defaults to 1000.
+         * @returns {number} The converted flow rate value.
+         */
         function convertFlowRate(flowRateM3h, targetUnit, density = 1000) {
             const conversions = {
                 'm3h': flowRateM3h,
@@ -4976,7 +4983,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             return conversions[targetUnit] || flowRateM3h;
         }
         
-        // 获取流量单位显示文本
+        /**
+         * Gets the display text for a given flow unit code.
+         *
+         * @param {string} unit - The flow unit code.
+         * @returns {string} The display text for the unit (e.g., 'm³/h').
+         */
         function getFlowUnitText(unit) {
             const unitTexts = {
                 'm3h': 'm³/h',
@@ -4989,7 +5001,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             return unitTexts[unit] || 'm³/h';
         }
         
-        // 更新流量显示
+        /**
+         * Updates the flow rate display in the UI based on the current selection and calculated value.
+         *
+         * @param {number} flowRateM3h - The flow rate in m³/h.
+         * @param {number} [density=1000] - The density of the fluid in kg/m³.
+         */
         function updateFlowDisplay(flowRateM3h, density = 1000) {
             currentFlowRate = flowRateM3h;
             const flowUnitSelector = document.getElementById('flow-unit-selector');
@@ -5011,7 +5028,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }
         }
         
-        // 更新全局热负荷单位显示
+        /**
+         * Updates the heat load unit display across the application based on the global setting.
+         * Synchronizes the unit labels in single, batch, and pipeline calculation modes.
+         */
         function updateHeatLoadUnitDisplay() {
             const globalUnit = document.getElementById('heat-load-unit-global').value;
             const singleDisplayUnit = document.getElementById('heat-load-display-unit');
@@ -5064,7 +5084,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             });
         });
         
-        // 初始化系统类型切换器状态
+        /**
+         * Initializes the state of the system type switcher UI component.
+         * Sets the active button and visual indicator based on the current system type value.
+         */
         function initializeSystemTypeSwitcher() {
             const currentType = dom.systemTypeGlobal.value;
             systemTypeSwitcher.setAttribute('data-active', currentType);
@@ -5604,6 +5627,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             return `${mantissa} \\times 10^{${exponent.replace('+', '')}}`;
         }
 
+        /**
+         * Switches the application mode (single, batch, pipeline, loop, condensate).
+         * Updates the UI visibility, active states, and initializes mode-specific data if needed.
+         *
+         * @param {string} mode - The mode to switch to ('single', 'batch', 'pipeline', 'loop', 'condensate').
+         */
         function switchMode(mode) {
             dom.singleResultsSection.style.display = 'none';
             dom.batchResultsSection.style.display = 'none';
@@ -5687,6 +5716,11 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }, 100);
         }
 
+        /**
+         * Updates the description text in the calculation input section based on the current mode.
+         *
+         * @param {string} mode - The current active mode.
+         */
         function updateSectionDescription(mode) {
             const systemType = dom.systemTypeGlobal.value;
             const loadTypeText = systemType === 'heating' ? '热负荷' : '制冷负荷';
@@ -5705,6 +5739,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }
         }
 
+        /**
+         * Displays a toast notification message.
+         *
+         * @param {string} message - The message to display.
+         * @param {string} [type='success'] - The type of notification ('success' or 'error').
+         */
         function showToast(message, type = 'success') {
             const icon = type === 'error' ? '<i class="ri-error-warning-line"></i>' : '<i class="ri-check-line"></i>';
             dom.toast.innerHTML = `${icon} ${message}`;
@@ -5713,6 +5753,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             setTimeout(() => dom.toast.classList.remove('show'), 3000);
         }
 
+        /**
+         * Validates the common input parameters (temperatures) for calculations.
+         * Checks if temperatures are valid numbers and if the temperature difference logic holds for the selected system.
+         *
+         * @returns {boolean} True if inputs are valid, false otherwise.
+         */
         function validateCommonInputs() {
             const supplyTemp = parseFloat(dom.supplyTempInput.value);
             const returnTemp = parseFloat(dom.returnTempInput.value);
@@ -5738,8 +5784,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
 
         // --- Condensate Calculation Logic ---
         /**
-         * 冷凝水管径计算主函数
-         * 根据15K519图集选择合适的管径
+         * Handles the single condensate pipe calculation process.
+         * Validates input, performs calculation using 15K519 standard data, and updates the UI with results.
          */
         function handleCondensateCalculation() {
             const coolingLoad = parseFloat(document.getElementById('condensate-cooling-load').value);
@@ -5761,6 +5807,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }
         }
 
+        /**
+         * Handles the batch condensate pipe calculation process.
+         * Validates inputs from the batch table, performs calculations for each row, and displays results.
+         */
         function handleCondensateBatchCalculation() {
             // 安全检查：确保DOM元素存在
             if (!dom.condensateBatchInputTableBody) {
@@ -5873,11 +5923,13 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         /**
-         * 根据15K519图集计算冷凝水管径
-         * @param {number} coolingLoad - 冷负荷 (kW)
-         * @param {string} type - 计算类型 ('general' 或 'vrv')
-         * @param {string} leakRate - 渗漏率 ('0.001' 或 '0.003'，仅一般空调使用)
-         * @returns {object} 计算结果
+         * Calculates the condensate pipe diameter based on 15K519 standard data.
+         *
+         * @param {number} coolingLoad - The cooling load in kW.
+         * @param {string} type - The calculation type ('general' for general AC, 'vrv' for multi-split AC).
+         * @param {string} leakRate - The leakage rate ('0.001' or '0.003'), applicable only for general AC.
+         * @returns {object} An object containing the recommended diameter, load range, basis, description, etc.
+         * @throws {Error} If the input load is out of range.
          */
         function calculateCondensatePipeDiameter(coolingLoad, type, leakRate) {
             let selectedTable;
@@ -5926,7 +5978,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         /**
-         * 显示冷凝水管径计算结果
+         * Displays the result of a single condensate pipe calculation.
+         *
+         * @param {object} result - The calculation result object returned by `calculateCondensatePipeDiameter`.
          */
         function displayCondensateResult(result) {
             // 显示推荐结果卡片
@@ -5971,6 +6025,13 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             });
         }
 
+        /**
+         * Displays the results of batch condensate pipe calculations.
+         *
+         * @param {Array<object>} results - An array of result objects for each calculation row.
+         * @param {string} condensateType - The type of condensate calculation performed.
+         * @param {string} leakRate - The leakage rate used in calculation.
+         */
         function displayCondensateBatchResults(results, condensateType, leakRate) {
             // 隐藏单管径结果，显示批量结果
             const highlightCard = document.getElementById('condensate-result-highlight');
@@ -6104,6 +6165,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         // --- Single Calculation Logic ---
+        /**
+         * Handles the single pipe segment calculation process.
+         * Validates inputs, performs the calculation, finds optimal diameter, and updates the UI.
+         */
         function handleSingleCalculation() {
             if (!validateCommonInputs()) return;
             
@@ -6163,6 +6228,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         // --- Batch Calculation Logic ---
+        /**
+         * Adds a new row to the batch calculation input table.
+         *
+         * @param {string} [load=''] - The initial load value for the new row.
+         * @returns {HTMLTableRowElement} The newly created table row element.
+         */
         function addBatchRow(load = '') {
             const newRow = dom.batchInputTableBody.insertRow();
             newRow.innerHTML = `
@@ -6193,6 +6264,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             return newRow;
         }
 
+        /**
+         * Updates the row numbers in the batch calculation table.
+         * Should be called after adding or deleting rows.
+         */
         function updateBatchRowNumbers() {
             Array.from(dom.batchInputTableBody.rows).forEach((row, index) => {
                 row.cells[0].textContent = `管段 ${index + 1}`;
@@ -6200,6 +6275,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         // 冷凝水批量计算相关函数
+        /**
+         * Adds a new row to the condensate batch calculation table.
+         *
+         * @param {string} [load=''] - The initial load value.
+         * @returns {HTMLTableRowElement} The newly created row.
+         */
         function addCondensateBatchRow(load = '') {
             const newRow = dom.condensateBatchInputTableBody.insertRow();
             newRow.innerHTML = `
@@ -6230,6 +6311,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             return newRow;
         }
 
+        /**
+         * Updates row numbers for the condensate batch table.
+         */
         function updateCondensateBatchRowNumbers() {
             Array.from(dom.condensateBatchInputTableBody.rows).forEach((row, index) => {
                 row.cells[0].textContent = `管段 ${index + 1}`;
@@ -6237,6 +6321,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         // 移动端冷凝水批量输入更新
+        /**
+         * Updates the mobile view for condensate batch inputs by syncing with the desktop table.
+         * Re-creates card elements based on current table rows.
+         */
         function updateMobileCondensateBatchInputs() {
             const container = dom.mobileCondensateBatchInputsContainer;
             if (!container) {
@@ -6315,6 +6403,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             });
         }
 
+        /**
+         * Handles the batch calculation process.
+         * Iterates through all rows in the batch table, performs calculations, and displays results.
+         */
         function handleBatchCalculation() {
             if (!validateCommonInputs()) return;
             const rows = dom.batchInputTableBody.querySelectorAll('tr');
@@ -6360,6 +6452,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }, 200);
         }
 
+        /**
+         * Displays the results of the batch calculation in the results table.
+         * Groups consecutive identical pipe sizes for better readability.
+         *
+         * @param {Array<object>} batchResults - Array of calculation result objects.
+         */
         function displayBatchResults(batchResults) {
             const tableBody = document.querySelector('#batch-result-table tbody');
             tableBody.innerHTML = '';
@@ -6425,6 +6523,13 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         
         // --- Pipeline Calculation Logic ---
         
+        /**
+         * Adds a new row to the pipeline calculation input table.
+         *
+         * @param {string} [heatLoad=''] - Initial heat load value.
+         * @param {string} [description=''] - Initial description text.
+         * @returns {HTMLTableRowElement} The newly created row.
+         */
         function addPipelineRow(heatLoad = '', description = '') {
             const newRow = dom.pipelineInputTableBody.insertRow();
             const rowIndex = dom.pipelineInputTableBody.rows.length;
@@ -6458,6 +6563,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             return newRow;
         }
         
+        /**
+         * Updates the row numbers in the pipeline calculation table.
+         */
         function updatePipelineRowNumbers() {
             const rows = dom.pipelineInputTableBody.querySelectorAll('tr');
             rows.forEach((row, index) => {
@@ -6466,6 +6574,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             });
         }
         
+        /**
+         * Handles the pipeline (heat distribution) calculation.
+         * Calculates cumulative loads from the furthest node back to the source.
+         */
         function handlePipelineCalculation() {
             if (!validateCommonInputs()) return;
             const rows = dom.pipelineInputTableBody.querySelectorAll('tr');
@@ -6544,6 +6656,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }, 200);
         }
         
+        /**
+         * Displays the results of the pipeline calculation.
+         * Shows both single-segment and cumulative pipe requirements.
+         *
+         * @param {Array<object>} pipelineResults - Array of pipeline calculation result objects.
+         */
         function displayPipelineResults(pipelineResults) {
             const tableBody = document.querySelector('#pipeline-result-table tbody');
             tableBody.innerHTML = '';
@@ -6618,6 +6736,14 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
         
         // 通用Excel导出函数，支持自动列宽和行高
+        /**
+         * Exports data to an Excel file using SheetJS (XLSX).
+         * Supports automatic column width and row height adjustment.
+         *
+         * @param {Array<Array<string>>} data - 2D array of data to export.
+         * @param {string} filename - The name of the output file.
+         * @param {string} [sheetName='Sheet1'] - The name of the worksheet.
+         */
         function exportToExcel(data, filename, sheetName = 'Sheet1') {
             console.log('exportToExcel called with:', filename);
             if (!window.XLSX) {
@@ -6674,6 +6800,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
         
         // CSV降级导出函数
+        /**
+         * Fallback function to export data as CSV if XLSX library is not available.
+         *
+         * @param {Array<Array<string>>} data - 2D array of data.
+         * @param {string} filename - The name of the output file (extension will be changed to .csv).
+         */
         function exportToCSVFallback(data, filename) {
             const csvContent = "data:text/csv;charset=utf-8,\uFEFF" + 
                 data.map(row => row.map(cell => `"${cell}"`).join(',')).join('\n');
@@ -6685,6 +6817,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             document.body.removeChild(link);
         }
 
+        /**
+         * Exports the pipeline calculation results to an Excel file.
+         */
         function exportPipelineResultsToCSV() {
             console.log('exportPipelineResultsToCSV called');
             const table = document.getElementById('pipeline-result-table');
@@ -6760,6 +6895,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
         
         // 移动端热力外线计算管理函数
+        /**
+         * Updates the mobile interface for pipeline inputs.
+         * Syncs data from the desktop table to mobile cards.
+         */
         function updateMobilePipelineInputs() {
             if (!dom.mobilePipelineInputsContainer) return;
             
@@ -6804,6 +6943,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
         
         // 初始化移动端热力外线计算事件监听器（只绑定一次）
+        /**
+         * Initializes event listeners for the mobile pipeline input interface.
+         * Handles input changes, row addition/deletion, and paste events.
+         */
         function initMobilePipelineInputsEvents() {
             if (!dom.mobilePipelineInputsContainer) return;
             
@@ -6853,6 +6996,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             });
         }
         
+        /**
+         * Hides the pipeline mode real-time preview.
+         */
         function hidePipelinePreview() {
             const previewElement = document.querySelector('.pipeline-mode-preview');
             if (previewElement) {
@@ -6861,10 +7007,22 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
         
         // --- Loop Calculation Logic ---
+        /**
+         * Converts a zero-based index to a letter (0 -> A, 1 -> B, etc.).
+         *
+         * @param {number} index - The index to convert.
+         * @returns {string} The corresponding letter.
+         */
         function indexToLetter(index) {
             return String.fromCharCode(65 + index);
         }
 
+        /**
+         * Adds a new radiator type definition row.
+         *
+         * @param {string} [heatOutput=''] - Initial heat output value.
+         * @param {string|null} [name=null] - Custom name for the type. If null, auto-generated letter.
+         */
         function addRadiatorTypeRow(heatOutput = '', name = null) {
             const newRow = dom.radiatorTypesTableBody.insertRow();
             const typeName = name !== null ? name : indexToLetter(dom.radiatorTypesTableBody.rows.length - 1);
@@ -6892,8 +7050,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
         
         /**
-         * 添加散热器类型行 - 带数据继承功能
-         * 新添加的行会自动继承前一行的数据
+         * Adds a new radiator type row with data inherited from the previous row.
+         * Useful for quickly adding multiple similar types.
          */
         function addRadiatorTypeRowWithInheritance() {
             // 获取现有行数
@@ -6940,6 +7098,11 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             updateMobileRadiatorTypes();
         }
         
+        /**
+         * Adds a new radiator group row to the configuration table.
+         *
+         * @returns {HTMLTableRowElement} The newly created row.
+         */
         function addRadiatorGroupRow() {
             const systemType = dom.systemTypeGlobal.value;
             const isHeating = systemType === 'heating';
@@ -6997,8 +7160,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
         
         /**
-         * 添加散热器组行 - 带数据继承功能
-         * 新添加的行会自动继承前一行的数据
+         * Adds a new radiator group row inheriting data from the previous row (or the first visual row).
+         *
+         * @returns {HTMLTableRowElement} The newly created row.
          */
         function addRadiatorGroupRowWithInheritance() {
             const systemType = dom.systemTypeGlobal.value;
@@ -7079,6 +7243,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             return newRow;
         }
         
+        /**
+         * Inserts a new radiator group row after a specific row.
+         *
+         * @param {HTMLTableRowElement} afterRow - The row after which to insert the new row.
+         * @returns {HTMLTableRowElement} The newly inserted row.
+         */
         function insertRadiatorGroupRow(afterRow) {
             // 获取第一个已定义的散热器类型，如果没有则使用空值
             const firstRadiatorType = dom.radiatorTypesTableBody.rows.length > 0 
@@ -7120,6 +7290,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             return newRow;
         }
         
+        /**
+         * Clears all radiator group rows after user confirmation.
+         */
         function clearAllRadiatorGroups() {
             // 检查是否有散热器组数据
             const rowCount = dom.radiatorGroupsTableBody.rows.length;
@@ -7139,6 +7312,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
         
         // 移动端卡片管理函数
+        /**
+         * Updates the mobile interface for radiator types.
+         * Syncs from desktop table to mobile cards.
+         */
         function updateMobileRadiatorTypes() {
             if (!dom.mobileRadiatorTypesContainer) return;
             
@@ -7173,6 +7350,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
         
         // 初始化移动端散热器类型事件监听器（只绑定一次）
+        /**
+         * Initializes event listeners for the mobile radiator types interface.
+         */
         function initMobileRadiatorTypesEvents() {
             if (!dom.mobileRadiatorTypesContainer) return;
             
@@ -7204,6 +7384,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             });
         }
         
+        /**
+         * Updates the mobile interface for radiator groups.
+         * Syncs from desktop table to mobile cards.
+         */
         function updateMobileRadiatorGroups() {
             if (!dom.mobileRadiatorGroupsContainer) return;
             
@@ -7264,6 +7448,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
         
         // 初始化移动端散热器组事件监听器（只绑定一次）
+        /**
+         * Initializes event listeners for the mobile radiator groups interface.
+         */
         function initMobileRadiatorGroupsEvents() {
             if (!dom.mobileRadiatorGroupsContainer) return;
             
@@ -7326,6 +7513,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
         
         // 移动端批量计算管理函数
+        /**
+         * Updates the mobile interface for batch inputs.
+         * Syncs from desktop table to mobile cards.
+         */
         function updateMobileBatchInputs() {
             if (!dom.mobileBatchInputsContainer) return;
             
@@ -7358,6 +7549,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
         
         // 初始化移动端批量计算事件监听器（只绑定一次）
+        /**
+         * Initializes event listeners for the mobile batch input interface.
+         */
         function initMobileBatchInputsEvents() {
             if (!dom.mobileBatchInputsContainer) return;
             
@@ -7403,12 +7597,20 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             });
         }
 
+        /**
+         * Updates the row numbers in the radiator groups table.
+         */
         function updateRadiatorGroupNumbers() {
             Array.from(dom.radiatorGroupsTableBody.rows).forEach((row, index) => {
                 row.cells[0].textContent = index + 1;
             });
         }
         
+        /**
+         * Handles the loop calculation logic.
+         * Validates inputs, performs hydraulic calculations for supply and return pipes,
+         * and displays the results.
+         */
         function handleLoopCalculation() {
             if (!validateCommonInputs()) return;
             
@@ -7555,6 +7757,14 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }, 200);
         }
         
+        /**
+         * Displays the results of the loop calculation.
+         * Renders separate tables for supply and return pipes with grouped sections.
+         *
+         * @param {Array<object>} results - Calculation results for each segment.
+         * @param {Map} typeDetails - Details of radiator/device types.
+         * @param {boolean} isHeating - Whether the system is a heating system.
+         */
         function displayLoopResults(results, typeDetails, isHeating) {
             const container = document.getElementById('loop-results-container');
             // 根据系统类型动态生成表头
@@ -7759,6 +7969,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
 
+        /**
+         * Exports the batch calculation results to an Excel file.
+         */
         function exportBatchResultsToCSV() {
             console.log('exportBatchResultsToCSV called');
             const table = document.getElementById('batch-result-table');
@@ -7847,6 +8060,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             exportToExcel(excelData, `批量计算结果_${timestamp}.xlsx`, '批量计算');
         }
 
+        /**
+         * Exports the loop calculation results to an Excel file.
+         */
         function exportLoopResultsToCSV() {
             console.log('exportLoopResultsToCSV called');
             const supplyTable = document.getElementById('loop-supply-results-table');
@@ -7983,8 +8199,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         // ========================================================================
 
         /**
-         * 更新空调系统参数
-         * 根据选择的系统类型（冷冻水/冷却水）自动设置对应的温度参数
+         * Updates HVAC system parameters based on the selected system type.
+         * Automatically sets default temperatures for chilled water or cooling water systems.
          */
         function updateHvacParameters() {
             const systemType = dom.hvacSystemType.value;
@@ -8005,6 +8221,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             onParameterChange();
         }
 
+        /**
+         * Exports the batch condensate calculation results to an Excel or CSV file.
+         */
         function exportCondensateBatchResultsToCSV() {
             console.log('exportCondensateBatchResultsToCSV called');
             
@@ -8132,7 +8351,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         /**
-         * 获取系统类型的中文名称
+         * Gets the localized display name for a system type.
+         *
+         * @param {string} systemType - The system type code.
+         * @returns {string} The localized name (Chinese).
          */
         function getSystemTypeName(systemType) {
             const systemNames = {
@@ -8144,7 +8366,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         /**
-         * 更新全局系统类型参数
+         * Updates global system parameters when the system type changes.
+         * Sets default temperatures, labels, and pressure limits based on the selected system.
          */
         function updateGlobalSystemType() {
             const systemType = dom.systemTypeGlobal.value;
@@ -8205,7 +8428,11 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         /**
-         * 获取系统类型相关的动态提示文本
+         * Gets dynamic text resources based on the current system type.
+         * Used for labels, placeholders, and messages that vary between Heating and HVAC modes.
+         *
+         * @param {string|null} [systemType=null] - The system type to get texts for. Defaults to current global type.
+         * @returns {object} An object containing various text strings and helper functions.
          */
         function getSystemTypeTexts(systemType = null) {
             const currentSystemType = systemType || dom.systemTypeGlobal.value;
@@ -8239,7 +8466,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         /**
-         * 更新环路计算界面的内容和布局
+         * Clears all loop calculation results and resets the interface.
+         * Removes results tables and input rows.
          */
         function clearLoopCalculationResults() {
             // 清除供水管计算结果表格
@@ -8276,6 +8504,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }
         }
 
+        /**
+         * Updates the Loop Calculation interface elements based on the system type.
+         * adjust titles, descriptions, table headers, and placeholders.
+         *
+         * @param {string} systemType - The current system type ('heating', 'chilled-water', etc.).
+         */
         function updateLoopCalculationInterface(systemType) {
             const isHeating = systemType === 'heating';
             
@@ -8514,7 +8748,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         /**
-         * 更新界面上所有热负荷标签
+         * Updates all heat/cooling load labels across the application.
+         *
+         * @param {string} systemType - The current system type.
          */
         function updateHeatLoadLabels(systemType) {
             const loadLabel = systemType === 'heating' ? '热负荷' : '制冷负荷';
@@ -8546,8 +8782,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         /**
-         * 更新空调负荷输入模式
-         * 根据选择的负荷类型（制冷负荷/直接流量）更新界面显示
+         * Updates the HVAC input mode UI based on the selected load type (Cooling Load or Flow Rate).
          */
         function updateHvacInputMode() {
             const loadType = dom.hvacLoadType.value;
@@ -8567,7 +8802,8 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         /**
-         * 空调单管段计算
+         * Performs a single HVAC pipe calculation.
+         * Converts load/flow inputs and finds the optimal pipe diameter.
          */
         function calculateHvacSingle() {
             if (!validateCommonInputs()) return;
@@ -8618,7 +8854,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         /**
-         * 空调批量计算
+         * Performs batch HVAC calculations for multiple equipment entries.
          */
         function calculateHvacBatch() {
             if (!validateCommonInputs()) return;
@@ -8696,7 +8932,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         /**
-         * 获取空调计算参数
+         * Retrieves calculation parameters specific to HVAC systems.
+         *
+         * @param {string} systemType - The HVAC system type ('chilled-water' or 'cooling-water').
+         * @returns {object} The calculation parameters object.
          */
         function getHvacCalculationParams(systemType) {
             let supplyTemp, returnTemp;
@@ -8744,7 +8983,13 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         /**
-         * 显示空调单管段计算结果
+         * Displays the result of a single HVAC calculation.
+         *
+         * @param {string} deviceName - The name of the device.
+         * @param {number} originalLoad - The original input load value.
+         * @param {string} loadType - The type of load ('cooling-load' or 'flow-rate').
+         * @param {number} flowRate - The calculated flow rate in m³/h.
+         * @param {object} optimalResult - The optimal pipe diameter result object.
          */
         function displayHvacSingleResult(deviceName, originalLoad, loadType, flowRate, optimalResult) {
             const tableBody = document.querySelector('#hvac-result-table tbody');
@@ -8770,7 +9015,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         /**
-         * 显示空调批量计算结果
+         * Displays the results of batch HVAC calculations.
+         *
+         * @param {Array<object>} results - Array of HVAC calculation result objects.
          */
         function displayHvacBatchResults(results) {
             const tableBody = document.querySelector('#hvac-result-table tbody');
@@ -8798,7 +9045,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         /**
-         * 添加空调表格行
+         * Adds rows to the HVAC batch input table.
          */
         function addHvacRows() {
             const numRows = parseInt(dom.hvacRowsToAdd.value) || 5;
@@ -8817,7 +9064,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         /**
-         * 清空空调表格
+         * Clears the HVAC batch input table and resets to default state.
          */
         function clearHvacTable() {
             dom.hvacBatchInputTableBody.innerHTML = '';
@@ -8835,7 +9082,7 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         /**
-         * 导出空调计算结果为Excel
+         * Exports HVAC calculation results to an Excel file.
          */
         function exportHvacResultsToCSV() {
             const table = document.getElementById('hvac-result-table');
@@ -8889,6 +9136,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             exportToExcel(excelData, `空调水管计算结果_${systemName}_${timestamp}.xlsx`, '空调计算');
         }
 
+        /**
+         * Handles paste events for bulk data entry in tables.
+         * Supports pasting columns of data from Excel into input fields.
+         *
+         * @param {ClipboardEvent} event - The paste event.
+         */
         function handlePaste(event) {
             event.preventDefault();
             const pasteData = event.clipboardData.getData('text').trim();
@@ -9024,6 +9277,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
 
         
         // --- Database Functions ---
+        /**
+         * Handles the change event for the database category selector.
+         * Updates button states and sets the current database context.
+         */
         function handleDatabaseCategoryChange() {
             const selectedCategory = dom.databaseCategory.value;
             console.log('Selected category:', selectedCategory); // Debug log
@@ -9056,6 +9313,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }
         }
         
+        /**
+         * Shows the database modal with content based on the selected category.
+         * Generates the table HTML and initializes any required rendering (e.g., MathJax).
+         */
         function showDatabaseModal() {
             const selectedCategory = dom.databaseCategory.value;
             if (!selectedCategory) return;
@@ -9100,11 +9361,19 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }
         }
         
+        /**
+         * Closes the database modal.
+         */
         function closeDatabaseModal() {
             dom.databaseModal.classList.remove('show');
             document.body.style.overflow = '';
         }
         
+        /**
+         * Generates the HTML for the Water Properties database table.
+         *
+         * @returns {string} HTML string for the table.
+         */
         function generateWaterPropertiesTable() {
             let html = '<p>不同温度下水的物理性质数据，数据来源：工程手册</p>';
             html += '<div class="database-table-wrapper">';
@@ -9127,6 +9396,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             return html;
         }
         
+        /**
+         * Generates the HTML structure for the Pipe Materials database view.
+         * Includes a selector to filter by material type.
+         *
+         * @returns {string} HTML string for the view.
+         */
         function generatePipeMaterialsTable() {
             let html = '<p>各种管材的规格参数数据</p>';
             
@@ -9152,6 +9427,11 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             return html;
         }
         
+        /**
+         * Generates tables for all pipe materials.
+         *
+         * @returns {string} HTML string containing tables for all materials.
+         */
         function generateAllPipeMaterialsTable() {
             let html = '<div class="database-table-wrapper">';
             
@@ -9181,6 +9461,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             return html;
         }
         
+        /**
+         * Generates a table for a single specified pipe material.
+         *
+         * @param {string} materialKey - The key of the material to generate the table for.
+         * @returns {string} HTML string for the material table.
+         */
         function generateSingleMaterialTable(materialKey) {
             const material = pipeMaterials[materialKey];
             if (!material || materialKey === 'steel-combo') return '<p>选择的管材类型无效</p>';
@@ -9223,6 +9509,11 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }
         }
         
+        /**
+         * Generates the HTML for the Design Parameters reference table.
+         *
+         * @returns {string} HTML string for the table.
+         */
         function generateDesignParametersTable() {
             let html = '<p>供暖系统设计中的重要参数参考范围</p>';
             
@@ -9280,6 +9571,11 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             return html;
         }
         
+        /**
+         * Generates the HTML for the Calculation Formulas reference table.
+         *
+         * @returns {string} HTML string for the table.
+         */
         function generateCalculationFormulasTable() {
             let html = '<p>供暖管径计算中使用的主要公式及说明</p>';
             html += '<div class="database-table-wrapper">';
@@ -9301,6 +9597,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             return html;
         }
         
+        /**
+         * Exports the currently viewed database content to an Excel (CSV) file.
+         */
         function exportDatabaseToExcel() {
             if (!currentDatabaseData || !currentDatabaseType) {
                 showToast('请先选择要导出的数据类型', 'error');
@@ -9347,6 +9646,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             showToast(`已导出 ${filename}`, 'success');
         }
         
+        /**
+         * Generates CSV content for Water Properties.
+         * @returns {string} CSV string.
+         */
         function generateWaterPropertiesCSV() {
             let csv = '"温度(℃)","密度(kg/m³)","比热容(kJ/kg·K)","运动粘度(×10⁻⁶ m²/s)"\n';
             waterProperties.forEach(prop => {
@@ -9355,6 +9658,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             return csv;
         }
         
+        /**
+         * Generates CSV content for Pipe Materials.
+         * @returns {string} CSV string.
+         */
         function generatePipeMaterialsCSV() {
             let csv = '"管材类型","公称直径","外径(mm)","内径(mm)","壁厚(mm)","默认粗糙度(mm)"\n';
             
@@ -9370,6 +9677,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             return csv;
         }
         
+        /**
+         * Generates CSV content for Design Parameters.
+         * @returns {string} CSV string.
+         */
         function generateDesignParametersCSV() {
             let csv = '"参数类型","应用场合","最小值","最大值","单位","备注"\n';
             
@@ -9388,6 +9699,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             return csv;
         }
         
+        /**
+         * Generates CSV content for Calculation Formulas.
+         * @returns {string} CSV string.
+         */
         function generateCalculationFormulasCSV() {
             let csv = '"公式名称","数学表达式","变量说明","应用描述"\n';
             calculationFormulas.forEach(formula => {
@@ -9397,6 +9712,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         // --- Core Calculation Engine (Shared by all modes) ---
+        /**
+         * Retrieves and packages the common calculation parameters from the UI inputs.
+         * Includes temperatures, fluid properties, pipe material, and control constraints.
+         *
+         * @returns {object} The parameters object.
+         */
         function getCommonParams() {
             const supplyTemp = parseFloat(dom.supplyTempInput.value);
             const returnTemp = parseFloat(dom.returnTempInput.value);
@@ -9595,6 +9916,13 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             return { flowRate, results };
         }
 
+        /**
+         * Finds the optimal pipe diameter from the calculation results based on the given constraints.
+         *
+         * @param {Array<object>} results - Array of calculation results for different diameters.
+         * @param {object} params - Constraints (min/max pressure/velocity, control method).
+         * @returns {object|null} The optimal result object, or the closest match.
+         */
         function findOptimalDiameter(results, params) {
             let bestFit = null;
             let inRange;
@@ -9640,6 +9968,13 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             return bestFit;
         }
 
+        /**
+         * Generates a formatted label for the pipe size.
+         *
+         * @param {object} result - The calculation result containing dimensions.
+         * @param {string} materialKey - The material key to determine formatting style.
+         * @returns {string} Formatted size label (e.g., "DN25" or "Φ32×2.5").
+         */
         function getPipeSizeLabel(result, materialKey) {
             if (!result) return 'N/A';
             const { standardDiameter, outerDiameter, wallThickness } = result;
@@ -9653,6 +9988,16 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }
         }
 
+        /**
+         * Displays the result of the single pipe calculation in the UI.
+         * Updates the result card, flow display, and detailed table.
+         *
+         * @param {number} heatLoadRaw - The raw heat load input value.
+         * @param {string} unit - The unit of the heat load ('kW' or 'W').
+         * @param {object} commonParams - Common calculation parameters.
+         * @param {object} allCalculations - Object containing flow rate and array of all pipe results.
+         * @param {object} optimalResult - The best fit pipe result.
+         */
         function displaySingleResult(heatLoadRaw, unit, commonParams, allCalculations, optimalResult) {
             const sizeLabel = getPipeSizeLabel(optimalResult, optimalResult.materialKey || currentMaterial);
             const materialName = pipeMaterials[optimalResult.materialKey || currentMaterial].name;
@@ -9729,6 +10074,17 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
 
         }
 
+        /**
+         * Generates the HTML content for the detailed calculation principles section.
+         * Shows step-by-step formulas and substituted values.
+         *
+         * @param {number} heatLoadRaw - Raw heat load input.
+         * @param {string} unit - Unit of heat load.
+         * @param {object} params - Calculation parameters.
+         * @param {object} calculations - All calculation results.
+         * @param {object} optimal - Optimal result object.
+         * @returns {string} HTML string for the principles section.
+         */
         function generatePrinciplesHTML(heatLoadRaw, unit, params, calculations, optimal) {
             const heatLoadKW = unit === 'W' ? heatLoadRaw / 1000 : heatLoadRaw;
             const { flowRate } = calculations;
@@ -9848,6 +10204,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
                 </div>`;
         }
         
+        /**
+         * Adds visual hints for scrollable formula elements on mobile devices.
+         */
         function addFormulaScrollHints() {
             // 处理公式
             const formulas = document.querySelectorAll('.formula');
@@ -9897,12 +10256,22 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             });
         }
         
+        /**
+         * Determines the flow regime based on the Reynolds number.
+         *
+         * @param {number} reynolds - The Reynolds number.
+         * @returns {object} An object containing the status text and CSS class.
+         */
         function getFlowStatus(reynolds) {
             if (reynolds > 4000) return { text: '湍流', class: 'flow-turbulent' };
             if (reynolds < 2300) return { text: '层流', class: 'flow-laminar' };
             return { text: '过渡区', class: 'flow-transition' };
         }
         
+        /**
+         * Forces a reload of the application to update to the latest version.
+         * Clears caches and service workers before reloading.
+         */
         function forceUpdate() {
             if (!dom.updateBtn || !dom.updateIcon) {
                 console.error('更新按钮元素未找到');
@@ -9941,6 +10310,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }, 1000);
         }
         
+        /**
+         * Toggles the application theme between light and dark modes.
+         * Persists the preference in localStorage.
+         */
         function toggleTheme() {
             const isDark = document.documentElement.classList.toggle('dark');
             localStorage.setItem('theme', isDark ? 'dark' : 'light');
@@ -9949,6 +10322,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }
         }
         
+        /**
+         * Creates a JSON snapshot of the current input parameters.
+         * Used to detect if parameters have changed since the last calculation.
+         *
+         * @returns {string} JSON string of parameter values.
+         */
         function getParamsSnapshot() {
             return JSON.stringify({
                 supplyTemp: dom.supplyTempInput.value,
@@ -9965,6 +10344,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             });
         }
 
+        /**
+         * Handler for parameter change events.
+         * Updates water properties display, checks for recalculation needs, and triggers preview.
+         */
         function onParameterChange() {
             updateWaterPropertiesDisplay();
             if (singleResultDisplayed && lastSingleCalcParams) {
@@ -9988,7 +10371,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         // ===== 实时计算预览功能 =====
         let previewDebounceTimer = null;
         
-        // 防抖动的实时预览函数
+        /**
+         * Debounced wrapper for real-time preview updates.
+         * Delays execution until user stops typing for 500ms.
+         */
         function debouncedRealTimePreview() {
             if (previewDebounceTimer) {
                 clearTimeout(previewDebounceTimer);
@@ -9999,7 +10385,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }, 500); // 500ms防抖延时
         }
         
-        // 实时预览计算函数
+        /**
+         * Routes the real-time preview update to the correct function based on current mode.
+         */
         function updateRealTimePreview() {
             try {
                 const currentMode = getCurrentMode();
@@ -10021,7 +10409,11 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }
         }
         
-        // 获取当前模式
+        /**
+         * Determines the currently active calculation mode.
+         *
+         * @returns {string} The mode identifier ('single', 'batch', 'loop').
+         */
         function getCurrentMode() {
             if (dom.singleModeContainer.style.display !== 'none' && 
                 dom.singleModeContainer.classList.contains('mode-active')) {
@@ -10036,7 +10428,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             return 'single'; // 默认单管模式
         }
         
-        // 单管模式实时预览
+        /**
+         * Updates the real-time preview for single pipe mode.
+         * Calculates approximate flow rate and diameter based on current input.
+         */
         function updateSingleModePreview() {
             const heatLoadInput = document.getElementById('heat-load');
             const heatLoad = parseFloat(heatLoadInput.value);
@@ -10080,7 +10475,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             });
         }
         
-        // 批量模式实时预览
+        /**
+         * Updates the real-time preview for batch mode.
+         * Calculates total load and row count.
+         */
         function updateBatchModePreview() {
             const rows = Array.from(dom.batchInputTableBody.rows);
             if (rows.length === 0) {
@@ -10115,7 +10513,10 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             });
         }
         
-        // 环路模式实时预览
+        /**
+         * Updates the real-time preview for loop mode.
+         * Calculates total system load based on radiator/device configurations.
+         */
         function updateLoopModePreview() {
             const radiatorTypeRows = Array.from(dom.radiatorTypesTableBody.rows);
             const radiatorGroupRows = Array.from(dom.radiatorGroupsTableBody.rows);
@@ -10163,7 +10564,11 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
         
         // ===== 实时预览显示函数 =====
-        // 显示单管模式预览
+        /**
+         * Shows the preview card for single mode.
+         *
+         * @param {object} data - Preview data (load, flow, diameter).
+         */
         function showSinglePreview(data) {
             let previewElement = document.querySelector('.single-mode-preview');
             if (!previewElement) {
@@ -10197,7 +10602,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             previewElement.style.display = 'block';
         }
         
-        // 隐藏单管模式预览
+        /**
+         * Hides the single mode preview card.
+         */
         function hideSinglePreview() {
             const previewElement = document.querySelector('.single-mode-preview');
             if (previewElement) {
@@ -10205,7 +10612,11 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }
         }
         
-        // 显示批量模式预览
+        /**
+         * Shows the preview card for batch mode.
+         *
+         * @param {object} data - Preview data (total load, count, average).
+         */
         function showBatchPreview(data) {
             let previewElement = document.querySelector('.batch-mode-preview');
             if (!previewElement) {
@@ -10239,7 +10650,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             previewElement.style.display = 'block';
         }
         
-        // 隐藏批量模式预览
+        /**
+         * Hides the batch mode preview card.
+         */
         function hideBatchPreview() {
             const previewElement = document.querySelector('.batch-mode-preview');
             if (previewElement) {
@@ -10247,7 +10660,11 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }
         }
         
-        // 显示环路模式预览
+        /**
+         * Shows the preview card for loop mode.
+         *
+         * @param {object} data - Preview data (total load, group count, average).
+         */
         function showLoopPreview(data) {
             let previewElement = document.querySelector('.loop-mode-preview');
             if (!previewElement) {
@@ -10281,7 +10698,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             previewElement.style.display = 'block';
         }
         
-        // 隐藏环路模式预览
+        /**
+         * Hides the loop mode preview card.
+         */
         function hideLoopPreview() {
             const previewElement = document.querySelector('.loop-mode-preview');
             if (previewElement) {
@@ -10289,7 +10708,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             }
         }
         
-        // 创建预览元素
+        /**
+         * Creates a DOM element for real-time preview.
+         *
+         * @param {string} className - The CSS class for the preview element.
+         * @returns {HTMLElement} The created div element.
+         */
         function createPreviewElement(className) {
             const element = document.createElement('div');
             element.className = `real-time-preview ${className}`;
@@ -10298,6 +10722,9 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         }
 
         // 新增函数：切换详细视图
+        /**
+         * Toggles the visibility of the detailed comparison table in single calculation results.
+         */
         function toggleDetailedView() {
             const detailedTable = document.querySelector('.result-comparison-table');
             const compareBtn = document.querySelector('.btn-compare');
@@ -10342,10 +10769,17 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
         window.toggleDetailedView = toggleDetailedView;
         
         // --- Initial setup ---
+        /**
+         * Initializes the application.
+         * Sets initial mode, themes, and event listeners.
+         */
         function initialize() {
             switchMode('single');
 
             // 防止鼠标滚轮改变数值输入框的值
+            /**
+             * Prevents accidental value changes in number inputs when scrolling.
+             */
             function preventWheelOnNumberInputs() {
                 document.addEventListener('wheel', function(e) {
                     if (e.target.type === 'number' && document.activeElement === e.target) {
@@ -10367,6 +10801,12 @@ head部分包含网页的元信息，这些信息不会直接显示在页面上�
             preventWheelOnNumberInputs();
             
             // HTML转义函数 - 安全性改进
+            /**
+             * Escapes HTML characters to prevent XSS.
+             *
+             * @param {string} text - The text to escape.
+             * @returns {string} The escaped text.
+             */
             function escapeHtml(text) {
                 if (typeof text !== 'string') {
                     return text;
