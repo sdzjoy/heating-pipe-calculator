@@ -34,6 +34,38 @@ A comprehensive pipe diameter calculation tool for HVAC engineers, supporting **
 2. **Open | 打开**: Open the HTML file in any modern browser | 在任意现代浏览器中打开HTML文件  
 3. **Use | 使用**: No installation required, works offline | 无需安装，支持离线使用
 
+## Development Guide | 开发指南
+
+This project is designed as a **Single File Application (SFA)** to ensure maximum portability and ease of use. All HTML, CSS, and JavaScript code is contained within a single `.html` file.
+
+### Architecture | 架构
+
+- **Frontend**: Pure HTML5 + CSS3 + JavaScript (ES6+)
+- **Libraries**:
+  - `XLSX` (SheetJS) via CDN for Excel export
+  - `RemixIcon` via CDN for icons (with local fallback)
+  - `MathJax` via CDN for math formula rendering
+- **Structure**:
+  - `HTML`: Structure of the application
+  - `CSS`: Styling, embedded in `<style>` tags
+  - `JS`: Application logic, embedded in `<script>` tags at the end of the file, wrapped in an IIFE
+
+### Setup & Testing | 设置与测试
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/sdzjoy/heating-pipe-calculator.git
+   ```
+2. **Edit**: Open `pipe-calculator-v0.2.7.html` in your favorite code editor (VS Code, Sublime Text, etc.).
+3. **Test**: Simply open the file in a web browser (Chrome, Firefox, Edge). No build step or server is required. Refresh the browser to see changes.
+
+### Contributing | 贡献
+
+Please follow the existing code style and conventions.
+- Ensure all new functions have JSDoc comments.
+- Maintain the single-file structure.
+- Test across different browsers if possible.
+
 ## Features | 主要功能
 
 ### 🌡️ Multi-System Support | 多系统支持
